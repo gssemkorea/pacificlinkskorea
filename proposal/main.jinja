@@ -73,7 +73,11 @@
 
 <section id="film" class="section"><div class="wrap">
 {{heading('BRAND FILM','퍼시픽링스와 함께 세계를 라운드하세요','브랜드 필름에서 프로 대회와 주니어 선수 후원까지, 퍼시픽링스가 함께한 순간을 만나보세요.')}}
-<a class="film" href="https://www.youtube.com/watch?v=5j4Z3RH6RPM" target="_blank" rel="noopener" aria-label="유튜브에서 공식 브랜드 필름 보기"><img src="{{asset('film-thumb-1600.webp')}}" loading="lazy" alt="골프장에서 스윙하는 이병헌"><span class="playCircle">{{icon('play')}}</span><span class="filmLabel"><small>BRAND FILM</small>Question of Pacificlinks</span></a>
+<div id="filmMedia">
+<button type="button" class="film" id="filmPlay" aria-label="브랜드 필름 재생" aria-controls="filmVideo"><img src="{{asset('film-thumb-1600.webp')}}" loading="lazy" alt="골프장에서 스윙하는 이병헌"><span class="playCircle">{{icon('play')}}</span><span class="filmLabel"><small>BRAND FILM</small>Question of Pacificlinks</span></button>
+<video id="filmVideo" aria-label="퍼시픽링스 코리아 브랜드 필름" controls playsinline preload="none" hidden></video>
+</div>
+<p id="filmError" role="alert" hidden>영상을 재생할 수 없습니다. 다시 재생하거나 아래 유튜브 링크를 이용해 주세요.</p>
 <div class="splitline"><span>퍼시픽링스 코리아 전속 모델 이병헌</span><a {{dest('https://www.youtube.com/watch?v=5j4Z3RH6RPM')}} class="textlink">유튜브에서 보기 {{icon('diag')}}</a></div>
 <div class="three snaps">{% for id,txt in highlights %}<a {{dest('/life/junior-cup' if id=='ajga' else '/media/sponsorship')}}><img loading="lazy" src="{{asset('highlight-'+id+'-600.webp')}}" alt="">{{txt}} {{icon('next')}}</a>{% endfor %}</div>
 </div></section>

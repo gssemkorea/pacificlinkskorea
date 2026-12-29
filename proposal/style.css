@@ -98,3 +98,8 @@ dialog{padding:0;color:var(--ink);background:white;border-radius:24px;box-shadow
 @media(max-width:619px){.compareBy{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.compareBy button{font-size:13px;padding:8px 4px}.tableWrap.single th:first-child{width:52%}#compare .tableWrap th,#compare .tableWrap td{padding:10px 6px}#compare .tableWrap .textlink{font-size:14px;gap:4px}.tableWrap.single td:last-child{font-size:13px}.tableWrap.single table .ic{width:12px}.tableWrap.single table{font-size:14px}}
 @media(max-width:405px){.logo{gap:6px}.logo img{width:38vw}.logo span{display:block;padding:4px 5px;font-size:10px}}
 @media(max-width:354px){.logo img{width:40vw}.logo span{display:none}.person{max-width:min(268px,100%)}.manager .tag{letter-spacing:.1em}}
+#filmMedia{aspect-ratio:16/9;position:relative}
+#filmMedia>*{position:absolute;inset:0;width:100%;height:100%;border-radius:var(--r);text-align:left}
+#filmVideo{display:block;background:#000;object-fit:contain}
+#filmError{margin-top:12px;color:var(--ink)}
+body.watchingFilm .float,body.watchingFilm .mobilebar{display:none}

@@ -10,8 +10,41 @@ const money=n=>{
 };
 const me=at('video'),hero=at('hero'),stage=at('cinema'),movie=at('movie'),controls=at('controls'),mobile=matchMedia('(max-width:860px),(max-height:560px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const source=$('#movieData');
-me.src=source?source.textContent.trim():(mobile.matches?me.dataset.sd:me.dataset.hd);
+const movieSrc=source?source.textContent.trim():(mobile.matches?me.dataset.sd:me.dataset.hd);
+me.src=movieSrc;
 if(source) source.remove();
+const filmVideo=at('filmVideo'),filmPlay=at('filmPlay'),filmError=at('filmError');
+function showFilmPoster(failed){
+  const focused=document.activeElement===filmVideo;
+  filmVideo.hidden=true;
+  filmPlay.hidden=false;
+  filmError.hidden=!failed;
+  document.body.classList.remove('watchingFilm');
+  if(focused)filmPlay.focus({preventScroll:true});
+}
+filmPlay.onclick=async()=>{
+  me.pause();
+  filmError.hidden=true;
+  filmPlay.hidden=true;
+  filmVideo.hidden=false;
+  // Assign the same local source only on demand, including the portable edition.
+  if(!filmVideo.hasAttribute('src')||filmVideo.error)filmVideo.src=movieSrc;
+  const rect=filmVideo.getBoundingClientRect();
+  if(rect.top<at('header').offsetHeight||rect.bottom>innerHeight)
+    filmVideo.scrollIntoView({block:'center',behavior:'instant'});
+  filmVideo.focus({preventScroll:true});
+  try{await filmVideo.play()}
+  catch(err){if(err.name!=='AbortError')showFilmPoster(true)}
+};
+filmVideo.onplay=()=>{me.pause();document.body.classList.add('watchingFilm')};
+filmVideo.onended=()=>showFilmPoster(false);
+filmVideo.onerror=()=>showFilmPoster(true);
+new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting){
+    filmVideo.pause();
+    document.body.classList.remove('watchingFilm');
+  }else if(!filmVideo.hidden)document.body.classList.add('watchingFilm');
+}).observe(at('filmMedia'));
 let stopped=false,started=false,playingRequest=false,active=true, movieFailed=false;
 function mediaState(){
   const playing=!me.paused&&!me.ended;
@@ -36,10 +69,14 @@ $('#sound').onclick=()=>{me.muted=!me.muted;if(!me.muted&&me.paused)toggleMovie(
 me.addEventListener('error',()=>{movieFailed=true;controls.hidden=true;$('#movieFallback').hidden=false;mediaState()});
 ['playing','pause','volumechange'].forEach(ev=>me.addEventListener(ev,mediaState));
 function visibility(){
-  if(!active||document.hidden||$('dialog[open]'))me.pause();
+  const blocked=document.hidden||$('dialog[open]');
+  if(blocked)filmVideo.pause();
+  if(!active||blocked||!filmVideo.paused)me.pause();
   else if(started||!reduced.matches)startMovie();
 }
 new IntersectionObserver(([e])=>{active=e.isIntersecting;visibility()},{threshold:0.01}).observe(movie);
+// A jump to the top can make the hero visible before the film observer pauses playback.
+filmVideo.addEventListener('pause',visibility);
 document.addEventListener('visibilitychange',visibility);
 mediaState();
 let layout,scheduled=false;

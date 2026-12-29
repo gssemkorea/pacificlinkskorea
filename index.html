@@ -107,6 +107,11 @@ dialog{padding:0;color:var(--ink);background:white;border-radius:24px;box-shadow
 @media(max-width:619px){.compareBy{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.compareBy button{font-size:13px;padding:8px 4px}.tableWrap.single th:first-child{width:52%}#compare .tableWrap th,#compare .tableWrap td{padding:10px 6px}#compare .tableWrap .textlink{font-size:14px;gap:4px}.tableWrap.single td:last-child{font-size:13px}.tableWrap.single table .ic{width:12px}.tableWrap.single table{font-size:14px}}
 @media(max-width:405px){.logo{gap:6px}.logo img{width:38vw}.logo span{display:block;padding:4px 5px;font-size:10px}}
 @media(max-width:354px){.logo img{width:40vw}.logo span{display:none}.person{max-width:min(268px,100%)}.manager .tag{letter-spacing:.1em}}
+#filmMedia{aspect-ratio:16/9;position:relative}
+#filmMedia>*{position:absolute;inset:0;width:100%;height:100%;border-radius:var(--r);text-align:left}
+#filmVideo{display:block;background:#000;object-fit:contain}
+#filmError{margin-top:12px;color:var(--ink)}
+body.watchingFilm .float,body.watchingFilm .mobilebar{display:none}
 
 /* Same palette, typography, icon family and controls as the main page */
 .product .point .ic{color:var(--blue);height:18px;width:18px;margin-top:2px;stroke-width:1.8}
@@ -471,7 +476,11 @@ dialog{padding:0;color:var(--ink);background:white;border-radius:24px;box-shadow
 
 <section id="film" class="section"><div class="wrap">
 <div class="head"><p class="tag">BRAND FILM</p><h2>퍼시픽링스와 함께 세계를 라운드하세요</h2><p class="intro">브랜드 필름에서 프로 대회와 주니어 선수 후원까지, 퍼시픽링스가 함께한 순간을 만나보세요.</p></div>
-<a class="film" href="https://www.youtube.com/watch?v=5j4Z3RH6RPM" target="_blank" rel="noopener" aria-label="유튜브에서 공식 브랜드 필름 보기"><img src="proposal/media/film-thumb-1600.webp" loading="lazy" alt="골프장에서 스윙하는 이병헌"><span class="playCircle"><svg class="ic" aria-hidden="true"><use href="#ic-play"></use></svg></span><span class="filmLabel"><small>BRAND FILM</small>Question of Pacificlinks</span></a>
+<div id="filmMedia">
+<button type="button" class="film" id="filmPlay" aria-label="브랜드 필름 재생" aria-controls="filmVideo"><img src="proposal/media/film-thumb-1600.webp" loading="lazy" alt="골프장에서 스윙하는 이병헌"><span class="playCircle"><svg class="ic" aria-hidden="true"><use href="#ic-play"></use></svg></span><span class="filmLabel"><small>BRAND FILM</small>Question of Pacificlinks</span></button>
+<video id="filmVideo" aria-label="퍼시픽링스 코리아 브랜드 필름" controls playsinline preload="none" hidden></video>
+</div>
+<p id="filmError" role="alert" hidden>영상을 재생할 수 없습니다. 다시 재생하거나 아래 유튜브 링크를 이용해 주세요.</p>
 <div class="splitline"><span>퍼시픽링스 코리아 전속 모델 이병헌</span><a href="https://www.youtube.com/watch?v=5j4Z3RH6RPM" target="_blank" rel="noopener" class="textlink">유튜브에서 보기 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
 <div class="three snaps"><a href="https://www.pacificlinks.co.kr/media/sponsorship" target="_blank" rel="noopener"><img loading="lazy" src="proposal/media/highlight-klpga-600.webp" alt="">KLPGA 정규 투어 개최 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></a><a href="https://www.pacificlinks.co.kr/media/sponsorship" target="_blank" rel="noopener"><img loading="lazy" src="proposal/media/highlight-team-plk-600.webp" alt="">강채연 프로 후원 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></a><a href="https://www.pacificlinks.co.kr/life/junior-cup" target="_blank" rel="noopener"><img loading="lazy" src="proposal/media/highlight-ajga-600.webp" alt="">AJGA 주니어 챔피언십 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></a></div>
 </div></section>
@@ -671,8 +680,41 @@ const money=n=>{
 };
 const me=at('video'),hero=at('hero'),stage=at('cinema'),movie=at('movie'),controls=at('controls'),mobile=matchMedia('(max-width:860px),(max-height:560px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const source=$('#movieData');
-me.src=source?source.textContent.trim():(mobile.matches?me.dataset.sd:me.dataset.hd);
+const movieSrc=source?source.textContent.trim():(mobile.matches?me.dataset.sd:me.dataset.hd);
+me.src=movieSrc;
 if(source) source.remove();
+const filmVideo=at('filmVideo'),filmPlay=at('filmPlay'),filmError=at('filmError');
+function showFilmPoster(failed){
+  const focused=document.activeElement===filmVideo;
+  filmVideo.hidden=true;
+  filmPlay.hidden=false;
+  filmError.hidden=!failed;
+  document.body.classList.remove('watchingFilm');
+  if(focused)filmPlay.focus({preventScroll:true});
+}
+filmPlay.onclick=async()=>{
+  me.pause();
+  filmError.hidden=true;
+  filmPlay.hidden=true;
+  filmVideo.hidden=false;
+  // Assign the same local source only on demand, including the portable edition.
+  if(!filmVideo.hasAttribute('src')||filmVideo.error)filmVideo.src=movieSrc;
+  const rect=filmVideo.getBoundingClientRect();
+  if(rect.top<at('header').offsetHeight||rect.bottom>innerHeight)
+    filmVideo.scrollIntoView({block:'center',behavior:'instant'});
+  filmVideo.focus({preventScroll:true});
+  try{await filmVideo.play()}
+  catch(err){if(err.name!=='AbortError')showFilmPoster(true)}
+};
+filmVideo.onplay=()=>{me.pause();document.body.classList.add('watchingFilm')};
+filmVideo.onended=()=>showFilmPoster(false);
+filmVideo.onerror=()=>showFilmPoster(true);
+new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting){
+    filmVideo.pause();
+    document.body.classList.remove('watchingFilm');
+  }else if(!filmVideo.hidden)document.body.classList.add('watchingFilm');
+}).observe(at('filmMedia'));
 let stopped=false,started=false,playingRequest=false,active=true, movieFailed=false;
 function mediaState(){
   const playing=!me.paused&&!me.ended;
@@ -697,10 +739,14 @@ $('#sound').onclick=()=>{me.muted=!me.muted;if(!me.muted&&me.paused)toggleMovie(
 me.addEventListener('error',()=>{movieFailed=true;controls.hidden=true;$('#movieFallback').hidden=false;mediaState()});
 ['playing','pause','volumechange'].forEach(ev=>me.addEventListener(ev,mediaState));
 function visibility(){
-  if(!active||document.hidden||$('dialog[open]'))me.pause();
+  const blocked=document.hidden||$('dialog[open]');
+  if(blocked)filmVideo.pause();
+  if(!active||blocked||!filmVideo.paused)me.pause();
   else if(started||!reduced.matches)startMovie();
 }
 new IntersectionObserver(([e])=>{active=e.isIntersecting;visibility()},{threshold:0.01}).observe(movie);
+// A jump to the top can make the hero visible before the film observer pauses playback.
+filmVideo.addEventListener('pause',visibility);
 document.addEventListener('visibilitychange',visibility);
 mediaState();
 let layout,scheduled=false;
