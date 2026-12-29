@@ -44,10 +44,20 @@ with sync_playwright() as p:
     snap('contact','#contact')
     page.evaluate("""async()=>{await Promise.all([...document.images].map(async im=>{im.loading='eager';try{await im.decode()}catch(e){}}))}""")
     print('Broken',test("[...document.images].filter(a=>!a.naturalWidth).map(a=>a.alt)"),flush=True)
+    assert test("""()=>{
+        const photos=[...document.querySelectorAll('.product .productPhoto')];
+        return photos.length===8 && new Set(photos.map(p=>p.currentSrc)).size===8 &&
+               photos.every(p=>p.naturalWidth && !p.alt);
+    }"""), 'Missing or duplicate membership card backgrounds'
     for w,h in [(1280,800),(1024,768),(900,768),(768,1024),(390,844),(360,800),(320,690),(1440,940)]:
         page.set_viewport_size({'width':w,'height':h})
         test("window.scrollTo({top:0,behavior:'instant'})")
         page.wait_for_timeout(180)
+        assert test("""()=>{
+            const n=document.querySelector('.offer b');
+            return n.scrollWidth<=n.clientWidth+1 && n.scrollHeight<=n.clientHeight+1 &&
+                   n.clientHeight<1.7*parseFloat(getComputedStyle(n).fontSize);
+        }"""), f'Clipped or wrapped 100% at width {w}'
         print('width',w,test("""()=>[document.documentElement.scrollWidth,[...document.querySelectorAll('main section,header,footer, .nav, .product,.btn, .categories button')].filter(i=>i.scrollWidth-i.clientWidth>3).map(e=>e.id||e.className).slice(0,6),document.querySelector('.navcta').getBoundingClientRect().right]"""),flush=True)
         if w==390:
             snap('startMob')

@@ -84,16 +84,36 @@
 
 <section class="section tint" id="membership"><div class="wrap">
 {{heading('BENEFIT','퍼시픽링스 멤버십을 선택하는 네 가지 이유','골프장 예약부터 여행까지, 라운드에 필요한 서비스를 한곳에서 이용하세요.')}}
-<div class="benefits">{% for ic,label,desc in benefits %}<article><i>{{icon(ic)}}</i><h3>{{label}}</h3><p>{{desc}}</p></article>{% endfor %}</div>
+{% set benefit_photos={'flag':'bg-macro.jpg','globe':'course-yas-links-370.webp','concierge':'course-tpc-sawgrass-370.webp','mobile':'golf-korea-1200.webp'} %}
+<div class="benefits">
+{% for ic,label,desc in benefits %}
+<article>
+<img class="benefitPhoto" src="{{asset(benefit_photos[ic])}}" alt="" loading="lazy" decoding="async">
+<i>{{icon(ic)}}</i><h3>{{label}}</h3><p>{{desc}}</p>
+</article>
+{% endfor %}
+</div>
 <div class="selectHeadline"><img loading="lazy" alt="퍼시픽링스 멤버십 카드" src="{{asset('plk-card.svg')}}"><h3>나에게 맞는 멤버십</h3><p>이용 기간과 입회금 반환 조건으로 먼저 살펴보세요.</p></div>
-<div class="three categories">{% for code,title,a,b in lineup %}<button data-category="{{loop.index}}"><small class="tag">{{code}}</small><strong>{{title}}</strong><span>{{icon('check')}}{{a}}</span><span>{{icon('check')}}{{b}}</span><b class="textlink">상품 보기 {{icon('arrow')}}</b></button>{% endfor %}</div>
+{% set lineup_photos={'LIFE':'course-tpc-scottsdale-370.webp','PREMIUM':'golf-global-1200.webp','REFUNDABLE':'course-le-golf-national-370.webp'} %}
+<div class="three categories">
+{% for code,title,a,b in lineup %}
+<button data-category="{{loop.index}}">
+<img class="categoryPhoto" src="{{asset(lineup_photos[code])}}" alt="" loading="lazy" decoding="async">
+<small class="tag">{{code}}</small><strong>{{title}}</strong>
+<span>{{icon('check')}}{{a}}</span><span>{{icon('check')}}{{b}}</span>
+<b class="textlink">상품 보기 {{icon('arrow')}}</b>
+</button>
+{% endfor %}
+</div>
 <div class="actions center"><button class="btn outline" data-category="0">멤버십 상품 전체 보기 {{icon('down')}}</button>{{consult('상담 신청하기')}}</div>
 </div>
 <div class="wrap" id="products">
 {{heading('MEMBERSHIP','한눈에 보는 8가지 멤버십','관심 있는 상품의 입회비와 이용 조건을 살펴보세요.')}}
 <div class="splitline filterrow"><div class="filters" aria-label="상품 분류">{% for cat in categories %}<button data-filter="{{loop.index0}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{cat}}<small>{{counts[loop.index0]}}</small></button>{% endfor %}</div><button class="textlink" data-open="compare">{{icon('book')}}상품 비교표</button></div>
+{% set card_photos={'life-30':'bg-tee.jpg','life-50':'bg-iron.jpg','premium-expire':'bg-dusk.jpg','premium-gold':'bg-warm.jpg','refund-5':'bg-hole.jpg','refund-30':'bg-driver.jpg','lotus-valley':'golf-global-1200.webp','wgl-699':'bg-macro.jpg'} %}
 <div class="productList" aria-live="polite">{% for p in products %}{% set option=p.options[0] %}
 <article class="product" data-group="{{p.category}}" id="p-{{p.id}}">
+<img class="productPhoto" src="{{asset(card_photos[p.id])}}" alt="" loading="lazy" decoding="async">
 <div class="tag">{{p.en}}</div><h3>{{p.name}}</h3><p class="period">{{p.term}} 이용 &nbsp;·&nbsp; {{p.rounds}}</p>
 <div class="amount"><span>{% if p.category==3 %}총 입회금{% elif p.category==4 %}회원가{% else %}입회비{% endif %} · {{option[0]}}</span>
 <strong>{{option[1]|price}}</strong><small>{% if option[2] %}연회비 {{option[2]|price}}{% else %}{{p.tax}}{% endif %}</small></div>

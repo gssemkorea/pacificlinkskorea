@@ -20,4 +20,6 @@
 
 ## 콘텐츠 출처
 
+멤버십 카드 상단의 골프 사진 7장은 [수도권지사 상품 카드](https://pacificlinks.gssem.kr/)에서 가져왔습니다. 로터스 밸리에는 기존 해외 골프장 섹션의 배경 이미지를 사용합니다.
+
 [본사 홈페이지](https://www.pacificlinks.co.kr/)의 브랜드, 골프장, 투어와 라이프 이미지 및 [멤버십 상품 안내](https://www.pacificlinks.co.kr/membership/product)를 참고했습니다. 첫 광고 영상과 지사장 사진, 상담 채널은 [수도권지사](https://pacificlinks.gssem.kr/) 자료입니다. 서체는 [Pretendard Variable 1.3.9](https://github.com/orioncactus/pretendard)입니다. 외부 공개 시 사진과 영상의 지사 사용 범위를 확인하세요.

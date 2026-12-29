@@ -37,6 +37,10 @@ else if(!routeId && document.body.dataset.entry==='guide')detail('refund-5');
         prefix='proposal/media/' if variant=='site' else 'media/'
         asset=home.src if portable else lambda name:prefix+name
         data.update(asset=asset,portable=portable,style=css+'\n:root{--linksPhoto:url("'+asset('plk-cover-srgb.jpg')+'")}')
+        # Only a deliberately prepared stylesheet can enter the public site.
+        selected=home.ROOT/'selected-style.css'
+        if variant=='site' and selected.is_file():
+            data['style']+='\n'+selected.read_text(encoding='utf8')
         html=home.env.from_string(t).render(**data)
         if variant=='site':
             out=home.ROOT.parent/'index.html'
