@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>수도권지사 멤버십 디자인 검토안 | PLK</title>
+<style>
+@font-face{font-family:Pretendard;font-weight:100 900;font-display:swap;src:url("{{asset('PretendardVariable.woff2')}}") format("woff2")}
+:root{--navy:#0a1f33;--blue:#04599e;--deep:#03406f;--ice:#eef4fa;--line:#dbe6f0;--text:#405469;--light:#f5f9fc}
+*{box-sizing:border-box}body{font:400 17px/1.65 Pretendard,'Malgun Gothic',sans-serif;color:var(--navy);word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.016em;margin:0}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-weight:790;letter-spacing:-.04em;line-height:1.3;text-wrap:balance}h1{font-size:clamp(32px,4vw,50px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:20px}h3{font-size:21px;margin-bottom:12px}img{max-width:100%;height:auto;display:block}a{color:var(--blue);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #3196f0;outline-offset:4px}
+.wrap{width:min(1140px,100% - 72px);margin:auto}header{border-bottom:1px solid var(--line)}header .wrap,.links,footer .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header .wrap,footer .wrap{justify-content:space-between;padding:22px 0}header b,footer{font-size:15px;color:var(--text)}section{padding-block:62px}section+section{border-top:1px solid var(--line)}
+.tag{font-size:13px;letter-spacing:.15em;line-height:1.4;font-weight:800;color:var(--blue);margin-bottom:13px}
+.lead{color:var(--text);font-size:19px;margin-top:16px;max-width:820px}.links{margin:26px 0 36px}.links a{font-size:16px;font-weight:710;padding:11px 22px;line-height:1.5;border-radius:100px;background:#fff;color:var(--blue);text-decoration:none;border:1px solid #b6d1e9;transition:background .15s,color .15s}.links a:first-child,.links a:hover{color:#fff;background:var(--blue);border-color:var(--blue)}.links a:first-child:hover{background:var(--deep)}
+.show{display:grid;grid-template-columns:3.1fr 1fr;align-items:center;gap:3.5%;background:var(--ice);padding:36px;border-radius:20px}
+.show img{border-radius:12px;box-shadow:0 7px 26px #052e5714;border:1px solid #d8e5f2}.show figure+figure img{border-radius:20px}
+figcaption{color:#405469;font-size:14px;text-align:center;margin-top:14px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:30px}.cols article{border-top:2px solid var(--blue);padding-top:20px}.cols p,.print p{color:var(--text)}
+.print{background:var(--light);border-bottom:1px solid var(--line)}.print .wrap{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:8%}.print img{box-shadow:0 8px 36px #06396718;border:1px solid var(--line)}
+.list{border-top:2px solid var(--deep);margin:28px 0 0}.list div{display:grid;grid-template-columns:170px 1fr;border-bottom:1px solid var(--line);padding:15px 0;gap:16px}.list dt{font-weight:730;color:var(--deep)}.list dd{margin:0;color:var(--text)}
+.palette{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.palette span{font-size:14px;display:flex;align-items:center;gap:8px;color:var(--text);margin-right:15px}.palette i{width:26px;height:26px;border:1px solid var(--line);border-radius:50%}
+.standards{margin-top:36px;border-radius:14px;background:var(--light);padding:25px 30px}.standards h3{font-size:19px}.standards p{color:var(--text)}.standards p+p{margin-top:9px}footer{border-top:1px solid var(--line)}
+@media(max-width:850px){.wrap{width:calc(100% - 40px)}.cols{grid-template-columns:1fr;gap:20px}.show{padding:20px}.print .wrap{gap:30px;grid-template-columns:1fr}.print img{max-width:min(100%,500px);margin:auto}section{padding-block:38px}.list div{grid-template-columns:124px 1fr;gap:8px}}
+@media(max-width:620px){body,.lead{font-size:16px}.show{grid-template-columns:1fr;gap:20px;padding:14px}.show figure+figure img{margin:auto;max-width:260px}.links{gap:7px}.links a{font-size:14px;padding:9px 13px}.list div{grid-template-columns:1fr;gap:3px}.standards{padding:18px}header .wrap{gap:8px}header b{font-size:13px}header img{width:146px}}
+</style></head>
+<body><header><div class="wrap"><img width="190" height="27" src="{{asset('logo.svg')}}" alt="퍼시픽링스 코리아"><b>수도권지사 &nbsp; / &nbsp; 디자인 검토안</b></div></header>
+<main>
+<section class="wrap">
+<div class="tag">PLK &nbsp; / &nbsp; MEMBERSHIP</div>
+<h1>한눈에 읽는 멤버십 상품 안내서</h1>
+<p class="lead">고객이 상품을 바꿔도 같은 자리에서 가격과 이용 조건을 찾을 수 있도록 설계했습니다. 본사형 메인의 파란색과 서체를 유지하고, 첨부 팸플릿의 큰 숫자와 항목별 아이콘을 8개 상품에 공통으로 적용했습니다.</p>
+<nav class="links" aria-label="디자인 시안"><a href="{{file}}#refund-5">5년 반환형 살펴보기 ↗</a><a href="{{file}}#top">메인 첫 화면</a><a href="{{file}}#products">상품 8개 보기</a><a href="pdf/PLK-Membership.pdf">A4 안내서</a></nav>
+<div class="show">
+<figure><a href="{{file}}#refund-5"><img src="PLK-Guide-Desktop.png" width="1440" height="996" alt="5년 반환형 상품 안내서 PC 화면 열기"></a><figcaption>PC에서는 왼쪽 목록에서 상품을 바꿉니다.</figcaption></figure>
+<figure><a href="PLK-Guide-Mobile.png"><img src="PLK-Guide-Mobile.png" width="390" height="844" alt="휴대폰 시안 확대"></a><figcaption>휴대폰에서는 위에서 선택합니다.</figcaption></figure>
+</div></section>
+<section class="wrap"><div class="tag">01 &nbsp; / &nbsp; COMPARISON</div><h2>세 자료에서 가져온 장점</h2>
+<div class="cols">
+<article><h3><a href="https://www.pacificlinks.co.kr/membership/product#refund-5">본사 상품 안내</a></h3><p>본사 표는 가입 구성별 조건을 나란히 보여줍니다. 휴대폰에서 긴 표를 좌우로 넘기면 어떤 구성을 읽고 있는지 놓치기 쉽습니다. 선택한 구성의 가격과 조건을 먼저 보여주고 다른 구성의 금액은 아래에서 비교하게 했습니다.</p></article>
+<article><h3><a href="https://pacificlinks.kr/pages/membership">강현식 지사장 기존 홈페이지</a></h3><p>상품을 바로 바꿀 수 있는 옆 메뉴와 상담 연결 방식은 유지했습니다. 기존의 라이프 20 등 과거 상품은 본사 8종 기준으로 정리하고, 휴대폰에는 전화와 선택 상품 상담을 하단에 배치했습니다.</p></article>
+<article><h3>첨부한 5년 반환형 팸플릿</h3><p>상품명, 이용 횟수, 입회금이 먼저 보입니다. 회원 카드와 항목별 아이콘은 살리고 금색 장식과 녹색 배경은 본사형 메인의 네이비와 블루로 통일했습니다. 가격은 한글 단위와 원 단위로 함께 표시합니다.</p></article>
+</div></section>
+<section class="print"><div class="wrap"><div>
+<div class="tag">02 &nbsp; / &nbsp; PRINT</div><h2>선택한 조건 그대로 한 장에</h2>
+<p>5년 반환형에서 50회와 올그린 60회를 번갈아 눌러 보세요. 가격, 연간·월간 한도, 그린피, 상담 문구, 인쇄 내용이 함께 바뀝니다. 연 25회 전환은 50회형에만 표시합니다.</p>
+<dl class="list">
+<div><dt>입회금 · 연회비</dt><dd>50회는 3억원과 400만원, 올그린 60회는 6억원과 800만원입니다. 연회비 부가세는 별도입니다.</dd></div>
+<div><dt>만기 반환</dt><dd>50회와 60회는 입회금 전액을 돌려받습니다. <a href="{{file}}#refund-30">5년 반환형 30</a>은 보증금 1억원만 반환되므로 소멸 금액을 따로 표시했습니다.</dd></div>
+<div><dt>자료 전달</dt><dd>8쪽 요약본에는 상품별 대표 구성과 가격표를 담았습니다. 25쪽 상세본은 각 가입 구성의 이용 조건을 한 장씩 보여줍니다.</dd></div>
+</dl>
+<div class="links"><a href="pdf/PLK-Membership.pdf">8종 요약본</a><a href="pdf/PLK-Membership-25.pdf">25개 구성 상세본</a></div>
+</div><a href="PLK-Refund-5.png"><img loading="lazy" src="PLK-Refund-5.png" width="1072" height="1516" alt="5년 반환형 A4 안내서 확대"></a></div></section>
+<section class="wrap"><div class="tag">03 &nbsp; / &nbsp; CONSISTENCY</div><h2>메인부터 인쇄물까지 같은 기준</h2>
+<div class="palette"><span><i style="background:#0a1f33"></i>제목과 숫자 #0A1F33</span><span><i style="background:#04599e"></i>버튼과 아이콘 #04599E</span><span><i style="background:#f5f9fc"></i>항목 배경 #F5F9FC</span><span><i style="background:#fff"></i>본문 배경 #FFFFFF</span></div>
+<dl class="list">
+<div><dt>메인</dt><dd>기존 첫 영상, 두 번째 강현식 지사장 소개, 국내 280여 개 표기와 본사형 섹션 순서를 유지합니다. 상품 카드에서 같은 이름과 금액으로 상세 안내서에 연결합니다.</dd></div>
+<div><dt>정보 순서</dt><dd>상품명과 핵심 횟수 → 가입 구성과 가격 → 기간·그린피·이용 한도 → 위임과 변경 조건 → 구성별 가격과 유의사항 순으로 읽습니다. 리조트는 횟수 대신 계절별 숙박 조건이 들어갑니다.</dd></div>
+<div><dt>글자와 아이콘</dt><dd>전 화면에 Pretendard를 사용합니다. PC에서 주요 금액은 35px, 조건은 19px, 보조 설명은 16px입니다. 지갑은 입회금, 동전은 연회비, 깃발은 그린피를 뜻하며 글자와 함께 표시합니다.</dd></div>
+<div><dt>다음 스타일 비교</dt><dd>다섯 가지 스타일을 검토할 때도 같은 상품, 같은 정보 순서를 사용합니다. 5년 반환형 50회 화면에서 입회금, 주말 한도, 만기 반환액을 얼마나 쉽게 찾는지 비교할 수 있습니다.</dd></div>
+</dl>
+<aside class="standards"><h3>공개 전 확인할 조건</h3>
+<p>첨부 이미지의 ‘기명 1인 + 무기명 3인’, ‘위임 100%’, ‘5년 후 연장 가능’은 <a href="https://www.pacificlinks.co.kr/membership/product#refund-5">본사 5년 반환형 50회 상세표</a>에서 확인되지 않아 해당 안내서에 넣지 않았습니다. <a href="https://www.pacificlinks.co.kr/membership/product#refund-30">5년 반환형 30</a>의 위임 100%는 본사 표에 명시되어 있습니다.</p>
+<p>각 상품의 기준일과 부가세 조건을 함께 표시했습니다. 연회비가 기재되지 않은 상품은 비교표에 ‘미표기’로 남겼습니다. 라이프 50 법인 프로모션의 적용 여부와 국내 제휴 코스 수는 공개 전에 지사 기준으로 확인이 필요합니다.</p></aside>
+</section></main>
+<footer><div class="wrap"><span>퍼시픽링스 코리아 수도권지사 · 강현식 지사장</span><a href="{{file}}#refund-5">상품 안내서 열기 ↗</a></div></footer></body></html>

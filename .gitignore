@@ -1,0 +1,36 @@
+# Local tunnel, test output and draft exports
+/tmp/
+/preview/
+/output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/PLK-Membership.pdf
+!/output/pdf/PLK-Membership-25.pdf
+*.url
+.env
+.env.*
+*.log
+*.pem
+*.key
+
+# Regenerated development pages and source collection
+/proposal/index.html
+/proposal/membership.html
+/proposal/.cache/
+/proposal/.qa/
+/proposal/leaflet/qa/
+/proposal/inventory.py
+/proposal/resources.py
+/proposal/leaflet/research.py
+/proposal/leaflet/branch.py
+/proposal/media/plk-card-600.webp
+
+# Local tools
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

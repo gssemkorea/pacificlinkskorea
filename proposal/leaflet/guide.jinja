@@ -1,0 +1,37 @@
+<dialog id="detail" aria-labelledby="guideTitle">
+<div class="readerHead" tabindex="-1" autofocus>
+  <button class="skip" id="guideSkip">상품 내용 바로가기</button>
+  <div class="wrap">
+    <button id="toHome" aria-label="수도권지사 홈"><img width="200" height="28" src="{{asset('logo.svg')}}" alt="퍼시픽링스 코리아"></button>
+    <b id="guideTitle">멤버십 상품 안내</b>
+    <div class="readerTools">
+      <button class="textlink" id="toList">{{icon('book')}}<span>상품 목록</span></button>
+      <button class="textlink" id="doPrint" aria-label="선택한 가입 구성 인쇄 또는 PDF 저장">{{icon('print')}}<span>인쇄<span class="wideText"> · PDF 저장</span></span></button>
+      <button class="sq" id="exitGuide" aria-label="상품 안내 닫기" data-dismiss>{{icon('close')}}</button>
+    </div>
+  </div>
+</div>
+<div class="wrap readerLayout">
+  <div class="sideGuide">
+    <div class="sideTitle">상품 선택 <small>08</small></div>
+    <nav aria-label="상품 선택" class="guideNav">
+      {% for p in products %}<button data-detail="{{p.id}}"><span>0{{loop.index}}</span>{{p.name}}{{icon('next')}}</button>{% endfor %}
+    </nav>
+    <button class="sideCompare" data-open="compare">{{icon('rounds')}}8개 상품 비교</button>
+    <div class="guideManager"><img alt="" width="63" height="63" src="{{asset('manager.png')}}"><div><small>수도권지사</small><b>강현식 지사장</b><a href="tel:01047342000">010-4734-2000</a></div></div>
+    <button class="btn primary" id="askSide">이 상품 상담 신청 {{icon('arrow')}}</button>
+  </div>
+  <div class="guideMain">
+    <div class="miniPick"><label for="miniProduct">상품 선택</label><select id="miniProduct" name="product" aria-label="상품 선택">{% for p in products %}<option value="{{p.id}}">0{{loop.index}} &nbsp; {{p.name}}</option>{% endfor %}</select>
+    <button data-open="compare">{{icon('rounds')}} 비교</button></div>
+    <div id="heroSlot" tabindex="-1"></div>
+    <div class="planPick" id="planPick"></div>
+    <div id="sheetBody"></div>
+    <div class="guideEnd"><button class="textlink" id="prevProduct">{{icon('prev')}}<span></span></button><button class="textlink" id="nextProduct"><span></span>{{icon('next')}}</button></div>
+  </div>
+</div>
+<div class="mobileAsk"><a class="btn outline" href="tel:01047342000">{{icon('phone')}}전화 상담</a><button class="btn primary" id="askMobile">이 상품 상담 신청 {{icon('arrow')}}</button></div>
+</dialog>
+<div id="paper"></div>
+<template id="paperHeader"><div class="pageBrand"><img width="200" height="28" src="{{asset('logo.svg')}}" alt="퍼시픽링스 코리아"><span>수도권지사 &nbsp; / &nbsp; 멤버십 상품 안내</span></div></template>
+<template id="plkArt"><svg class="plkArt" viewBox="0 0 1000 630" width="1000" height="630" aria-hidden="true"><use href="#plk-platinum"/></svg></template>

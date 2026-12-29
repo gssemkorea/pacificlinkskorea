@@ -1,0 +1,49 @@
+"""Run python proposal/leaflet/assemble.py. Keep the initial HQ proposal unchanged."""
+from pathlib import Path
+import json, sys
+from conditions import conditions
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE.parent))
+import build as home
+def get(file):
+    return (HERE/file).read_text(encoding='utf8')
+def make():
+    products=home.products
+    for p in products:
+        p['conditions']=[conditions(p,j) for j in range(len(p['options']))]
+    assert sum(len(p['conditions']) for p in products)==25
+    t=home.read('main.jinja')
+    t=t[:t.index('<dialog id="detail"')]+get('guide.jinja')+'\n'+t[t.index('<dialog id="compare"'):]
+    t=t.replace("상세 조건 {{icon('arrow')}}","상품 안내서 {{icon('arrow')}}").replace("""class="point">{{icon('check')}}{{p.benefit}}""","""class="point">{{icon('coins' if p.category==3 else 'flag')}}{{p.benefit}}""").replace("""class="point">{{icon('check')}}{{p.points""","""class="point">{{icon('date' if p.category!=4 else 'pin')}}{{p.points""")
+    t=t.replace('골프 멤버십과 여행</title>','멤버십 상품 안내</title>')
+    js=home.read('site.js')
+    js=js[:js.index('function detail(id)')]+get('guide.js')+'\n'+js[js.index("const interest=at('interest')"):]
+    js=js.replace("if(prev)prev.close();","if(prev && prev!==reader)prev.close();")
+    js+="""
+const [routeId,routeOption]=location.hash.slice(1).split('/');
+if(items.find(p=>p.id===routeId)?.options[Number(routeOption)-1])storedPlans.set(routeId,Number(routeOption)-1);
+if(items.some(p=>p.id===routeId))detail(routeId);
+else if(!routeId && document.body.dataset.entry==='guide')detail('refund-5');
+"""
+    css=home.read('style.css')+'\n'+get('guide.css')+'\n'+get('paper.css')
+    card=home.read('media/plk-card.svg').split('</title>',1)[1].split('</svg>')[0]
+    emblem='<symbol id="plk-platinum" viewBox="0 0 1000 630" xmlns:xlink="http://www.w3.org/1999/xlink">'+card+'</symbol>'
+    svg=home.read('icons.svg').replace('</defs>',get('symbols.svg')+emblem+'</defs>')
+    data={k:getattr(home,k) for k in 'hq products categories counts menus years brands highlights benefits lineup courses tours life news faq family url src'.split()}
+    data.update(countries=json.loads(home.read('countries.json')),js=js,icons=svg)
+    # Serve the same design from the repository root, the local guide and the portable HTML.
+    for variant in ('site', 'guide', 'portable'):
+        portable=variant=='portable'
+        prefix='proposal/media/' if variant=='site' else 'media/'
+        asset=home.src if portable else lambda name:prefix+name
+        data.update(asset=asset,portable=portable,style=css+'\n:root{--linksPhoto:url("'+asset('plk-cover-srgb.jpg')+'")}')
+        html=home.env.from_string(t).render(**data)
+        if variant=='site':
+            out=home.ROOT.parent/'index.html'
+            entry='home'
+        else:
+            out=home.OUTPUT/'PLK-Seoul-Membership.html' if portable else home.ROOT/'membership.html'
+            entry='guide'
+        out.write_text(html.replace('<body id="top">',f'<body id="top" data-entry="{entry}">'),encoding='utf8')
+        print(out.name,out.stat().st_size)
+if __name__=='__main__':make()
