@@ -1,0 +1,48 @@
+name: Deploy PacificLinks website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Collect public files
+        run: |
+          set -eu
+          mkdir -p _site/proposal _site/output/pdf
+          cp index.html _site/
+          cp -R proposal/media _site/proposal/
+          cp output/pdf/PLK-Membership.pdf output/pdf/PLK-Membership-25.pdf _site/output/pdf/
+          test -s _site/proposal/media/cf-1080.mp4
+          test -s _site/proposal/media/cf-720.mp4
+          grep -q 'data-entry="home"' _site/index.html
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: _site
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
