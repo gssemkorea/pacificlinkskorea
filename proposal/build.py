@@ -34,7 +34,7 @@ menus=[
 ('골프장','golf',[('해외 골프장 찾기','#finder'),('국내 골프장','/golf/korea'),('추천 명문 코스','#featured')]),
 ('골프 여행','travel',[('메이저 대회 투어','#travel'),('해외 골프 여행','https://tourlinks.co.kr/overseas/index/4250'),('국내 골프 여행','https://tourlinks.co.kr/overseas/index/4261'),('컨시어지','/concierge'),('이용 사례','/concierge/cases')]),
 ('PLK 라이프','life',[('PLK Lounge','/life/lounge'),('PLK Mall','https://plkmall.co.kr/shop/list.php?ca_id=001'),('Junior PLK CUP','/life/junior-cup'),('대회·스폰서십','/media/sponsorship'),('앱 다운로드','/app')]),
-('소식','news',[('뉴스와 공지','#news'),('뉴스레터','/media/newsletter'),('지사 블로그','https://blog.naver.com/gssemgroup'),('자주 묻는 질문','#faq')]),
+('소식','news',[('뉴스와 공지','#news'),('지사 갤러리','#gallery'),('뉴스레터','/media/newsletter'),('지사 블로그','https://blog.naver.com/gssemgroup'),('자주 묻는 질문','#faq')]),
 ('회사소개','company',[('수도권지사장 소개','#manager'),('퍼시픽링스 코리아','#company'),('브랜드 필름','#film'),('사업 영역','/company/business'),('국내외 네트워크','/company/networks'),('인재 채용','/recruiting')])]
 years=[('2009','퍼시픽링스 창립'),('2013','PGA 투어 TPC 코스와 제휴'),('2017','한국 법인 설립'),('2022','KLPGA 정규 대회 개최'),('2024','TEAM PLK 창단'),('2025','미국 AJGA와 파트너십 체결')]
 brands=[('plk','퍼시픽링스 코리아','한국 멤버십'),('plj','퍼시픽링스 재팬','일본 멤버십'),('plt','퍼시픽링스 타일랜드','태국 멤버십'),('tourlinks','투어링스','골프 여행'),('mall','PLK Mall','회원 전용 쇼핑'),('lounge','PLK Lounge','골프 스튜디오'),('wgl','WGL','영골퍼 커뮤니티'),('gmk','골프매거진코리아','골프 미디어')]
@@ -59,6 +59,16 @@ faq=[
 family=[('퍼시픽링스 코리아',hq),('투어링스','https://tourlinks.co.kr/'),('PLK Mall','https://plkmall.co.kr/shop/list.php?ca_id=001'),('PLK Lounge','https://www.plklounge.com/'),('골프매거진코리아','https://golfmagazinekorea.com/'),('퍼시픽링스 태국','https://www.pacificlinksthailand.com/')]
 env=Environment(loader=FileSystemLoader(str(ROOT)),undefined=StrictUndefined,autoescape=True,trim_blocks=True,lstrip_blocks=True)
 env.filters['price']=price
+gallery=json.loads(read('gallery.json'))
+albums=gallery['albums'] or gallery['examples']
+for album in albums:
+    if not album['photos'] or not album['title'] or album['category'] not in ('고객 라운드','지사 행사'):
+        raise ValueError(f"잘못된 갤러리 앨범: {album}")
+    for file,alt in album['photos']:
+        path=(ROOT/'media'/file).resolve()
+        if not alt or not path.is_relative_to(ROOT/'media') or not path.is_file():
+            raise ValueError(f"갤러리 사진 경로 또는 설명을 확인하세요: {file}")
+env.globals.update(albums=albums, gallery_sample=not gallery['albums'])
 def build():
     template=env.get_template('main.jinja')
     data={k:v for k,v in globals().items() if k in 'hq products categories counts menus years brands highlights benefits lineup courses tours life news faq family url src'.split()}

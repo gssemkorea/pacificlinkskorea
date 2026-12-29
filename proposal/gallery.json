@@ -1,0 +1,61 @@
+{
+  "albums": [],
+  "examples": [
+    {
+      "category": "고객 라운드",
+      "title": "회원 동반 친선 라운드",
+      "position": "8% 48%",
+      "photos": [
+        ["gallery/ac-three.jpg", "페어웨이에서 샷을 준비하는 세 명의 골퍼"],
+        ["gallery/ac-group.jpg", "두 골퍼가 함께 퍼팅 라인을 보는 모습"],
+        ["bg-hole.jpg", "홀 가까이에 놓인 골프공"]
+      ]
+    },
+    {
+      "category": "지사 행사",
+      "title": "골프대회 시상식",
+      "position": "50% 30%",
+      "photos": [
+        ["highlight-klpga-600.webp", "트로피를 든 골프 선수"],
+        ["highlight-ajga-600.webp", "대회 현수막 앞에서 찍은 단체 사진"]
+      ]
+    },
+    {
+      "category": "고객 라운드",
+      "title": "부부 초청 라운드",
+      "position": "55% 16%",
+      "photos": [
+        ["gallery/px-couple.jpg", "그린 위 두 골퍼"],
+        ["gallery/px-putt.jpg", "깃대 앞에서 퍼팅을 준비하는 골퍼"],
+        ["gallery/px-flag.jpg", "그린 위 핀과 골프공"]
+      ]
+    },
+    {
+      "category": "지사 행사",
+      "title": "골프대회 단체 관람",
+      "photos": [
+        ["major-masters-1170.webp", "물 건너 그린을 둘러싼 관중"],
+        ["major-the-open-1170.webp", "그린 옆 갤러리와 관람석"],
+        ["major-evian-1170.webp", "코스를 따라 줄지어 선 관람객"]
+      ]
+    },
+    {
+      "category": "고객 라운드",
+      "title": "노을빛 저녁 라운드",
+      "position": "50% 0%",
+      "photos": [
+        ["gallery/px-sunset.jpg", "석양을 배경으로 선 두 골퍼"],
+        ["gallery/ac-swing3.jpg", "저녁 하늘 아래 스윙하는 골퍼"],
+        ["bg-warm.jpg", "잔디 위의 두 골프공과 클럽"]
+      ]
+    },
+    {
+      "category": "지사 행사",
+      "title": "실내 골프 교류전",
+      "photos": [
+        ["gallery/bn-sim.jpg", "실내 골프 시뮬레이터"],
+        ["life-mall-800.webp", "퍼시픽링스 골프 기념품"]
+      ]
+    }
+  ]
+}

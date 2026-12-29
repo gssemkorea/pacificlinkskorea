@@ -7,7 +7,9 @@
 <meta name="theme-color" content="#0a1f33">
 <title>퍼시픽링스 코리아 수도권지사 | 골프 멤버십과 여행</title>
 <style>@font-face{font-family:Pretendard;src:url("{{ asset('PretendardVariable.woff2') }}") format("woff2");font-weight:100 900;font-display:swap}
-{{ style|safe }}</style>
+{{ style|safe }}
+{% include 'gallery.css' %}
+</style>
 </head>
 {% macro icon(key) %}<svg class="ic" aria-hidden="true"><use href="#ic-{{key}}"></use></svg>{% endmacro %}
 {% macro dest(path) %}href="{{url(path)}}"{% if not path.startswith('#') %} target="_blank" rel="noopener"{% endif %}{% endmacro %}
@@ -163,6 +165,7 @@
 <div class="insta"><a {{dest('https://www.instagram.com/pacificlinks.korea_official/')}}>{{icon('insta')}} @pacificlinks.korea_official {{icon('diag')}}</a></div>
 </div></section>
 
+{% include 'gallery.jinja' %}
 <section class="section" id="faq"><div class="wrap">{{heading('FAQ','자주 묻는 질문')}}
 <div class="questions">{% for question,answer in faq %}<details {% if loop.index>4 %}class="extra" hidden{% endif %}><summary><b>Q</b>{{question}}{{icon('plus')}}</summary><div><p>{{answer}}</p><button class="listen textlink">{{icon('audio')}}<span>답변 듣기</span></button></div></details>{% endfor %}</div>
 <div class="actions center"><button class="btn outline" id="expand" aria-expanded="false"><span>질문 더 보기</span>{{icon('down')}}</button><a class="textlink" {{dest('/support/faq')}}>본사 고객센터 {{icon('arrow')}}</a></div>
@@ -204,4 +207,6 @@
 <div class="contactButtons"><a class="btn primary" href="tel:01047342000">{{icon('phone')}}전화 상담</a><a class="btn kakao" {{dest('https://pf.kakao.com/_xbHxkQs/chat')}}>{{icon('bubble')}}카카오톡 열기</a></div></div></dialog>
 <script id="products-data" type="application/json">{{products|tojson}}</script>
 {% if portable %}<script type="application/octet-stream" id="movieData">{{asset('cf-1080.mp4')}}</script>{% endif %}
-<script>{{js|safe}}</script></body></html>
+<script>{{js|safe}}</script>
+<script>{% include 'gallery.js' %}</script>
+</body></html>

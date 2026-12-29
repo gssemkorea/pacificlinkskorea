@@ -1,0 +1,50 @@
+<section id="gallery" aria-labelledby="galleryTitle">
+  <div class="wrap">
+    <div class="gallery-head">
+      <div>
+        <p class="tag">Branch Gallery</p>
+        <h2 id="galleryTitle">회원과 함께한 순간</h2>
+        {% if gallery_sample %}<p class="gallery-note">사진과 행사명은 예시이며 실제 지사 활동 기록이 아닙니다.</p>{% endif %}
+      </div>
+      <div class="tabs" role="group" aria-label="앨범 분류">
+        {% for category in ['전체','고객 라운드','지사 행사'] %}
+        {% if loop.first or albums|selectattr('category','equalto',category)|list %}
+        <button data-gallery-filter="{{category}}" aria-pressed="{{'true' if loop.first else 'false'}}" aria-controls="galleryWall">{{category}}</button>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    <div id="galleryWall" data-count="{{ [albums|length,5]|min }}">
+      {% for album in albums %}
+      {% set cover = album.photos[0] %}
+      {% set info = [album.get('date'),album.get('place')]|select|join(' · ') %}
+      <button class="album{% if loop.first %} lead-album{% endif %}" data-album="{{album.category}}" aria-haspopup="dialog" {% if loop.index>5 %}hidden{% endif %}>
+        <span class="album-cover"><img src="{{asset(cover[0])}}" alt="{{cover[1]}}" style="object-position:{{album.get('position','50% 50%')}}" loading="lazy" decoding="async"></span>
+        <span class="album-size" aria-label="사진 {{album.photos|length}}장">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h12v13H8zM4 8v13h12M8 14l4-4 3 3 2-2 3 3M16 7h.1"/></svg>{{album.photos|length}}
+        </span>
+        <span class="album-caption">
+          <span><small>{{album.category}}</small><strong>{{album.title}}</strong>{% if info %}<span class="album-meta">{{info}}</span>{% endif %}</span>
+          <span class="sq">{{icon('diag')}}</span>
+        </span>
+        <template>{% for file,alt in album.photos[1:] %}<img src="{{asset(file)}}" alt="{{alt}}">{% endfor %}</template>
+      </button>
+      {% endfor %}
+    </div>
+    <div class="actions center" id="galleryActions" {% if albums|length<=5 %}hidden{% endif %}>
+      <button class="btn outline" id="galleryMore" aria-controls="galleryWall" aria-expanded="false"><span>앨범 {{albums|length}}개 모두 보기</span>{{icon('down')}}</button>
+    </div>
+  </div>
+</section>
+<dialog id="galleryViewer" aria-labelledby="galleryAlbum">
+  <div>
+    <div><p><span id="galleryInfo"></span>{% if gallery_sample %} · 예시 사진{% endif %}</p><h3 id="galleryAlbum"></h3></div>
+    {{close()}}
+  </div>
+  <img id="galleryPhoto" alt="">
+  <div class="gallery-pager">
+    <button class="sq" aria-label="이전 사진">{{icon('prev')}}</button>
+    <span role="status" aria-atomic="true"></span>
+    <button class="sq" aria-label="다음 사진">{{icon('next')}}</button>
+  </div>
+</dialog>
