@@ -1,8 +1,20 @@
 <div class="inlineGuides">
-  <nav class="guideGroups" aria-label="상품군 바로가기">
+  <nav class="guideJump" aria-label="상품 바로가기">
+    <div class="guideGroups">
     {% for label in ['라이프','프리미엄','반환형','로터스','WGL'] %}
     <button type="button" data-category="{{loop.index}}" aria-label="{{categories[loop.index]}}">{{label}}</button>
     {% endfor %}
+    </div>
+    <div class="guideShortcuts">
+      <label class="guideSelect">
+        <select id="jumpProduct" aria-label="현재 상품 및 8개 상품 바로가기">
+          {% for p in products %}<option value="{{p.id}}">{{p.name}}</option>{% endfor %}
+        </select>{{icon('down')}}
+      </label>
+      <button data-open="compare">{{icon('book')}}비교표</button>
+      <a href="#golf">골프장 {{icon('down')}}</a>
+      <a href="#top" aria-label="맨 위로">{{icon('up')}}</a>
+    </div>
   </nav>
   {% for p in products %}
   <section class="inlineGuide" id="guide-{{p.id}}" data-group="{{p.category}}" aria-label="{{p.name}}">

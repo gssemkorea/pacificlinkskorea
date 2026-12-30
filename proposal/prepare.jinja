@@ -1,0 +1,60 @@
+{% macro chooser(label,id,options) %}
+<label>{{label}}<select id="{{id}}" data-answer="{{label}}">{% for option in options %}<option value="{{'' if option=='미정' else option}}">{{option}}</option>{% endfor %}</select></label>
+{% endmacro %}
+<section class="section {{'softBand' if key=='concierge' else 'tint'}}" id="prepare"><div class="wrap">
+{% if key=='join' %}
+{{heading('MEMBERSHIP','내게 맞는 가입 구성','상품과 가입 구성을 선택하면 비용과 이용 조건을 바로 볼 수 있습니다.')}}
+<div class="prepGrid">
+<div class="prepBody">
+<div class="fields">
+<label>관심 상품<select id="joinProduct"><option value="">아직 정하지 않았어요</option>{% for p in products %}<option value="{{p.id}}">{{p.name}}</option>{% endfor %}</select></label>
+<label id="joinOptionLabel" hidden>가입 구성<select id="joinOption"></select></label>
+</div>
+<div class="joinResult" id="joinResult" aria-live="polite"></div>
+<a class="textlink" id="returnProduct" href="{{url('#products')}}">8개 상품 비교하기 {{icon('arrow')}}</a>
+</div>
+<div class="prepAside">
+<p class="tag">CHECKLIST</p><h3>입회 전 준비사항</h3>
+<div class="tabs" role="group" aria-label="준비사항 구분"><button data-type="개인" aria-pressed="true">개인</button><button data-type="법인" aria-pressed="false">법인</button></div>
+<ul id="checkItems" class="checkItems" aria-live="polite"></ul>
+
+</div></div>
+<div class="actions center">{{consult('입회 상담 신청')}}<a class="btn outline" href="{{guide_pdf}}" target="_blank" rel="noopener">{{icon('book')}}상품 안내서 PDF</a></div>
+{% else %}
+{{heading('PLAN YOUR ROUND' if key=='korea' else 'PLAN YOUR TRIP',{'concierge':'나만의 여행 일정','korea':'라운드 조건 선택','featured':'해외 라운드 계획','major':'직관 투어 계획'}[key],'선택한 내용을 상담창에서 확인하고 수정할 수 있습니다.')}}
+<div class="prepGrid">
+<div class="prepBody">
+<div class="fields">
+{% if key=='korea' %}
+{{chooser('희망 권역','selectedRegion',['수도권','강원·춘천권','충청권','영남권','호남권','제주'])}}
+{{chooser('이용 요일','days',['미정','주중','주말','주중과 주말'])}}
+{{chooser('월 이용 횟수','frequency',['미정','월 1회','월 2회','월 3회','월 4회 이상'])}}
+{{chooser('동반 인원','party',['미정','1인','2인','3인','4인 이상'])}}
+<label class="fieldWide">희망 골프장 또는 출발지<input id="homeCourse" type="text" maxlength="60" placeholder="예) 분당 출발, 차로 1시간 이내" data-answer="희망 골프장 또는 출발지"></label>
+{% else %}
+{% if key=='concierge' %}
+{{chooser('여행 목적','purpose',['미정','가족 여행','출장 중 라운드','동반 라운드'])}}
+<label>여행지<input type="text" maxlength="60" placeholder="예) 태국 방콕" data-answer="여행지"></label>
+{% else %}
+<label class="fieldWide">{{'관심 대회' if key=='major' else '희망 코스'}}<select id="destination" data-answer="{{'관심 대회' if key=='major' else '희망 코스'}}"></select></label>
+{% endif %}
+<label>희망 시기<input type="text" maxlength="45" placeholder="예) 내년 5월 초" data-answer="희망 시기"></label>
+{{chooser('여행 인원','party',['미정','1인','2인','3인','4인','5인 이상'])}}
+{% if key=='major' %}
+{{chooser('라운드 희망','rounds',['미정','관람만','라운드 1회','라운드 2회 이상'])}}
+{{chooser('관람 희망 일수','watch',['미정','1일','2일','3일 이상'])}}
+{% elif key=='featured' %}
+{{chooser('희망 시간대','time',['미정','오전','오후'])}}
+{{chooser('희망 라운드','rounds',['미정','1회','2회','3회 이상'])}}
+{% endif %}
+{% endif %}
+</div>
+{% if key=='concierge' %}
+<fieldset class="extras"><legend>필요한 서비스 <small>복수 선택</small></legend>{% for x in ['골프','항공','이동','숙박','식사·관광'] %}<label><input type="checkbox" value="{{x}}">{{x}}</label>{% endfor %}</fieldset>
+{% endif %}
+</div>
+<div class="prepAside"><p class="tag">YOUR PLAN</p><h3>선택한 상담 내용</h3><p id="requestSummary" aria-live="polite"></p>
+{{consult('강현식 지사장 상담')}}<small>상담 후 실제 이용 가능 여부와 비용을 확인하세요.</small></div>
+</div>
+{% endif %}
+</div></section>

@@ -1,13 +1,3 @@
-'use strict';
-const $=(q,el=document)=>el.querySelector(q), $$=(q,el=document)=>Array.from(el.querySelectorAll(q));
-const items=JSON.parse($('#products-data').textContent);
-const icon = name=>'<svg class="ic" aria-hidden="true"><use href="#ic-'+name+'"></use></svg>';
-const at = id => document.getElementById(id);
-const selectBtn=(query,selected)=> $$(query).forEach(b=>b.setAttribute('aria-pressed',String(b===selected)));
-const money=n=>{
-  const x=Number(n.replaceAll(',',''));
-  return [(x>=10000?Math.floor(x/10000)+'억':''),x%10000?(x%10000).toLocaleString('ko-KR')+'만':''].filter(Boolean).join(' ')+'원';
-};
 const me=at('video'),hero=at('hero'),stage=at('cinema'),movie=at('movie'),controls=at('controls'),mobile=matchMedia('(max-width:860px),(max-height:560px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const source=$('#movieData');
 const movieSrc=source?source.textContent.trim():(mobile.matches?me.dataset.sd:me.dataset.hd);
@@ -131,18 +121,6 @@ addEventListener('resize',measure);document.fonts.ready.then(measure);
 at('closeNotice').onclick=()=>{at('notice').hidden=true;measure()};
 measure();
 
-function openBox(key){
-  const prev=$('dialog[open]');
-  if(prev)prev.close();
-  const dlg=at(key);
-  if(key==='compare')setCompare(innerWidth<925?'5':'all');
-  dlg.showModal();dlg.scrollTop=0;
-  visibility();
-}
-for(const dlg of $$('dialog')){
-   dlg.addEventListener('close',visibility);
-   dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const box=dlg.getBoundingClientRect();if(e.clientX<box.x||e.clientX>box.right||e.clientY<box.y||e.clientY>box.bottom)dlg.close()});
-}
 function chooseGroup(number){
   selectBtn('[data-filter]', $('[data-filter="'+number+'"]'));
   $$('.product').forEach(card=>card.hidden=number!=='0'&&card.dataset.group!==number);
@@ -152,16 +130,33 @@ function visitProducts(group,id){
   const list=$('.inlineGuides');
   if(list && list.offsetWidth){
     const target=id?at('guide-'+id):$('.inlineGuide[data-group="'+group+'"]',list);
+    if(target){
+      const productId=target.id.slice(6);
+      linkJoinPlan(productId,storedPlans.get(productId)??0);
+    }
     (target||at('products')).scrollIntoView();
     return;
   }
   chooseGroup(group);
   (id?at('p-'+id):at('products')).scrollIntoView();
 }
+function updateComparison(){
+  for(const row of $$('#compare tbody tr')){
+    const id=$('[data-detail]',row).dataset.detail;
+    const p=items.find(p=>p.id===id),i=storedPlans.get(id)??0;
+    const [name,fee,annual]=p.options[i],plan=p.conditions?.[i];
+    const term=plan?.term||p.term;
+    const rounds=id==='lotus-valley'?p.rounds:plan?.rounds||p.rounds;
+    const price=id==='wgl-699'&&i?'월 '+money(fee)+' × 12개월':money(fee);
+    const values=[term,rounds,name,price,annual?money(annual):'미표기',p.benefit];
+    $('.comparePlan',row).textContent=name;
+    values.forEach((value,j)=>row.cells[j+1].textContent=value);
+  }
+}
 function setCompare(col){
   selectBtn('[data-column]',document.querySelector('[data-column="'+col+'"]'));
   document.querySelectorAll('.tableWrap tr').forEach(row=>Array.from(row.cells).forEach((c,n)=>{
-    c.hidden=col!=='all'&&n!==0&&n+1!==Number(col)&&!(innerWidth>=620&&n===3);
+    c.hidden=col!=='all'&&n!==0&&n+1!==Number(col);
   }));
   $('.tableWrap').classList.toggle('single',col!=='all');
   $('.tableWrap').scrollLeft=0;
@@ -185,44 +180,8 @@ function detail(id){
   at('fromProduct').onclick=()=>inquiry(id,v.selectedIndex);
   openBox('detail');
 }
-const interest=at('interest'),pick=at('pick'),msg=at('message');
-let eventName='';
-function writeMessage(){
-  const name=interest.selectedOptions[0].text;
-  const caption=interest.value==='event'&&eventName?eventName:name;
-  const v=pick.selectedOptions[0]?' ('+pick.selectedOptions[0].text+')':'';
-  msg.value='안녕하세요, 강현식 지사장님. '+caption+v+(interest.value==='event'?' 참가 일정과 신청 방법이 궁금합니다.':interest.value==='golf'?'의 이용 가능 코스와 예약 조건을 알고 싶습니다.':' 관련 상담과 자료를 요청드립니다.');
-  $('.copyStatus').textContent='';
-}
-function loadOptions(index=0){
-  const p=items.find(p=>p.id===interest.value);pick.replaceChildren();
-  at('pickLabel').hidden=!p;
-  if(p){p.options.forEach((opt,i)=>pick.add(new Option(opt[0],i)));pick.selectedIndex=index}
-  writeMessage();
-}
-function inquiry(id,index=0,event=''){
-  interest.value=id;eventName=event;loadOptions(index);openBox('inquiry');
-}
-interest.onchange=()=>{eventName='';loadOptions()};pick.onchange=writeMessage;
-msg.oninput=()=>$('.copyStatus').textContent='';
-at('copy').onclick=async()=>{
-  let ok=false;
-  try{await navigator.clipboard.writeText(msg.value);ok=true}catch(e){
-    msg.focus();msg.select();try{ok=document.execCommand('copy')}catch(e){}
-  }
-  $('.copyStatus').textContent=ok?'복사했습니다.':'선택한 문구를 복사해 주세요.';
-};
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button,a');
-  $$('details.language[open],details.family[open]').forEach(el=>{if(!el.contains(e.target))el.open=false});
-  if(!b)return;
-  const d=b.dataset;
-  if(b.matches('[data-dismiss]'))b.closest('dialog').close();
-  else if(b.closest('#menu')&&b.tagName==='A')at('menu').close();
-  else if(d.open)openBox(d.open);
-  else if('contact'in d)inquiry(d.contact,0,d.event||'');
-  else if(d.column)setCompare(d.column);
-  else if(d.detail)detail(d.detail);
+function homeAction(b,d){
+  if(d.column)setCompare(d.column);
   else if(d.filter)chooseGroup(d.filter);
   else if(d.category)visitProducts(d.category);
   else if(d.news){
@@ -230,20 +189,7 @@ document.addEventListener('click',e=>{
      $$('[data-news-list]').forEach(n=>n.hidden=n.dataset.newsList!==d.news);
      queue();
   }
-  if(b.closest('.desktop')){
-    const group=b.closest('.desktop>div');
-    group.classList.add('suppress');b.blur();
-  }
-});
-$$('.desktop>div').forEach(group=>{
-  group.addEventListener('pointerleave',()=>group.classList.remove('suppress'));
-  group.addEventListener('focusin',()=>group.classList.remove('suppress'));
-});
-document.addEventListener('keydown',e=>{
- if(e.key!=='Escape')return;
- $$('details.language[open],details.family[open]').forEach(el=>el.open=false);
- if(document.activeElement.closest('.desktop'))document.activeElement.blur();
-});
+}
 const expand=at('expand');
 expand.onclick=()=>{
   const open=expand.getAttribute('aria-expanded')!=='true';

@@ -284,27 +284,81 @@ body.watchingFilm .float,body.watchingFilm .mobilebar{display:none}
  .categories>button{grid-template-columns:1fr;grid-template-rows:auto;padding:20px 20px 16px}
  .categories .textlink{grid-column:1;grid-row:auto;border-top:1px solid var(--edge);margin-top:10px;padding-top:12px}
 }
+.selectHeadline img{height:auto;aspect-ratio:1000/630}
+.joinRoute{display:flex;justify-content:center;margin:-12px auto 20px}
+.showGuides .joinRoute{margin:-5px auto 14px}
+.mobileTop,.comparePlan{display:none}
+.tableWrap.single .comparePlan{display:block;color:var(--soft);font-weight:550;line-height:1.35;font-size:13px}
+#compare .single .textlink{padding:2px 0}
+#compare .single td{font-variant-numeric:tabular-nums}
+#compare .single tr>:nth-child(5),#compare .single tr>:nth-child(6){text-align:right}
+.contactButtons{grid-template-columns:1fr 1.3fr}
+@media(max-width:860px){
+ .mobilebar{grid-template-columns:1.13fr 1fr 1fr;color:var(--blue)}
+ .mobilebar>*{font-size:clamp(14px,3.9vw,16px);gap:5px}
+ .mobilebar .callBranch{background:var(--blue);color:white}
+ .showTools:not(.inGuides,.watchingFilm,.readingGallery) .mobileTop{
+  display:flex;position:fixed;z-index:14;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));
+  width:44px;height:44px;background:white;color:var(--blue);border:1px solid var(--line);box-shadow:0 4px 18px #0b375028
+ }
+ .ending.showTools .mobileTop{bottom:20px}
+ .firstCopy h1 span{display:block}
+ .firstCopy{gap:12px}
+}
+@media(max-width:767px){
+ :root{--section:48px}
+ .head{margin-bottom:24px}
+ .head .intro{font-size:16px;line-height:1.6}
+ #membership:has(.inlineGuides) .categories+.actions{display:none}
+ #compare .tableWrap.single th,#compare .tableWrap.single td{padding:7px 6px}
+ #compare .tableWrap.single td{font-size:15px}
+ #compare .dialog-inner>p:first-child{font-size:14px}
+ #compare .compareBy{margin-top:12px}
+ #compare .tableWrap{margin:14px 0}
+}
+@media(max-width:365px){
+ .contactButtons #copyChat .ic{display:none}
+ .contactButtons{gap:6px}
+}
+.footlogo>div>a{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+@media(max-width:680px){
+  footer .footlogo>div{flex-wrap:wrap;gap:14px}
+  footer .footlogo .family{flex-basis:100%}
+}
 
 /* Same palette, typography, icon family and controls as the main page */
 .inlineGuides,.frameThumb{display:none}
-.showGuides .productList,.showGuides .filters{display:none}
-.showGuides .filterrow{align-items:center;margin:0 0 20px}
-.showGuides .filterrow .textlink{min-height:44px;padding:8px 18px;background:white;border:1px solid var(--line);border-radius:28px}
+.showGuides .productList,.showGuides .filterrow{display:none}
+#products.showGuides{padding-top:28px;margin-top:30px}
 #products.showGuides .head{margin-bottom:16px}
 .showGuides .inlineGuides{display:block}
-.guideGroups{
+.guideJump{
  position:sticky;top:var(--bar);z-index:10;margin-inline:-20px;
- display:flex;justify-content:center;background:white;border-block:1px solid var(--line);
- box-shadow:0 5px 15px #0734480c
+ background:white;box-shadow:0 5px 15px #07344812
 }
-@media(max-width:354px){.guideGroups{margin-inline:-16px}}
+@media(max-width:354px){.guideJump{margin-inline:-16px}}
+.guideGroups{display:flex;justify-content:center;box-shadow:inset 0 -1px var(--line)}
 .guideGroups button{
- position:relative;flex:1 1 auto;max-width:128px;min-height:50px;
+ position:relative;flex:1 1 auto;min-height:42px;
  color:var(--soft);font-size:clamp(14px,3.9vw,16px);font-weight:700
 }
 .guideGroups [aria-current]{color:var(--blue);font-weight:850}
 .guideGroups [aria-current]:after{content:"";position:absolute;inset:auto 8px -1px;height:3px;background:currentColor;border-radius:4px}
-.inlineGuide{scroll-margin-top:34px;padding:12px 0}
+.guideShortcuts{display:grid;grid-template-columns:minmax(0,1fr) auto auto 42px;align-items:center;color:var(--deep);font-size:14px;font-weight:700;padding:0 6px 0 10px}
+.guideShortcuts>a,.guideShortcuts>button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:46px;padding:0 9px}
+.guideShortcuts>a:last-child{font-size:19px;color:var(--blue)}
+.guideSelect{position:relative;display:block;margin:0;min-width:0}
+.guideSelect select{
+ appearance:none;min-height:40px;border:none;background:var(--tint);color:var(--blue);
+ border-radius:9px;padding:5px 20px 5px 8px;font-weight:750;font-size:16px;letter-spacing:-.05em
+}
+.guideSelect .ic{position:absolute;right:6px;top:50%;transform:translateY(-50%)}
+@media(max-width:379px){
+ .guideShortcuts{padding-inline:5px 0}
+ .guideShortcuts>a,.guideShortcuts>button{padding:0 6px}
+ .guideShortcuts>button .ic{display:none}
+}
+.inlineGuide{scroll-margin-top:70px;padding:12px 0}
 .inlineGuide+.inlineGuide{border-top:1px solid var(--line)}
 .inlinePick,.inlineActions,.inlineActions>*{display:flex;align-items:center}
 .inlinePick{margin-top:10px;gap:8px;font-size:15px;font-weight:650}
@@ -312,7 +366,7 @@ body.watchingFilm .float,body.watchingFilm .mobilebar{display:none}
 .inlineSelect{position:relative;flex:1;min-width:0}
 .inlineSelect select{
  appearance:none;cursor:pointer;width:100%;min-height:44px;
- padding:7px 32px 7px 12px;border-radius:10px;border:1px solid var(--metal);
+ text-align:center;text-align-last:center;padding:7px 26px;border-radius:10px;border:1px solid var(--metal);
  font-size:16px;font-weight:700;background:var(--floor);color:white
 }
 .inlineSelect .ic{position:absolute;top:50%;right:10px;transform:translateY(-50%);color:var(--metal)}
@@ -323,7 +377,7 @@ body.watchingFilm .float,body.watchingFilm .mobilebar{display:none}
 .inlineActions a:hover{text-decoration:underline}
 .inlineContact{width:46%;max-width:210px;border-radius:24px;background:var(--metal);color:var(--floor)}
 .inlineContact:hover{background:white}
-.inlineGuide :is(select,button,a){scroll-margin-block:60px 72px}
+.inlineGuide :is(select,button,a){scroll-margin-block:90px 72px}
 .inlineGuide :is(select,button,a):focus-visible{outline:2px solid white;outline-offset:3px}
 @container(max-width:580px){
  .inlineTable .clubCard{--row:9px;--badge:34px}
@@ -331,8 +385,8 @@ body.watchingFilm .float,body.watchingFilm .mobilebar{display:none}
  .inlineTable .clubCard .guideCover{padding-bottom:4cqw}
  .inlineTable .clubCard .feeCell:first-child{padding-top:13cqw}
  .inlineTable .inlinePick{width:49cqw}
- .inlineSelect select{padding-inline:9px 26px}
- .inlineSelect .ic{right:7px}
+ .inlineSelect select{padding-inline:20px}
+ .inlineSelect .ic{right:5px;font-size:14px}
 }
 @container(max-width:390px){
  .inlinePick:has(select)>span{display:none}
@@ -341,8 +395,8 @@ body.watchingFilm .float,body.watchingFilm .mobilebar{display:none}
 @container(max-width:325px){
  .inlineTable .inlinePick{width:52.5cqw;gap:5px}
  .inlineTable .clubCard .plkArt{width:34cqw}
- .inlineSelect select{padding-inline:6px 23px;letter-spacing:-.045em}
- .inlineSelect .ic{right:6px}
+ .inlineSelect select{padding-inline:17px;letter-spacing:-.045em}
+ .inlineSelect .ic{right:3px;font-size:13px}
  .inlineActions{gap:5px}
  .inlineActions>*{font-size:15px}
 }
@@ -1057,11 +1111,11 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 <div class="utility"><div class="wrap"><a href="#faq">고객센터</a><a href="https://www.pacificlinks.co.kr/app" target="_blank" rel="noopener">앱 다운로드</a><details class="language"><summary><svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg> 한국어 <svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary><div><a href="https://www.pacificlinks.co.kr/en/" target="_blank" rel="noopener" lang="en">English<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/ja/" target="_blank" rel="noopener" lang="ja">日本語<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/zh/" target="_blank" rel="noopener" lang="zh">简体中文<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/th/" target="_blank" rel="noopener" lang="th">ไทย<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></details></div></div>
 <header id="header"><div class="wrap nav">
 <a class="logo" href="#top" aria-label="퍼시픽링스 수도권지사 홈"><img src="proposal/media/logo.svg" alt="PACIFICLINKS KOREA"><span>수도권지사</span></a>
-<nav aria-label="주요 메뉴" class="desktop"><div><a href="#membership">멤버십</a><div class="dropdown"><a href="#membership">멤버십 혜택</a><a href="#products">8개 상품 안내</a><a href="https://www.pacificlinks.co.kr/membership/join" target="_blank" rel="noopener">입회 방법<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/membership/rule" target="_blank" rel="noopener">이용관리규정<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="#contact">지사 상담</a></div></div><div><a href="#golf">골프장</a><div class="dropdown"><a href="#finder">해외 골프장 찾기</a><a href="https://www.pacificlinks.co.kr/golf/korea" target="_blank" rel="noopener">국내 골프장<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="#featured">추천 명문 코스</a></div></div><div><a href="#travel">골프 여행</a><div class="dropdown"><a href="#travel">메이저 대회 투어</a><a href="https://tourlinks.co.kr/overseas/index/4250" target="_blank" rel="noopener">해외 골프 여행<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://tourlinks.co.kr/overseas/index/4261" target="_blank" rel="noopener">국내 골프 여행<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/concierge" target="_blank" rel="noopener">컨시어지<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/concierge/cases" target="_blank" rel="noopener">이용 사례<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></div><div><a href="#life">PLK 라이프</a><div class="dropdown"><a href="https://www.pacificlinks.co.kr/life/lounge" target="_blank" rel="noopener">PLK Lounge<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener">PLK Mall<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/life/junior-cup" target="_blank" rel="noopener">Junior PLK CUP<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/media/sponsorship" target="_blank" rel="noopener">대회·스폰서십<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/app" target="_blank" rel="noopener">앱 다운로드<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></div><div><a href="#news">소식</a><div class="dropdown"><a href="#news">뉴스와 공지</a><a href="#gallery">지사 갤러리</a><a href="https://www.pacificlinks.co.kr/media/newsletter" target="_blank" rel="noopener">뉴스레터<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://blog.naver.com/gssemgroup" target="_blank" rel="noopener">지사 블로그<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="#faq">자주 묻는 질문</a></div></div><div><a href="#company">회사소개</a><div class="dropdown"><a href="#manager">수도권지사장 소개</a><a href="#company">퍼시픽링스 코리아</a><a href="#film">브랜드 필름</a><a href="https://www.pacificlinks.co.kr/company/business" target="_blank" rel="noopener">사업 영역<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/company/networks" target="_blank" rel="noopener">국내외 네트워크<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></div></nav>
+<nav aria-label="주요 메뉴" class="desktop"><div><a href="#membership">멤버십</a><div class="dropdown"><a href="#membership">멤버십 혜택</a><a href="#products">8개 상품 안내</a><a href="membership/join/">입회 방법</a><a href="https://www.pacificlinks.co.kr/membership/rule" target="_blank" rel="noopener">이용관리규정<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="#contact">지사 상담</a></div></div><div><a href="#golf">골프장</a><div class="dropdown"><a href="#finder">해외 골프장 찾기</a><a href="golf/korea/">국내 골프장</a><a href="golf/featured/">추천 명문 코스</a></div></div><div><a href="#travel">골프 여행</a><div class="dropdown"><a href="travel/major/">메이저 대회 투어</a><a href="https://tourlinks.co.kr/overseas/index/4250" target="_blank" rel="noopener">해외 골프 여행<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://tourlinks.co.kr/overseas/index/4261" target="_blank" rel="noopener">국내 골프 여행<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="concierge/">컨시어지</a><a href="concierge/#cases">이용 사례</a></div></div><div><a href="#life">PLK 라이프</a><div class="dropdown"><a href="https://www.pacificlinks.co.kr/life/lounge" target="_blank" rel="noopener">PLK Lounge<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener">PLK Mall<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/life/junior-cup" target="_blank" rel="noopener">Junior PLK CUP<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/media/sponsorship" target="_blank" rel="noopener">대회·스폰서십<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/app" target="_blank" rel="noopener">앱 다운로드<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></div><div><a href="#news">소식</a><div class="dropdown"><a href="#news">뉴스와 공지</a><a href="#gallery">지사 갤러리</a><a href="https://www.pacificlinks.co.kr/media/newsletter" target="_blank" rel="noopener">뉴스레터<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://blog.naver.com/gssemgroup" target="_blank" rel="noopener">지사 블로그<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="#faq">자주 묻는 질문</a></div></div><div><a href="#company">회사소개</a><div class="dropdown"><a href="#manager">수도권지사장 소개</a><a href="#company">퍼시픽링스 코리아</a><a href="#film">브랜드 필름</a><a href="https://www.pacificlinks.co.kr/company/business" target="_blank" rel="noopener">사업 영역<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/company/networks" target="_blank" rel="noopener">국내외 네트워크<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></div></nav>
 <div class="navcta"><a class="telephone" href="tel:01047342000"><svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg>010-4734-2000</a><button class="btn primary sm" data-contact="">상담 신청</button><button class="sq mobile" data-open="menu" aria-label="전체 메뉴" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#ic-menu"></use></svg></button></div>
 </div></header>
 <dialog id="menu" aria-labelledby="menutitle"><div class="dialog-head"><b id="menutitle">수도권지사</b><button class="sq" data-dismiss aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg></button></div><div class="dialog-inner">
-<nav><div><a class="mobile-title" href="#membership">멤버십 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="#membership">멤버십 혜택</a><a href="#products">8개 상품 안내</a><a href="https://www.pacificlinks.co.kr/membership/join" target="_blank" rel="noopener">입회 방법</a><a href="https://www.pacificlinks.co.kr/membership/rule" target="_blank" rel="noopener">이용관리규정</a><a href="#contact">지사 상담</a></div></div><div><a class="mobile-title" href="#golf">골프장 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="#finder">해외 골프장 찾기</a><a href="https://www.pacificlinks.co.kr/golf/korea" target="_blank" rel="noopener">국내 골프장</a><a href="#featured">추천 명문 코스</a></div></div><div><a class="mobile-title" href="#travel">골프 여행 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="#travel">메이저 대회 투어</a><a href="https://tourlinks.co.kr/overseas/index/4250" target="_blank" rel="noopener">해외 골프 여행</a><a href="https://tourlinks.co.kr/overseas/index/4261" target="_blank" rel="noopener">국내 골프 여행</a><a href="https://www.pacificlinks.co.kr/concierge" target="_blank" rel="noopener">컨시어지</a><a href="https://www.pacificlinks.co.kr/concierge/cases" target="_blank" rel="noopener">이용 사례</a></div></div><div><a class="mobile-title" href="#life">PLK 라이프 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="https://www.pacificlinks.co.kr/life/lounge" target="_blank" rel="noopener">PLK Lounge</a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener">PLK Mall</a><a href="https://www.pacificlinks.co.kr/life/junior-cup" target="_blank" rel="noopener">Junior PLK CUP</a><a href="https://www.pacificlinks.co.kr/media/sponsorship" target="_blank" rel="noopener">대회·스폰서십</a><a href="https://www.pacificlinks.co.kr/app" target="_blank" rel="noopener">앱 다운로드</a></div></div><div><a class="mobile-title" href="#news">소식 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="#news">뉴스와 공지</a><a href="#gallery">지사 갤러리</a><a href="https://www.pacificlinks.co.kr/media/newsletter" target="_blank" rel="noopener">뉴스레터</a><a href="https://blog.naver.com/gssemgroup" target="_blank" rel="noopener">지사 블로그</a><a href="#faq">자주 묻는 질문</a></div></div><div><a class="mobile-title" href="#company">회사소개 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="#manager">수도권지사장 소개</a><a href="#company">퍼시픽링스 코리아</a><a href="#film">브랜드 필름</a><a href="https://www.pacificlinks.co.kr/company/business" target="_blank" rel="noopener">사업 영역</a><a href="https://www.pacificlinks.co.kr/company/networks" target="_blank" rel="noopener">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용</a></div></div></nav>
+<nav><div><a class="mobile-title" href="#membership">멤버십 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="#membership">멤버십 혜택</a><a href="#products">8개 상품 안내</a><a href="membership/join/">입회 방법</a><a href="https://www.pacificlinks.co.kr/membership/rule" target="_blank" rel="noopener">이용관리규정</a><a href="#contact">지사 상담</a></div></div><div><a class="mobile-title" href="#golf">골프장 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="#finder">해외 골프장 찾기</a><a href="golf/korea/">국내 골프장</a><a href="golf/featured/">추천 명문 코스</a></div></div><div><a class="mobile-title" href="#travel">골프 여행 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="travel/major/">메이저 대회 투어</a><a href="https://tourlinks.co.kr/overseas/index/4250" target="_blank" rel="noopener">해외 골프 여행</a><a href="https://tourlinks.co.kr/overseas/index/4261" target="_blank" rel="noopener">국내 골프 여행</a><a href="concierge/">컨시어지</a><a href="concierge/#cases">이용 사례</a></div></div><div><a class="mobile-title" href="#life">PLK 라이프 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="https://www.pacificlinks.co.kr/life/lounge" target="_blank" rel="noopener">PLK Lounge</a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener">PLK Mall</a><a href="https://www.pacificlinks.co.kr/life/junior-cup" target="_blank" rel="noopener">Junior PLK CUP</a><a href="https://www.pacificlinks.co.kr/media/sponsorship" target="_blank" rel="noopener">대회·스폰서십</a><a href="https://www.pacificlinks.co.kr/app" target="_blank" rel="noopener">앱 다운로드</a></div></div><div><a class="mobile-title" href="#news">소식 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="#news">뉴스와 공지</a><a href="#gallery">지사 갤러리</a><a href="https://www.pacificlinks.co.kr/media/newsletter" target="_blank" rel="noopener">뉴스레터</a><a href="https://blog.naver.com/gssemgroup" target="_blank" rel="noopener">지사 블로그</a><a href="#faq">자주 묻는 질문</a></div></div><div><a class="mobile-title" href="#company">회사소개 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="#manager">수도권지사장 소개</a><a href="#company">퍼시픽링스 코리아</a><a href="#film">브랜드 필름</a><a href="https://www.pacificlinks.co.kr/company/business" target="_blank" rel="noopener">사업 영역</a><a href="https://www.pacificlinks.co.kr/company/networks" target="_blank" rel="noopener">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용</a></div></div></nav>
 <a href="#manager" class="mobile-title">강현식 지사장 소개 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
 <a class="mobile-title" href="tel:01047342000">010-4734-2000 <svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg></a>
 <div class="mobile-title"><details class="language"><summary><svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg> 한국어 <svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary><div><a href="https://www.pacificlinks.co.kr/en/" target="_blank" rel="noopener" lang="en">English<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/ja/" target="_blank" rel="noopener" lang="ja">日本語<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/zh/" target="_blank" rel="noopener" lang="zh">简体中文<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/th/" target="_blank" rel="noopener" lang="th">ไทย<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></details><button data-open="alerts" class="textlink">알림 보기</button></div></div></dialog>
@@ -1078,18 +1132,17 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 <button id="sound" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-audio"></use></svg><span>소리 켜기</span></button>
 <button id="pause"><svg class="ic" aria-hidden="true"><use href="#ic-pause"></use></svg><span>일시정지</span></button>
 </div>
-<a class="cue" href="#manager"><b>주말 라운드, 국내 280여 개 골프장에서 그린피 절반으로</b><small>SCROLL <svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></small></a>
+<a class="cue" href="#manager"><b>수도권지사장 소개</b><small>SCROLL <svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></small></a>
 <div class="firstCopy"><div class="tag">Pacific Links Korea · 수도권지사</div>
-<h1><span>주말 라운드,</span> <span>국내 280여 개 골프장에서</span> <span>그린피 절반으로</span></h1>
-<p>멤버십 한 장으로 국내 280여 개, 해외 1,000여 개 골프장까지. 개인·법인 멤버십을 담당 지사장이 직접 안내합니다.</p>
-<div class="actions"><a class="btn primary" href="#products">내게 맞는 상품 확인</a><button class="btn ghost" data-contact="">자료 받기</button></div>
-<small>강현식 지사장 &nbsp;·&nbsp; 라이프 멤버십은 정산 그린피의 50% 부담</small>
+<h1><span>라이프 멤버십</span> <span>정산 그린피는 절반만</span></h1>
+<p>주로 가는 지역과 연간 라운드 횟수에 맞춰 개인·법인 멤버십을 비교해 보세요.</p>
+<div class="actions"><a class="btn primary" href="#products">8개 상품 보기 <svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></a></div>
 </div></div></section>
 
 <section id="manager" aria-labelledby="managerTitle"><div class="wrap manager">
 <div class="mc"><div class="tag">SINCE 2009 · PACIFICLINKS KOREA</div>
 <h2 id="managerTitle">골프,<br><em>그 이상의 라이프</em></h2>
-<p>국내 280여 개, 해외 1,000여 개 골프장.<br>수도권지사 강현식 지사장이 직접 안내합니다.</p></div>
+<p>주말 예약부터 동반자 혜택까지<br>강현식 지사장이 직접 안내합니다.</p></div>
 <figure class="person"><img src="proposal/media/manager.png" alt="멤버십 카드를 든 강현식 지사장" width="760" height="929"><figcaption>퍼시픽링스 코리아 수도권지사<strong>강현식 지사장</strong></figcaption></figure>
 <div class="mb"><div class="offer"><div><small>최대</small><b>100%</b></div><span><small>GREEN FEE BENEFIT</small>그린피 면제 · 평생 할인</span></div>
 <p class="fine">프리미엄 소멸형과 5년 반환형 올그린은 정산 그린피 100% 혜택,<br>라이프는 정산 그린피 50% 혜택이 적용됩니다.</p>
@@ -1103,7 +1156,7 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 </div></section>
 
 <section class="section tint" id="company"><div class="wrap">
-<div class="head"><p class="tag">COMPANY</p><h2>2009년부터 이어 온 글로벌 골프 네트워크</h2><p class="intro">북미에서 출발해 한국, 일본, 태국으로 골프의 무대를 넓혀 왔습니다.</p></div>
+<div class="head"><p class="tag">COMPANY</p><h2>북미에서 아시아로 넓어진 골프 네트워크</h2></div>
 <ol class="years"><li><b>2009</b><span>퍼시픽링스 창립</span></li><li><b>2013</b><span>PGA 투어 TPC 코스와 제휴</span></li><li><b>2017</b><span>한국 법인 설립</span></li><li><b>2022</b><span>KLPGA 정규 대회 개최</span></li><li><b>2024</b><span>TEAM PLK 창단</span></li><li><b>2025</b><span>미국 AJGA와 파트너십 체결</span></li></ol>
 <h3 class="center">3개국 · 8개 브랜드</h3>
 <div class="brands"><div><img loading="lazy" alt="" src="proposal/media/brand-plk-360.webp"><strong>퍼시픽링스 코리아</strong><small>한국 멤버십</small></div><div><img loading="lazy" alt="" src="proposal/media/brand-plj-360.webp"><strong>퍼시픽링스 재팬</strong><small>일본 멤버십</small></div><div><img loading="lazy" alt="" src="proposal/media/brand-plt-360.webp"><strong>퍼시픽링스 타일랜드</strong><small>태국 멤버십</small></div><div><img loading="lazy" alt="" src="proposal/media/brand-tourlinks-360.webp"><strong>투어링스</strong><small>골프 여행</small></div><div><img loading="lazy" alt="" src="proposal/media/brand-mall-360.webp"><strong>PLK Mall</strong><small>회원 전용 쇼핑</small></div><div><img loading="lazy" alt="" src="proposal/media/brand-lounge-360.webp"><strong>PLK Lounge</strong><small>골프 스튜디오</small></div><div><img loading="lazy" alt="" src="proposal/media/brand-wgl-360.webp"><strong>WGL</strong><small>영골퍼 커뮤니티</small></div><div><img loading="lazy" alt="" src="proposal/media/brand-gmk-360.webp"><strong>골프매거진코리아</strong><small>골프 미디어</small></div></div>
@@ -1126,11 +1179,11 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 <div class="benefits">
 <article>
 <img class="benefitPhoto" src="proposal/media/bg-macro.jpg" alt="" loading="lazy" decoding="async">
-<i><svg class="ic" aria-hidden="true"><use href="#ic-flag"></use></svg></i><h3>라이프 멤버십 그린피 50%</h3><p>평생형으로 가입하면 매년 연회비를 내고 라운드마다 정산 그린피의 절반을 부담합니다.</p>
+<i><svg class="ic" aria-hidden="true"><use href="#ic-flag"></use></svg></i><h3>라운드 횟수에 맞춘 평생형</h3><p>라이프 멤버십은 연 30회와 50회 중 선택할 수 있고, 해외 이용 횟수가 추가됩니다.</p>
 </article>
 <article>
 <img class="benefitPhoto" src="proposal/media/course-yas-links-370.webp" alt="" loading="lazy" decoding="async">
-<i><svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg></i><h3>국내 280여 개, 해외 1,000여 개</h3><p>수도권에서 제주까지, 해외 50여 개국에 걸친 제휴 코스를 하나의 멤버십으로 이용하세요.</p>
+<i><svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg></i><h3>한 장으로 국내외 코스 이용</h3><p>가까운 주말 라운드부터 해외 골프 여행까지, 상품별 제휴 코스에서 이용하세요.</p>
 </article>
 <article>
 <img class="benefitPhoto" src="proposal/media/course-tpc-sawgrass-370.webp" alt="" loading="lazy" decoding="async">
@@ -1138,10 +1191,10 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 </article>
 <article>
 <img class="benefitPhoto" src="proposal/media/golf-korea-1200.webp" alt="" loading="lazy" decoding="async">
-<i><svg class="ic" aria-hidden="true"><use href="#ic-mobile"></use></svg></i><h3>앱으로 예약과 이용 내역 확인</h3><p>회원 전용 앱에서 원하는 일정으로 직접 예약하고 남은 이용 횟수를 확인하세요.</p>
+<i><svg class="ic" aria-hidden="true"><use href="#ic-mobile"></use></svg></i><h3>회원 전용 앱</h3><p>원하는 날짜에 직접 예약하고 남은 이용 횟수를 확인하세요.</p>
 </article>
 </div>
-<div class="selectHeadline"><img loading="lazy" alt="퍼시픽링스 멤버십 카드" src="proposal/media/plk-card.svg"><h3>나에게 맞는 멤버십</h3><p>이용 기간과 입회금 반환 조건으로 먼저 살펴보세요.</p></div>
+<div class="selectHeadline"><img loading="lazy" alt="퍼시픽링스 멤버십 카드" src="proposal/media/plk-card.svg" width="1000" height="630"><h3>나에게 맞는 멤버십</h3><p>이용 기간과 입회금 반환 조건으로 먼저 살펴보세요.</p></div>
 <div class="three categories">
 <button data-category="1">
 <img class="categoryPhoto" src="proposal/media/course-tpc-scottsdale-370.webp" alt="" loading="lazy" decoding="async">
@@ -1166,6 +1219,7 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 </div>
 <div class="wrap" id="products">
 <div class="head"><p class="tag">MEMBERSHIP</p><h2>한눈에 보는 8가지 멤버십</h2><p class="intro">관심 있는 상품의 입회비와 이용 조건을 살펴보세요.</p></div>
+<div class="joinRoute"><a class="textlink" href="membership/join/" data-join>입회 절차와 준비사항 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div>
 <div class="splitline filterrow"><div class="filters" aria-label="상품 분류"><button data-filter="0" aria-pressed="true">전체<small>8</small></button><button data-filter="1" aria-pressed="false">라이프 (평생형)<small>2</small></button><button data-filter="2" aria-pressed="false">프리미엄 소멸형<small>2</small></button><button data-filter="3" aria-pressed="false">5년 반환형<small>2</small></button><button data-filter="4" aria-pressed="false">해외 리조트 멤버십<small>1</small></button><button data-filter="5" aria-pressed="false">WGL 멤버십<small>1</small></button></div><button class="textlink" data-open="compare"><svg class="ic" aria-hidden="true"><use href="#ic-book"></use></svg>상품 비교표</button></div>
 <div class="productList" aria-live="polite"><article class="product" data-group="1" id="p-life-30">
 <img class="productPhoto" src="proposal/media/bg-tee.jpg" alt="" loading="lazy" decoding="async">
@@ -1225,12 +1279,23 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 <div class="productBtns"><button data-detail="wgl-699" class="textlink">상품 안내서 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button><button class="btn outline xs" data-contact="wgl-699">이 상품 상담</button></div>
 </article></div>
 <div class="inlineGuides">
-  <nav class="guideGroups" aria-label="상품군 바로가기">
+  <nav class="guideJump" aria-label="상품 바로가기">
+    <div class="guideGroups">
     <button type="button" data-category="1" aria-label="라이프 (평생형)">라이프</button>
     <button type="button" data-category="2" aria-label="프리미엄 소멸형">프리미엄</button>
     <button type="button" data-category="3" aria-label="5년 반환형">반환형</button>
     <button type="button" data-category="4" aria-label="해외 리조트 멤버십">로터스</button>
     <button type="button" data-category="5" aria-label="WGL 멤버십">WGL</button>
+    </div>
+    <div class="guideShortcuts">
+      <label class="guideSelect">
+        <select id="jumpProduct" aria-label="현재 상품 및 8개 상품 바로가기">
+<option value="life-30">라이프 30</option><option value="life-50">라이프 50</option><option value="premium-expire">프리미엄 소멸형</option><option value="premium-gold">프리미엄 골드</option><option value="refund-5">5년 반환형</option><option value="refund-30">5년 반환형 30</option><option value="lotus-valley">로터스 밸리</option><option value="wgl-699">WGL 699</option>        </select><svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg>
+      </label>
+      <button data-open="compare"><svg class="ic" aria-hidden="true"><use href="#ic-book"></use></svg>비교표</button>
+      <a href="#golf">골프장 <svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></a>
+      <a href="#top" aria-label="맨 위로"><svg class="ic" aria-hidden="true"><use href="#ic-up"></use></svg></a>
+    </div>
   </nav>
   <section class="inlineGuide" id="guide-life-30" data-group="1" aria-label="라이프 30">
     <div class="inlineTable"></div>
@@ -1348,27 +1413,26 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
     </div>
   </section>
 </div><div class="corp-banner"><div><h3>법인 멤버십을 찾으시나요?</h3><p>접대와 임직원 복지에 맞춰 기명·무기명 구성과 위임 조건을 안내합니다.</p></div><button type="button" class="btn primary" data-contact="corp">법인 상담<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button></div>
-<p class="note">상품과 권역에 따라 이용 범위가 다릅니다. <a href="https://www.pacificlinks.co.kr/membership/product" target="_blank" rel="noopener">상품 안내 원문 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></p>
 </div></section>
 <section class="section" id="golf"><div class="wrap">
-<div class="head"><p class="tag">GOLF COURSES</p><h2>어디에서 라운드하고 싶으세요?</h2><p class="intro">국내 280여 개, 해외 50여 개국 1,000여 개 제휴 골프장을 만나보세요.</p></div>
-<div class="two golf"><a href="https://www.pacificlinks.co.kr/golf/korea" target="_blank" rel="noopener"><img alt="" src="proposal/media/golf-korea-1200.webp" loading="lazy"><div><small class="tag">KOREA</small><h3>국내 골프장</h3><p>280여 개 · 6개 권역</p><b>국내 골프장 보기<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></b></div></a><a href="#finder"><img alt="" src="proposal/media/golf-global-1200.webp" loading="lazy"><div><small class="tag">GLOBAL</small><h3>해외 골프장</h3><p>50여 개국 · 1,000여 개</p><b>해외 골프장 찾기<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></b></div></a></div>
+<div class="head"><p class="tag">GOLF COURSES</p><h2>어디에서 라운드하고 싶으세요?</h2></div>
+<div class="two golf"><a href="golf/korea/"><img alt="" src="proposal/media/golf-korea-1200.webp" loading="lazy"><div><small class="tag">KOREA</small><h3>국내 골프장</h3><p>280여 개 · 6개 권역</p><b>국내 골프장 보기<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></b></div></a><a href="#finder"><img alt="" src="proposal/media/golf-global-1200.webp" loading="lazy"><div><small class="tag">GLOBAL</small><h3>해외 골프장</h3><p>50여 개국 · 1,000여 개</p><b>해외 골프장 찾기<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></b></div></a></div>
 <form id="finder" action="https://www.pacificlinks.co.kr/golf/global" target="_blank" rel="noopener" method="get">
 <h3>해외 골프장 찾기</h3>
 <label>국가<select name="country"><option value="">전체 국가</option><option value="CN">중국</option><option value="US">미국</option><option value="TH">태국</option><option value="JP">일본</option><option value="FR">프랑스</option><option value="VN">베트남</option><option value="AU">호주</option><option value="ID">인도네시아</option><option value="ES">스페인</option><option value="GB">영국</option><option value="DE">독일</option><option value="NZ">뉴질랜드</option><option value="AE">아랍에미리트</option><option value="MY">말레이시아</option><option value="PT">포르투갈</option><option value="IT">이탈리아</option><option value="CA">캐나다</option><option value="PH">필리핀</option><option value="KH">캄보디아</option><option value="IE">아일랜드</option><option value="ZA">남아프리카공화국</option><option value="SG">싱가포르</option><option value="MA">모로코</option><option value="LT">리투아니아</option><option value="MX">멕시코</option><option value="AT">오스트리아</option><option value="FI">핀란드</option><option value="EG">이집트</option><option value="OM">오만</option><option value="MU">모리셔스</option><option value="DO">도미니카공화국</option><option value="MM">미얀마</option><option value="BN">브루나이</option><option value="AZ">아제르바이잔</option><option value="NC">뉴칼레도니아</option><option value="GR">그리스</option><option value="TR">터키</option><option value="NL">네덜란드</option><option value="TN">튀니지</option><option value="CY">사이프러스</option><option value="EE">에스토니아</option><option value="RU">러시아</option><option value="QA">카타르</option><option value="JO">요르단</option><option value="BH">바레인</option><option value="JM">자메이카</option><option value="VC">세인트빈센트 그레나딘</option><option value="CH">스위스</option><option value="DK">덴마크</option></select></label>
 <label>골프장 이름<input type="search" name="q" placeholder="예: TPC Sawgrass" maxlength="50"></label>
 <button class="btn primary" type="submit"><svg class="ic" aria-hidden="true"><use href="#ic-search"></use></svg>검색</button></form>
-<div id="featured" class="splitline"><h3>추천 명문 코스</h3><a class="textlink" href="https://www.pacificlinks.co.kr/golf/featured" target="_blank" rel="noopener">전체 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div>
-<div class="four tiles"><a href="https://www.pacificlinks.co.kr/golf/featured#tpc-scottsdale" target="_blank" rel="noopener"><div class="photo"><img alt="" loading="lazy" src="proposal/media/course-tpc-scottsdale-370.webp"></div><div class="tileTxt"><small>Arizona, USA</small><h3>TPC Scottsdale</h3><p>스타디움 코스의 갤러리석으로 유명한 16번 홀</p></div></a><a href="https://www.pacificlinks.co.kr/golf/featured#tpc-sawgrass" target="_blank" rel="noopener"><div class="photo"><img alt="" loading="lazy" src="proposal/media/course-tpc-sawgrass-370.webp"></div><div class="tileTxt"><small>Florida, USA</small><h3>TPC Sawgrass</h3><p>17번 홀 아일랜드 그린을 만나는 코스</p></div></a><a href="https://www.pacificlinks.co.kr/golf/featured#le-golf-national" target="_blank" rel="noopener"><div class="photo"><img alt="" loading="lazy" src="proposal/media/course-le-golf-national-370.webp"></div><div class="tileTxt"><small>Paris, France</small><h3>Le Golf National</h3><p>파리 근교에서 만나는 챔피언십 코스</p></div></a><a href="https://www.pacificlinks.co.kr/golf/featured#yas-links" target="_blank" rel="noopener"><div class="photo"><img alt="" loading="lazy" src="proposal/media/course-yas-links-370.webp"></div><div class="tileTxt"><small>Abu Dhabi, UAE</small><h3>Yas Links Abu Dhabi</h3><p>해안선을 따라 펼쳐지는 링크스 코스</p></div></a></div>
+<div id="featured" class="splitline"><h3>추천 명문 코스</h3><a class="textlink" href="golf/featured/">전체 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div>
+<div class="four tiles"><a href="golf/featured/#tpc-scottsdale"><div class="photo"><img alt="" loading="lazy" src="proposal/media/course-tpc-scottsdale-370.webp"></div><div class="tileTxt"><small>Arizona, USA</small><h3>TPC Scottsdale</h3><p>스타디움 코스의 갤러리석으로 유명한 16번 홀</p></div></a><a href="golf/featured/#tpc-sawgrass"><div class="photo"><img alt="" loading="lazy" src="proposal/media/course-tpc-sawgrass-370.webp"></div><div class="tileTxt"><small>Florida, USA</small><h3>TPC Sawgrass</h3><p>17번 홀 아일랜드 그린을 만나는 코스</p></div></a><a href="golf/featured/#le-golf-national"><div class="photo"><img alt="" loading="lazy" src="proposal/media/course-le-golf-national-370.webp"></div><div class="tileTxt"><small>Paris, France</small><h3>Le Golf National</h3><p>파리 근교에서 만나는 챔피언십 코스</p></div></a><a href="golf/featured/#yas-links"><div class="photo"><img alt="" loading="lazy" src="proposal/media/course-yas-links-370.webp"></div><div class="tileTxt"><small>Abu Dhabi, UAE</small><h3>Yas Links Abu Dhabi</h3><p>해안선을 따라 펼쳐지는 링크스 코스</p></div></a></div>
 <p class="note">제휴 코스와 이용 조건은 운영 상황에 따라 달라질 수 있습니다.</p>
 <div class="actions center"><button type="button" class="btn outline" data-contact="golf">수도권 골프장 상담<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button></div></div></section>
 
 <section id="travel" class="section tint"><div class="wrap">
 <div class="head"><p class="tag">GOLF TRAVEL</p><h2>메이저 대회를 현장에서 만나는 골프 여행</h2><p class="intro">경기 관람과 라운드, 항공과 숙박을 원하는 일정에 맞춰 준비하세요.</p></div>
-<div class="four tiles tours"><a href="https://www.pacificlinks.co.kr/travel/major/03" target="_blank" rel="noopener"><div class="photo"><img loading="lazy" src="proposal/media/major-masters-1170.webp" alt=""><span>6박 8일</span></div><div class="tileTxt"><small>미국 · 조지아</small><h3>마스터스 토너먼트 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></h3></div></a><a href="https://www.pacificlinks.co.kr/travel/major/09" target="_blank" rel="noopener"><div class="photo"><img loading="lazy" src="proposal/media/major-the-open-1170.webp" alt=""><span>7박 9일</span></div><div class="tileTxt"><small>영국 · 머지사이드</small><h3>디 오픈 챔피언십 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></h3></div></a><a href="https://www.pacificlinks.co.kr/travel/major/08" target="_blank" rel="noopener"><div class="photo"><img loading="lazy" src="proposal/media/major-us-womens-open-1170.webp" alt=""><span>7박 9일</span></div><div class="tileTxt"><small>미국 · 캘리포니아</small><h3>US여자오픈 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></h3></div></a><a href="https://www.pacificlinks.co.kr/travel/major/10" target="_blank" rel="noopener"><div class="photo"><img loading="lazy" src="proposal/media/major-evian-1170.webp" alt=""><span>8박 10일</span></div><div class="tileTxt"><small>프랑스 · 에비앙</small><h3>아문디 에비앙 챔피언십 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></h3></div></a></div>
+<div class="four tiles tours"><a href="travel/major/#masters"><div class="photo"><img loading="lazy" src="proposal/media/major-masters-1170.webp" alt=""><span>6박 8일</span></div><div class="tileTxt"><small>미국 · 조지아</small><h3>마스터스 토너먼트 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></h3></div></a><a href="travel/major/#the-open"><div class="photo"><img loading="lazy" src="proposal/media/major-the-open-1170.webp" alt=""><span>7박 9일</span></div><div class="tileTxt"><small>영국 · 머지사이드</small><h3>디 오픈 챔피언십 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></h3></div></a><a href="travel/major/#us-womens-open"><div class="photo"><img loading="lazy" src="proposal/media/major-us-womens-open-1170.webp" alt=""><span>7박 9일</span></div><div class="tileTxt"><small>미국 · 캘리포니아</small><h3>US여자오픈 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></h3></div></a><a href="travel/major/#evian"><div class="photo"><img loading="lazy" src="proposal/media/major-evian-1170.webp" alt=""><span>8박 10일</span></div><div class="tileTxt"><small>프랑스 · 에비앙</small><h3>아문디 에비앙 챔피언십 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></h3></div></a></div>
 <div class="tourlinks"><div><h3>투어링스 골프 여행</h3><p>국내외 여행 상품과 예약은 투어링스에서 운영합니다.</p></div><div class="actions">
 <a class="btn outline" href="https://tourlinks.co.kr/overseas/index/4250" target="_blank" rel="noopener">해외 골프 여행 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a class="btn outline" href="https://tourlinks.co.kr/overseas/index/4261" target="_blank" rel="noopener">국내 골프 여행 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
-</div></div><div class="actions center"><a class="textlink" href="https://www.pacificlinks.co.kr/travel" target="_blank" rel="noopener">직관 투어 전체 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><a class="textlink" href="https://www.pacificlinks.co.kr/concierge" target="_blank" rel="noopener">컨시어지 서비스 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div>
+</div></div><div class="actions center"><a class="textlink" href="travel/major/">직관 투어 전체 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><a class="textlink" href="concierge/">컨시어지 서비스 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div>
 </div></section>
 
 <section id="life" class="section"><div class="wrap">
@@ -1385,7 +1449,7 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 <a href="https://www.pacificlinks.co.kr/support/notice/10323" target="_blank" rel="noopener"><small>공지사항</small><h3>퍼시픽링스 코리아의 크리스마스 인사</h3><span>2026.12.10<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></a><a href="https://www.pacificlinks.co.kr/support/notice/10293" target="_blank" rel="noopener"><small>공지사항</small><h3>프리미엄 소멸형 3년 50회 주중주말형 이용약관 변경</h3><span>2026.07.31<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></a><a href="https://www.pacificlinks.co.kr/support/notice/10292" target="_blank" rel="noopener"><small>공지사항</small><h3>프리미엄 소멸형 5년 50회 주중주말형 이용약관 변경</h3><span>2026.07.31<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></a></div>
 <div class="actions center"><a class="textlink" href="https://www.pacificlinks.co.kr/support/notice" target="_blank" rel="noopener">공지사항 전체 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div></div><div class="news-group" data-news-list="2" hidden><div class="three news"><button data-contact="event" data-event="PLK 정기 라운드"><small>PLK 정기 라운드</small><h3>수도권 회원들과 함께하는 정기 라운드</h3><span>참가 일정 상담 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></button><button data-contact="event" data-event="PLK 부부모임 골프"><small>PLK 부부모임 골프</small><h3>부부 회원을 위한 동반 라운드</h3><span>참가 일정 상담 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></button><button data-contact="event" data-event="수도권지사배 골프대회"><small>수도권지사배 골프대회</small><h3>대회 참가 자격과 일정 안내</h3><span>참가 일정 상담 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></button></div>
 <div class="actions center"><a class="textlink" href="https://blog.naver.com/gssemgroup" target="_blank" rel="noopener">지사 블로그 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></div>
-<div class="insta"><a href="https://www.instagram.com/pacificlinks.korea_official/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-insta"></use></svg> @pacificlinks.korea_official <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
+<div class="insta"><a href="https://www.instagram.com/pacificlinks_/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-insta"></use></svg> @pacificlinks_ <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
 </div></section>
 
 <section id="gallery" aria-labelledby="galleryTitle">
@@ -1487,7 +1551,7 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
   </div>
 </dialog><section class="section" id="faq"><div class="wrap"><div class="head"><p class="tag">FAQ</p><h2>자주 묻는 질문</h2></div>
 <div class="questions"><details ><summary><b>Q</b>퍼시픽링스 코리아는 어떤 회사인가요?<svg class="ic" aria-hidden="true"><use href="#ic-plus"></use></svg></summary><div><p>여러 골프장에서 함께 쓸 수 있는 골프 멤버십을 운영합니다. 라운드 예약 외에도 골프 여행, 컨시어지, 스튜디오와 쇼핑 서비스를 제공합니다. 수도권지사에서는 강현식 지사장이 상품 선택과 입회를 안내합니다.</p><button class="listen textlink"><svg class="ic" aria-hidden="true"><use href="#ic-audio"></use></svg><span>답변 듣기</span></button></div></details><details ><summary><b>Q</b>일반 골프장 회원권과 어떤 차이가 있나요?<svg class="ic" aria-hidden="true"><use href="#ic-plus"></use></svg></summary><div><p>퍼시픽링스 멤버십은 상품에서 정한 횟수와 조건에 맞춰 국내외 여러 제휴 코스를 예약하는 서비스입니다. 자주 가는 지역과 동반 인원, 주말 이용 빈도에 따라 상품을 선택할 수 있습니다.</p><button class="listen textlink"><svg class="ic" aria-hidden="true"><use href="#ic-audio"></use></svg><span>답변 듣기</span></button></div></details><details ><summary><b>Q</b>멤버십으로 어떤 혜택을 받을 수 있나요?<svg class="ic" aria-hidden="true"><use href="#ic-plus"></use></svg></summary><div><p>상품에 따라 정산 그린피 할인, 면제 또는 회원 요금이 적용됩니다. 컨시어지 상담으로 항공과 숙소를 함께 준비할 수 있고 PLK 라운지와 몰도 이용할 수 있습니다.</p><button class="listen textlink"><svg class="ic" aria-hidden="true"><use href="#ic-audio"></use></svg><span>답변 듣기</span></button></div></details><details ><summary><b>Q</b>이용할 수 있는 골프장은 몇 곳인가요?<svg class="ic" aria-hidden="true"><use href="#ic-plus"></use></svg></summary><div><p>국내 280여 개, 해외 50여 개국 1,000여 개 제휴 골프장이 있습니다. 상품에 따라 이용 가능한 지역과 코스가 다릅니다.</p><button class="listen textlink"><svg class="ic" aria-hidden="true"><use href="#ic-audio"></use></svg><span>답변 듣기</span></button></div></details><details class="extra" hidden><summary><b>Q</b>라이프 30과 50은 어떻게 다른가요?<svg class="ic" aria-hidden="true"><use href="#ic-plus"></use></svg></summary><div><p>라이프 30은 연 30회와 추가 해외 5회, 라이프 50은 연 50회와 추가 해외 10회를 이용합니다. 기본 월 한도는 각각 3회와 5회입니다.</p><button class="listen textlink"><svg class="ic" aria-hidden="true"><use href="#ic-audio"></use></svg><span>답변 듣기</span></button></div></details><details class="extra" hidden><summary><b>Q</b>5년 후에는 얼마를 돌려받나요?<svg class="ic" aria-hidden="true"><use href="#ic-plus"></use></svg></summary><div><p>5년 반환형 50회와 올그린 60회는 만기 시 입회금 전액을 반환합니다. 5년 반환형 30은 총 입회금 중 보증금 1억원을 반환합니다.</p><button class="listen textlink"><svg class="ic" aria-hidden="true"><use href="#ic-audio"></use></svg><span>답변 듣기</span></button></div></details><details class="extra" hidden><summary><b>Q</b>기명과 무기명은 무엇인가요?<svg class="ic" aria-hidden="true"><use href="#ic-plus"></use></svg></summary><div><p>기명은 이용할 회원을 지정하는 방식입니다. 무기명은 정해진 이용 규정 안에서 동반자 등을 지정할 수 있는 구성입니다. 기명 회원의 동행 여부와 위임 가능 횟수는 상품마다 다릅니다.</p><button class="listen textlink"><svg class="ic" aria-hidden="true"><use href="#ic-audio"></use></svg><span>답변 듣기</span></button></div></details><details class="extra" hidden><summary><b>Q</b>법인 접대에 맞는 상품은 어떻게 고르나요?<svg class="ic" aria-hidden="true"><use href="#ic-plus"></use></svg></summary><div><p>임직원이나 거래처 이용이 잦다면 법인 라이프 30·50, 프리미엄 소멸형, 5년 반환형 30의 월 이용 횟수와 위임 조건을 비교해 보세요.</p><button class="listen textlink"><svg class="ic" aria-hidden="true"><use href="#ic-audio"></use></svg><span>답변 듣기</span></button></div></details><details class="extra" hidden><summary><b>Q</b>해외 라운드는 어떻게 준비하나요?<svg class="ic" aria-hidden="true"><use href="#ic-plus"></use></svg></summary><div><p>해외 골프장 검색에서 국가와 코스를 선택한 뒤 일정을 확인하세요. 항공과 호텔 예약까지 필요할 때는 컨시어지 서비스를 함께 이용할 수 있습니다.</p><button class="listen textlink"><svg class="ic" aria-hidden="true"><use href="#ic-audio"></use></svg><span>답변 듣기</span></button></div></details><details class="extra" hidden><summary><b>Q</b>입회와 자료 요청은 어디서 하나요?<svg class="ic" aria-hidden="true"><use href="#ic-plus"></use></svg></summary><div><p>관심 상품을 선택한 뒤 상담 버튼을 누르세요. 강현식 지사장에게 전화하거나 카카오톡으로 안내서와 가입 조건을 요청할 수 있습니다.</p><button class="listen textlink"><svg class="ic" aria-hidden="true"><use href="#ic-audio"></use></svg><span>답변 듣기</span></button></div></details></div>
-<div class="actions center"><button class="btn outline" id="expand" aria-expanded="false"><span>질문 더 보기</span><svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></button><a class="textlink" href="https://www.pacificlinks.co.kr/support/faq" target="_blank" rel="noopener">본사 고객센터 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div>
+<div class="actions center"><button class="btn outline" id="expand" aria-expanded="false"><span>질문 더 보기</span><svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></button></div>
 </div></section>
 
 <section id="contact" class="section contact"><div class="wrap">
@@ -1495,16 +1559,21 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 <div class="actions center"><button type="button" class="btn white" data-contact="">상담 및 자료 요청<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button><a href="tel:01047342000" class="btn ghost"><svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg>010-4734-2000</a><a href="https://pf.kakao.com/_xbHxkQs/chat" target="_blank" rel="noopener" class="btn kakao"><svg class="ic" aria-hidden="true"><use href="#ic-bubble"></use></svg>카카오톡 상담</a></div>
 </div></section>
 </main>
-<footer><div class="wrap"><div class="footlogo splitline"><a href="#top"><img src="proposal/media/logo-white.svg" alt="퍼시픽링스 코리아"></a><div><a href="https://blog.naver.com/gssemgroup" target="_blank" rel="noopener">지사 블로그 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><details class="family"><summary>패밀리 사이트 <svg class="ic" aria-hidden="true"><use href="#ic-up"></use></svg></summary><div><a href="https://www.pacificlinks.co.kr" target="_blank" rel="noopener">퍼시픽링스 코리아 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://tourlinks.co.kr/" target="_blank" rel="noopener">투어링스 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener">PLK Mall <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.plklounge.com/" target="_blank" rel="noopener">PLK Lounge <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://golfmagazinekorea.com/" target="_blank" rel="noopener">골프매거진코리아 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinksthailand.com/" target="_blank" rel="noopener">퍼시픽링스 태국 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></details></div></div>
-<div class="footnav"><div><a href="#membership">멤버십</a><a href="#membership">멤버십 혜택</a><a href="#products">8개 상품 안내</a><a href="https://www.pacificlinks.co.kr/membership/join" target="_blank" rel="noopener">입회 방법</a><a href="https://www.pacificlinks.co.kr/membership/rule" target="_blank" rel="noopener">이용관리규정</a><a href="#contact">지사 상담</a></div><div><a href="#golf">골프장</a><a href="#finder">해외 골프장 찾기</a><a href="https://www.pacificlinks.co.kr/golf/korea" target="_blank" rel="noopener">국내 골프장</a><a href="#featured">추천 명문 코스</a></div><div><a href="#travel">골프 여행</a><a href="#travel">메이저 대회 투어</a><a href="https://tourlinks.co.kr/overseas/index/4250" target="_blank" rel="noopener">해외 골프 여행</a><a href="https://tourlinks.co.kr/overseas/index/4261" target="_blank" rel="noopener">국내 골프 여행</a><a href="https://www.pacificlinks.co.kr/concierge" target="_blank" rel="noopener">컨시어지</a><a href="https://www.pacificlinks.co.kr/concierge/cases" target="_blank" rel="noopener">이용 사례</a></div><div><a href="#life">PLK 라이프</a><a href="https://www.pacificlinks.co.kr/life/lounge" target="_blank" rel="noopener">PLK Lounge</a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener">PLK Mall</a><a href="https://www.pacificlinks.co.kr/life/junior-cup" target="_blank" rel="noopener">Junior PLK CUP</a><a href="https://www.pacificlinks.co.kr/media/sponsorship" target="_blank" rel="noopener">대회·스폰서십</a><a href="https://www.pacificlinks.co.kr/app" target="_blank" rel="noopener">앱 다운로드</a></div><div><a href="#news">소식</a><a href="#news">뉴스와 공지</a><a href="#gallery">지사 갤러리</a><a href="https://www.pacificlinks.co.kr/media/newsletter" target="_blank" rel="noopener">뉴스레터</a><a href="https://blog.naver.com/gssemgroup" target="_blank" rel="noopener">지사 블로그</a><a href="#faq">자주 묻는 질문</a></div><div><a href="#company">회사소개</a><a href="#manager">수도권지사장 소개</a><a href="#company">퍼시픽링스 코리아</a><a href="#film">브랜드 필름</a><a href="https://www.pacificlinks.co.kr/company/business" target="_blank" rel="noopener">사업 영역</a><a href="https://www.pacificlinks.co.kr/company/networks" target="_blank" rel="noopener">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용</a></div></div>
-<div class="footcontact"><b>수도권지사 강현식 지사장 <a href="tel:01047342000">010-4734-2000</a></b><span>본사 <a href="tel:15221642">1522-1642</a></span><span>예약 <a href="tel:15229980">1522-9980</a></span><span>여행 <a href="tel:15221621">1522-1621</a></span></div>
-<div class="business"><div><a href="https://www.pacificlinks.co.kr/privacy" target="_blank" rel="noopener"><strong>개인정보처리방침</strong></a> &nbsp; <a href="https://www.pacificlinks.co.kr/membership/rule" target="_blank" rel="noopener">이용관리규정</a> &nbsp; <a href="https://www.pacificlinks.co.kr/" target="_blank" rel="noopener">본사 홈페이지 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+<footer><div class="wrap"><div class="footlogo splitline"><a href="#top"><img src="proposal/media/logo-white.svg" alt="퍼시픽링스 코리아"></a><div><a href="https://www.instagram.com/pacificlinks_/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-insta"></use></svg> @pacificlinks_ <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://blog.naver.com/gssemgroup" target="_blank" rel="noopener">지사 블로그 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><details class="family"><summary>패밀리 사이트 <svg class="ic" aria-hidden="true"><use href="#ic-up"></use></svg></summary><div><a href="https://www.pacificlinks.co.kr" target="_blank" rel="noopener">퍼시픽링스 코리아 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://tourlinks.co.kr/" target="_blank" rel="noopener">투어링스 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener">PLK Mall <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.plklounge.com/" target="_blank" rel="noopener">PLK Lounge <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://golfmagazinekorea.com/" target="_blank" rel="noopener">골프매거진코리아 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinksthailand.com/" target="_blank" rel="noopener">퍼시픽링스 태국 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></details></div></div>
+<div class="footnav"><div><a href="#membership">멤버십</a><a href="#membership">멤버십 혜택</a><a href="#products">8개 상품 안내</a><a href="membership/join/">입회 방법</a><a href="https://www.pacificlinks.co.kr/membership/rule" target="_blank" rel="noopener">이용관리규정</a><a href="#contact">지사 상담</a></div><div><a href="#golf">골프장</a><a href="#finder">해외 골프장 찾기</a><a href="golf/korea/">국내 골프장</a><a href="golf/featured/">추천 명문 코스</a></div><div><a href="#travel">골프 여행</a><a href="travel/major/">메이저 대회 투어</a><a href="https://tourlinks.co.kr/overseas/index/4250" target="_blank" rel="noopener">해외 골프 여행</a><a href="https://tourlinks.co.kr/overseas/index/4261" target="_blank" rel="noopener">국내 골프 여행</a><a href="concierge/">컨시어지</a><a href="concierge/#cases">이용 사례</a></div><div><a href="#life">PLK 라이프</a><a href="https://www.pacificlinks.co.kr/life/lounge" target="_blank" rel="noopener">PLK Lounge</a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener">PLK Mall</a><a href="https://www.pacificlinks.co.kr/life/junior-cup" target="_blank" rel="noopener">Junior PLK CUP</a><a href="https://www.pacificlinks.co.kr/media/sponsorship" target="_blank" rel="noopener">대회·스폰서십</a><a href="https://www.pacificlinks.co.kr/app" target="_blank" rel="noopener">앱 다운로드</a></div><div><a href="#news">소식</a><a href="#news">뉴스와 공지</a><a href="#gallery">지사 갤러리</a><a href="https://www.pacificlinks.co.kr/media/newsletter" target="_blank" rel="noopener">뉴스레터</a><a href="https://blog.naver.com/gssemgroup" target="_blank" rel="noopener">지사 블로그</a><a href="#faq">자주 묻는 질문</a></div><div><a href="#company">회사소개</a><a href="#manager">수도권지사장 소개</a><a href="#company">퍼시픽링스 코리아</a><a href="#film">브랜드 필름</a><a href="https://www.pacificlinks.co.kr/company/business" target="_blank" rel="noopener">사업 영역</a><a href="https://www.pacificlinks.co.kr/company/networks" target="_blank" rel="noopener">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용</a></div></div>
+<div class="footcontact"><b>수도권지사 강현식 지사장 <a href="tel:01047342000">010-4734-2000</a></b><span>예약 <a href="tel:15229980">1522-9980</a></span><span>여행 <a href="tel:15221621">1522-1621</a></span></div>
+<div class="business"><div><a href="https://www.pacificlinks.co.kr/privacy" target="_blank" rel="noopener"><strong>개인정보처리방침</strong></a> &nbsp; <a href="https://www.pacificlinks.co.kr/membership/rule" target="_blank" rel="noopener">이용관리규정</a>
 <p>퍼시픽링스코리아 유한책임회사 &nbsp; 대표 장옥영 &nbsp; 사업자등록번호 481-88-03349<br>서울특별시 강남구 역삼로 235 위너스빌딩 &nbsp; 통신판매업 신고 제2024-서울강남-06189호</p>
-<small>© PACIFICLINKS KOREA &nbsp; · &nbsp; 수도권지사 홈페이지 검토용 시안</small></div>
+<small>© PACIFICLINKS KOREA &nbsp; · &nbsp; 수도권지사</small></div>
 <div class="awards"><img alt="웹어워드 코리아" src="proposal/media/award-webaward-46.webp"><span>2018 웹어워드 코리아<br>서비스업 부문 최우수상</span><img alt="스타브랜드 대상" src="proposal/media/award-starbrand-70.webp"><span>2022 스타브랜드 대상<br>골프멤버십 2년 연속</span></div></div></div></footer>
 
 <aside class="float" aria-label="빠른 메뉴"><div class="floatCta"><span>퍼시픽링스 수도권지사</span><button data-contact="">상담 신청 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button></div><div class="tools"><a href="#top" class="sq" aria-label="맨 위로"><svg class="ic" aria-hidden="true"><use href="#ic-up"></use></svg></a><button data-open="alerts" aria-label="알림 모아보기">알림 보기 <b>3</b></button></div></aside>
-<div class="mobilebar"><button data-contact=""><svg class="ic" aria-hidden="true"><use href="#ic-book"></use></svg>자료 받기</button><a class="kakao" href="https://pf.kakao.com/_xbHxkQs/chat" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-bubble"></use></svg>카톡 상담</a></div>
+<nav class="mobilebar" aria-label="안내서와 상담">
+<a href="output/pdf/PLK-Membership.pdf" target="_blank" rel="noopener" aria-label="상품 안내서 PDF 새 창에서 보기"><svg class="ic" aria-hidden="true"><use href="#ic-book"></use></svg>상품 안내서</a>
+<a class="callBranch" href="tel:01047342000"><svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg>전화 상담</a>
+<a class="kakao" href="https://pf.kakao.com/_xbHxkQs/chat" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-bubble"></use></svg>카톡 상담</a>
+</nav>
+<a href="#top" class="mobileTop sq" aria-label="맨 위로"><svg class="ic" aria-hidden="true"><use href="#ic-up"></use></svg></a>
 <dialog id="detail" aria-labelledby="guideTitle">
 <div class="readerHead" tabindex="-1" autofocus>
   <button class="skip" id="guideSkip">상품 내용 바로가기</button>
@@ -1533,6 +1602,7 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
     <div class="planPick" id="planPick"></div>
     <div id="heroSlot" tabindex="-1"><div id="sheetBody"></div></div>
     <div id="planDetails"></div>
+    <a class="textlink" href="membership/join/" data-join>선택한 구성으로 입회 준비 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
     <div class="guideEnd"><button class="textlink" id="prevProduct"><svg class="ic" aria-hidden="true"><use href="#ic-prev"></use></svg><span></span></button><button class="textlink" id="nextProduct"><span></span><svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button></div>
   </div>
 </div>
@@ -1542,11 +1612,11 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 <template id="plkArt"><svg class="plkArt" viewBox="0 0 1000 630" width="1000" height="630" aria-hidden="true"><use href="#plk-platinum"/></svg></template>
 
 <dialog id="compare" aria-labelledby="ct"><div class="dialog-head"><b id="ct">멤버십 8개 상품 비교</b><button class="sq" data-dismiss aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg></button></div><div class="dialog-inner">
-<p>금액은 만원 단위입니다. 상품명을 누르면 가입 구성별 조건을 확인할 수 있습니다.</p>
+<p>선택한 가입 구성으로 비교합니다. 상품명을 누르면 상세 조건을 볼 수 있습니다.</p>
 <div class="compareBy" aria-label="비교 항목"><button data-column="all" aria-pressed="true">전체</button><button data-column="5" aria-pressed="false">입회비·회원가</button><button data-column="6" aria-pressed="false">연회비</button><button data-column="2" aria-pressed="false">기간</button><button data-column="3" aria-pressed="false">이용 횟수</button><button data-column="7" aria-pressed="false">혜택</button></div>
-<div class="tableWrap" tabindex="0" aria-label="상품별 조건 비교"><table><thead><tr><th>상품</th><th>기간</th><th>이용 횟수</th><th>대표 구성</th><th>입회비·회원가</th><th>연회비</th><th>주요 혜택</th></tr></thead><tbody>
-<tr><th><button class="textlink" data-detail="life-30">라이프 30 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button></th><td>평생</td><td>연 30회</td><td>개인</td><td>2,900</td><td>60</td><td>정산 그린피 50%</td></tr><tr><th><button class="textlink" data-detail="life-50">라이프 50 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button></th><td>평생</td><td>연 50회</td><td>개인</td><td>4,500</td><td>78</td><td>정산 그린피 50%</td></tr><tr><th><button class="textlink" data-detail="premium-expire">프리미엄 소멸형 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button></th><td>2·3·5년</td><td>연 30회·50회</td><td>전국 2년 · 30회</td><td>5,300</td><td>미표기</td><td>4인 정산 그린피 면제</td></tr><tr><th><button class="textlink" data-detail="premium-gold">프리미엄 골드 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button></th><td>8년</td><td>연 60회</td><td>1+3</td><td>19,900</td><td>미표기</td><td>국내 주중 8만원 · 해외 $60</td></tr><tr><th><button class="textlink" data-detail="refund-5">5년 반환형 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button></th><td>5년</td><td>연 50회·60회</td><td>50회</td><td>30,000</td><td>400</td><td>입회금 전액 반환</td></tr><tr><th><button class="textlink" data-detail="refund-30">5년 반환형 30 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button></th><td>5년</td><td>연 30회</td><td>전국</td><td>16,000</td><td>330</td><td>보증금 1억원 반환</td></tr><tr><th><button class="textlink" data-detail="lotus-valley">로터스 밸리 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button></th><td>5년</td><td>태국 리조트</td><td>S · 2인</td><td>699</td><td>미표기</td><td>그린피·숙박·조식 포함</td></tr><tr><th><button class="textlink" data-detail="wgl-699">WGL 699 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button></th><td>3년</td><td>연 20회</td><td>일시 납부</td><td>699</td><td>미표기</td><td>그린피 50% 지원</td></tr></tbody></table></div>
-<p class="note">라이프는 개인, 지역별 상품은 전국 조건을 우선 표시합니다.</p>
+<div class="tableWrap" tabindex="0" aria-label="상품별 조건 비교"><table><thead><tr><th>상품</th><th>기간</th><th>이용 횟수</th><th>가입 구성</th><th>입회비·회원가</th><th>연회비</th><th>주요 혜택</th></tr></thead><tbody>
+<tr><th scope="row"><button class="textlink" data-detail="life-30">라이프 30 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><button class="textlink" data-detail="life-50">라이프 50 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><button class="textlink" data-detail="premium-expire">프리미엄 소멸형 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><button class="textlink" data-detail="premium-gold">프리미엄 골드 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><button class="textlink" data-detail="refund-5">5년 반환형 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><button class="textlink" data-detail="refund-30">5년 반환형 30 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><button class="textlink" data-detail="lotus-valley">로터스 밸리 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><button class="textlink" data-detail="wgl-699">WGL 699 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<p class="note">구성을 바꾸지 않은 상품은 첫 번째 옵션으로 표시합니다.</p>
 <div class="actions center"><button type="button" class="btn primary" data-contact="">상품 선택 상담<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button></div></div></dialog>
 <dialog id="alerts" aria-labelledby="altitle"><div class="dialog-head"><b id="altitle">멤버십 알림</b><button class="sq" data-dismiss aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg></button></div><div class="dialog-inner">
 <button class="alertitem" data-detail="lotus-valley"><b>로터스 밸리</b><span>태국에서 즐기는 골프와 5년간의 리조트 혜택</span><svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><button class="alertitem" data-detail="life-50"><b>라이프 50</b><span>법인 프로모션과 개인·1+1 구성 알아보기</span><svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><button class="alertitem" data-detail="refund-30"><b>5년 반환형 30</b><span>전국·영남권·호남권별 입회금 확인하기</span><svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button></div></dialog>
@@ -1556,12 +1626,13 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 <label id="pickLabel">가입 구성<select id="pick"></select></label>
 <label>상담 내용<textarea rows="3" id="message"></textarea></label>
 <button class="textlink" id="copy"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>내용 복사</button><span class="copyStatus" role="status"></span>
-<p class="explainer">복사한 내용은 카카오톡에 직접 붙여 넣어 전송할 수 있습니다.</p>
-<div class="contactButtons"><a class="btn primary" href="tel:01047342000"><svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg>전화 상담</a><a class="btn kakao" href="https://pf.kakao.com/_xbHxkQs/chat" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-bubble"></use></svg>카카오톡 열기</a></div></div></dialog>
+<p class="explainer">카카오톡이 열리면 복사한 내용을 대화창에 붙여 넣고 직접 전송해 주세요.</p>
+<div class="contactButtons"><a class="btn primary" href="tel:01047342000"><svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg>전화 상담</a><a class="btn kakao" id="copyChat" href="https://pf.kakao.com/_xbHxkQs/chat" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-bubble"></use></svg>복사 후 카톡 열기</a></div></div></dialog>
 <script id="products-data" type="application/json">[{"benefit": "\uc815\uc0b0 \uadf8\ub9b0\ud53c 50%", "category": 1, "conditions": [{"alt": "", "label": "\uc785\ud68c\ube44", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "\ud3c9\uc0dd", "\uae30\uba85 1\uc778"], ["flag", "\uadf8\ub9b0\ud53c", "\uc815\uc0b0 \uadf8\ub9b0\ud53c\uc758 50% \ubd80\ub2f4", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uc5f0 30\ud68c  \u00b7  \uc6d4 3\ud68c", "\ud574\uc678 \uc5f0 5\ud68c \ucd94\uac00"], ["rounds", "\uc6d4 \uc774\uc6a9 \ud55c\ub3c4", "\uc8fc\uc911 2\ud68c  \u00b7  \uc8fc\ub9d0 1\ud68c", "\uc218\ub3c4\uad8c \uc131\uc218\uae30\uc5d0\ub9cc \uc801\uc6a9\ub429\ub2c8\ub2e4. \uadf8 \uc678\uc5d0\ub294 \uc8fc\uc911\uacfc \uc8fc\ub9d0 \uad6c\ubd84\uc774 \uc5c6\uc2b5\ub2c8\ub2e4."], ["user", "\uc774\uc6a9 \uc704\uc784", "\uc704\uc784 \ubd88\uac00", ""], ["switch", "\uc591\ub3c4\u00b7\uc591\uc218", "\ucd1d 2\ud68c", "\ucd5c\ucd08 \uc785\ud68c\uc77c\ub85c\ubd80\ud130 5\ub144 \uc774\ud6c4 15\ub144 \uc774\ub0b4"]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "\uc218\ub3c4\uad8c\uc740 \uc11c\uc6b8\u00b7\uc778\ucc9c\u00b7\uacbd\uae30\u00b7\uac15\uc6d0\u00b7\ucda9\uccad\uc744 \ud3ec\ud568\ud569\ub2c8\ub2e4."], "rounds": "\uc5f0 30\ud68c", "term": "\ud3c9\uc0dd"}, {"alt": "", "label": "\uc785\ud68c\ube44", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "\ud3c9\uc0dd", "\uae30\uba85 1\uc778 + \ubb34\uae30\uba85 3\uc778"], ["flag", "\uadf8\ub9b0\ud53c", "\uc815\uc0b0 \uadf8\ub9b0\ud53c\uc758 50% \ubd80\ub2f4", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uc5f0 30\ud68c  \u00b7  \uc6d4 3\ud68c", "\ud574\uc678 \uc5f0 5\ud68c \ucd94\uac00"], ["rounds", "\uc6d4 \uc774\uc6a9 \ud55c\ub3c4", "\uc8fc\uc911 2\ud68c  \u00b7  \uc8fc\ub9d0 1\ud68c", "\uc218\ub3c4\uad8c \uc131\uc218\uae30\uc5d0\ub9cc \uc801\uc6a9\ub429\ub2c8\ub2e4. \uadf8 \uc678\uc5d0\ub294 \uc8fc\uc911\uacfc \uc8fc\ub9d0 \uad6c\ubd84\uc774 \uc5c6\uc2b5\ub2c8\ub2e4."], ["user", "\uc774\uc6a9 \uc704\uc784", "\uc5f0 30\ud68c", ""], ["switch", "\uc591\ub3c4\u00b7\uc591\uc218", "\ucd1d 2\ud68c", "\ucd5c\ucd08 \uc785\ud68c\uc77c\ub85c\ubd80\ud130 5\ub144 \uc774\ud6c4 15\ub144 \uc774\ub0b4"]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "\uc218\ub3c4\uad8c\uc740 \uc11c\uc6b8\u00b7\uc778\ucc9c\u00b7\uacbd\uae30\u00b7\uac15\uc6d0\u00b7\ucda9\uccad\uc744 \ud3ec\ud568\ud569\ub2c8\ub2e4."], "rounds": "\uc5f0 30\ud68c", "term": "\ud3c9\uc0dd"}], "date": "2026.11.01", "desc": "\uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9 \uac00\ub2a5\ud569\ub2c8\ub2e4. \uc218\ub3c4\uad8c \uc131\uc218\uae30\uc5d0\ub294 \uc6d4 \uc8fc\uc911 2\ud68c, \uc8fc\ub9d0 1\ud68c\ub85c \ub098\ub269\ub2c8\ub2e4. \uac1c\uc778\ud615\uc740 \uc704\uc784\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.", "en": "LIFE 30", "id": "life-30", "name": "\ub77c\uc774\ud504 30", "options": [["\uac1c\uc778", "2,900", "60", "\uae30\uba85 1\uc778"], ["\ubc95\uc778", "11,900", "220", "\uae30\uba85 1\uc778 + \ubb34\uae30\uba85 3\uc778"]], "points": ["\ud574\uc678 \uc5f0 5\ud68c \ucd94\uac00", "\uc6d4 3\ud68c \uc774\uc6a9", "\ubc95\uc778\uc740 \uc5f0 30\ud68c \uc704\uc784 \uac00\ub2a5"], "rounds": "\uc5f0 30\ud68c", "tax": "VAT \ud3ec\ud568", "term": "\ud3c9\uc0dd"}, {"benefit": "\uc815\uc0b0 \uadf8\ub9b0\ud53c 50%", "category": 1, "conditions": [{"alt": "", "label": "\uc785\ud68c\ube44", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "\ud3c9\uc0dd", "\uae30\uba85 1\uc778"], ["flag", "\uadf8\ub9b0\ud53c", "\uc815\uc0b0 \uadf8\ub9b0\ud53c\uc758 50% \ubd80\ub2f4", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uc5f0 50\ud68c  \u00b7  \uc6d4 5\ud68c", "\ud574\uc678 \uc5f0 10\ud68c \ucd94\uac00"], ["rounds", "\uc6d4 \uc774\uc6a9 \ud55c\ub3c4", "\uc8fc\uc911 3\ud68c  \u00b7  \uc8fc\ub9d0 2\ud68c", "\uc218\ub3c4\uad8c \uc131\uc218\uae30\uc5d0\ub9cc \uc801\uc6a9\ub429\ub2c8\ub2e4. \uadf8 \uc678\uc5d0\ub294 \uc8fc\uc911\uacfc \uc8fc\ub9d0 \uad6c\ubd84\uc774 \uc5c6\uc2b5\ub2c8\ub2e4."], ["user", "\uc774\uc6a9 \uc704\uc784", "\uc5f0 12\ud68c \uc774\ub0b4, \uc6d4 1\ud68c", ""], ["switch", "\uc591\ub3c4\u00b7\uc591\uc218", "\ucd1d 2\ud68c", "\ucd5c\ucd08 \uc785\ud68c\uc77c\ub85c\ubd80\ud130 5\ub144 \uc774\ud6c4 15\ub144 \uc774\ub0b4"]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "1+1\uc740 \uae30\uba85 2\uc778 \uc9c0\uc815\ub3c4 \uac00\ub2a5\ud569\ub2c8\ub2e4. \ubc95\uc778 \uc815\uac00\ub294 1\uc5b5 7,900\ub9cc\uc6d0\uc774\uba70 \ud504\ub85c\ubaa8\uc158 \uc801\uc6a9 \uc2dc \uae08\uc561\uc774 \ub2ec\ub77c\uc9d1\ub2c8\ub2e4.", "\uc218\ub3c4\uad8c\uc740 \uc11c\uc6b8\u00b7\uc778\ucc9c\u00b7\uacbd\uae30\u00b7\uac15\uc6d0\u00b7\ucda9\uccad\uc744 \ud3ec\ud568\ud569\ub2c8\ub2e4."], "rounds": "\uc5f0 50\ud68c", "term": "\ud3c9\uc0dd"}, {"alt": "", "label": "\uc785\ud68c\ube44", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "\ud3c9\uc0dd", "\uae30\uba85 1\uc778 + \ubb34\uae30\uba85 1\uc778"], ["flag", "\uadf8\ub9b0\ud53c", "\uc815\uc0b0 \uadf8\ub9b0\ud53c\uc758 50% \ubd80\ub2f4", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uc5f0 50\ud68c  \u00b7  \uc6d4 5\ud68c", "\ud574\uc678 \uc5f0 10\ud68c \ucd94\uac00"], ["rounds", "\uc6d4 \uc774\uc6a9 \ud55c\ub3c4", "\uc8fc\uc911 3\ud68c  \u00b7  \uc8fc\ub9d0 2\ud68c", "\uad6d\ub0b4\uc678 \ud569\uc0b0"], ["user", "\uc774\uc6a9 \uc704\uc784", "\uc704\uc784 \ubd88\uac00", "\uae30\uba85 2\uc778\uc73c\ub85c\ub3c4 \uc9c0\uc815\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4."], ["switch", "\uc591\ub3c4\u00b7\uc591\uc218", "\ucd1d 2\ud68c", "\ucd5c\ucd08 \uc785\ud68c\uc77c\ub85c\ubd80\ud130 5\ub144 \uc774\ud6c4 15\ub144 \uc774\ub0b4"]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "1+1\uc740 \uae30\uba85 2\uc778 \uc9c0\uc815\ub3c4 \uac00\ub2a5\ud569\ub2c8\ub2e4. \ubc95\uc778 \uc815\uac00\ub294 1\uc5b5 7,900\ub9cc\uc6d0\uc774\uba70 \ud504\ub85c\ubaa8\uc158 \uc801\uc6a9 \uc2dc \uae08\uc561\uc774 \ub2ec\ub77c\uc9d1\ub2c8\ub2e4.", "\uc218\ub3c4\uad8c\uc740 \uc11c\uc6b8\u00b7\uc778\ucc9c\u00b7\uacbd\uae30\u00b7\uac15\uc6d0\u00b7\ucda9\uccad\uc744 \ud3ec\ud568\ud569\ub2c8\ub2e4."], "rounds": "\uc5f0 50\ud68c", "term": "\ud3c9\uc0dd"}, {"alt": "", "label": "\uc785\ud68c\ube44", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "\ud3c9\uc0dd", "\uae30\uba85 1\uc778 + \ubb34\uae30\uba85 3\uc778"], ["flag", "\uadf8\ub9b0\ud53c", "\uc815\uc0b0 \uadf8\ub9b0\ud53c\uc758 50% \ubd80\ub2f4", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uc5f0 50\ud68c  \u00b7  \uc6d4 5\ud68c", "\ud574\uc678 \uc5f0 10\ud68c \ucd94\uac00"], ["rounds", "\uc6d4 \uc774\uc6a9 \ud55c\ub3c4", "\uc8fc\uc911 3\ud68c  \u00b7  \uc8fc\ub9d0 2\ud68c", "\uc218\ub3c4\uad8c \uc131\uc218\uae30\uc5d0\ub9cc \uc801\uc6a9\ub429\ub2c8\ub2e4. \uadf8 \uc678\uc5d0\ub294 \uc8fc\uc911\uacfc \uc8fc\ub9d0 \uad6c\ubd84\uc774 \uc5c6\uc2b5\ub2c8\ub2e4."], ["user", "\uc774\uc6a9 \uc704\uc784", "\uc5f0 50\ud68c \uc911 \ud574\uc678 \ucd5c\ub300 10\ud68c", ""], ["switch", "\uc591\ub3c4\u00b7\uc591\uc218", "\ucd1d 2\ud68c", "\ucd5c\ucd08 \uc785\ud68c\uc77c\ub85c\ubd80\ud130 5\ub144 \uc774\ud6c4 15\ub144 \uc774\ub0b4"]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "1+1\uc740 \uae30\uba85 2\uc778 \uc9c0\uc815\ub3c4 \uac00\ub2a5\ud569\ub2c8\ub2e4. \ubc95\uc778 \uc815\uac00\ub294 1\uc5b5 7,900\ub9cc\uc6d0\uc774\uba70 \ud504\ub85c\ubaa8\uc158 \uc801\uc6a9 \uc2dc \uae08\uc561\uc774 \ub2ec\ub77c\uc9d1\ub2c8\ub2e4.", "\uc218\ub3c4\uad8c\uc740 \uc11c\uc6b8\u00b7\uc778\ucc9c\u00b7\uacbd\uae30\u00b7\uac15\uc6d0\u00b7\ucda9\uccad\uc744 \ud3ec\ud568\ud569\ub2c8\ub2e4."], "rounds": "\uc5f0 50\ud68c", "term": "\ud3c9\uc0dd"}], "date": "2026.11.01", "desc": "1+1\uc740 \uae30\uba85 2\uc778\uc73c\ub85c\ub3c4 \uc9c0\uc815\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ubc95\uc778 \uc815\uac00\ub294 1\uc5b5 7,900\ub9cc\uc6d0\uc774\uba70 \ud504\ub85c\ubaa8\uc158 \uc801\uc6a9 \uc2dc \uae08\uc561\uc774 \ub2ec\ub77c\uc9d1\ub2c8\ub2e4.", "en": "LIFE 50", "id": "life-50", "name": "\ub77c\uc774\ud504 50", "options": [["\uac1c\uc778", "4,500", "78", "\uae30\uba85 1\uc778"], ["1+1", "8,500", "150", "\uae30\uba85 1\uc778 + \ubb34\uae30\uba85 1\uc778"], ["\ubc95\uc778", "16,900", "280", "\uae30\uba85 1\uc778 + \ubb34\uae30\uba85 3\uc778 \u00b7 \ud504\ub85c\ubaa8\uc158"]], "points": ["\ud574\uc678 \uc5f0 10\ud68c \ucd94\uac00", "\uc6d4 5\ud68c \uc774\uc6a9", "\uac1c\uc778\u00b71+1\u00b7\ubc95\uc778 \uc120\ud0dd"], "rounds": "\uc5f0 50\ud68c", "tax": "VAT \ud3ec\ud568", "term": "\ud3c9\uc0dd"}, {"benefit": "4\uc778 \uc815\uc0b0 \uadf8\ub9b0\ud53c \uba74\uc81c", "category": 2, "conditions": [{"alt": "4\uc778 \uba74\uc81c", "label": "\uc785\ud68c\ube44", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "2\ub144 \uc18c\uba78\ud615", "\uc804\uad6d \uc81c\ud734 \uace8\ud504\uc7a5"], ["flag", "\uadf8\ub9b0\ud53c", "4\uc778 \uc815\uc0b0 \uadf8\ub9b0\ud53c \uba74\uc81c", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uc5f0 30\ud68c  \u00b7  \uc6d4 5\ud68c", "\uc5f0\uac04 \uc8fc\uc911 20\ud68c \u00b7 \uc8fc\ub9d0 10\ud68c"], ["globe", "\ud574\uc678 \uc774\uc6a9", "\uc5f0\uac04 \ud55c\ub3c4 \ub0b4 \uc774\uc6a9 \uac00\ub2a5", ""], ["user", "\uc774\uc6a9 \uc704\uc784", "100% \uac00\ub2a5", ""], ["switch", "\uc591\ub3c4\u00b7\uc591\uc218", "\ud574\ub2f9 \uc5c6\uc74c", ""]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "\uc601\ub0a8\uad8c\uc740 \uc601\ub0a8\u00b7\ud638\ub0a8, \ud638\ub0a8\uad8c\uc740 \ud638\ub0a8 \uc81c\ud734 \ucf54\uc2a4\uc5d0 \ud55c\ud569\ub2c8\ub2e4. \uc5f0 30\ud68c\ub294 \uc6d4 5\ud68c, \uc5f0 50\ud68c\ub294 \uc6d4 7\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud569\ub2c8\ub2e4."], "rounds": "\uc5f0 30\ud68c", "term": "2\ub144"}, {"alt": "4\uc778 \uba74\uc81c", "label": "\uc785\ud68c\ube44", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "2\ub144 \uc18c\uba78\ud615", "\uc804\uad6d \uc81c\ud734 \uace8\ud504\uc7a5"], ["flag", "\uadf8\ub9b0\ud53c", "4\uc778 \uc815\uc0b0 \uadf8\ub9b0\ud53c \uba74\uc81c", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uc5f0 50\ud68c  \u00b7  \uc6d4 7\ud68c", "\uc5f0\uac04 \uc8fc\uc911 30\ud68c \u00b7 \uc8fc\ub9d0 20\ud68c"], ["globe", "\ud574\uc678 \uc774\uc6a9", "\uc5f0\uac04 \ud55c\ub3c4 \ub0b4 \uc774\uc6a9 \uac00\ub2a5", ""], ["user", "\uc774\uc6a9 \uc704\uc784", "100% \uac00\ub2a5", ""], ["switch", "\uc591\ub3c4\u00b7\uc591\uc218", "\ud574\ub2f9 \uc5c6\uc74c", ""]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "\uc601\ub0a8\uad8c\uc740 \uc601\ub0a8\u00b7\ud638\ub0a8, \ud638\ub0a8\uad8c\uc740 \ud638\ub0a8 \uc81c\ud734 \ucf54\uc2a4\uc5d0 \ud55c\ud569\ub2c8\ub2e4. \uc5f0 30\ud68c\ub294 \uc6d4 5\ud68c, \uc5f0 50\ud68c\ub294 \uc6d4 7\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud569\ub2c8\ub2e4."], "rounds": "\uc5f0 50\ud68c", "term": "2\ub144"}, {"alt": "4\uc778 \uba74\uc81c", "label": "\uc785\ud68c\ube44", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "3\ub144 \uc18c\uba78\ud615", "\uc804\uad6d \uc81c\ud734 \uace8\ud504\uc7a5"], ["flag", "\uadf8\ub9b0\ud53c", "4\uc778 \uc815\uc0b0 \uadf8\ub9b0\ud53c \uba74\uc81c", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uc5f0 30\ud68c  \u00b7  \uc6d4 5\ud68c", "\uc5f0\uac04 \uc8fc\uc911 20\ud68c \u00b7 \uc8fc\ub9d0 10\ud68c"], ["globe", "\ud574\uc678 \uc774\uc6a9", "\uc5f0\uac04 \ud55c\ub3c4 \ub0b4 \uc774\uc6a9 \uac00\ub2a5", ""], ["user", "\uc774\uc6a9 \uc704\uc784", "100% \uac00\ub2a5", ""], ["switch", "\uc591\ub3c4\u00b7\uc591\uc218", "\ud574\ub2f9 \uc5c6\uc74c", ""]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "\uc601\ub0a8\uad8c\uc740 \uc601\ub0a8\u00b7\ud638\ub0a8, \ud638\ub0a8\uad8c\uc740 \ud638\ub0a8 \uc81c\ud734 \ucf54\uc2a4\uc5d0 \ud55c\ud569\ub2c8\ub2e4. \uc5f0 30\ud68c\ub294 \uc6d4 5\ud68c, \uc5f0 50\ud68c\ub294 \uc6d4 7\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud569\ub2c8\ub2e4."], "rounds": "\uc5f0 30\ud68c", "term": "3\ub144"}, {"alt": "4\uc778 \uba74\uc81c", "label": "\uc785\ud68c\ube44", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "3\ub144 \uc18c\uba78\ud615", "\uc804\uad6d \uc81c\ud734 \uace8\ud504\uc7a5"], ["flag", "\uadf8\ub9b0\ud53c", "4\uc778 \uc815\uc0b0 \uadf8\ub9b0\ud53c \uba74\uc81c", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uc5f0 50\ud68c  \u00b7  \uc6d4 7\ud68c", "\uc5f0\uac04 \uc8fc\uc911 30\ud68c \u00b7 \uc8fc\ub9d0 20\ud68c"], ["globe", "\ud574\uc678 \uc774\uc6a9", "\uc5f0\uac04 \ud55c\ub3c4 \ub0b4 \uc774\uc6a9 \uac00\ub2a5", ""], ["user", "\uc774\uc6a9 \uc704\uc784", "100% \uac00\ub2a5", ""], ["switch", "\uc591\ub3c4\u00b7\uc591\uc218", "\ud574\ub2f9 \uc5c6\uc74c", ""]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "\uc601\ub0a8\uad8c\uc740 \uc601\ub0a8\u00b7\ud638\ub0a8, \ud638\ub0a8\uad8c\uc740 \ud638\ub0a8 \uc81c\ud734 \ucf54\uc2a4\uc5d0 \ud55c\ud569\ub2c8\ub2e4. \uc5f0 30\ud68c\ub294 \uc6d4 5\ud68c, \uc5f0 50\ud68c\ub294 \uc6d4 7\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud569\ub2c8\ub2e4."], "rounds": "\uc5f0 50\ud68c", "term": "3\ub144"}, {"alt": "4\uc778 \uba74\uc81c", "label": "\uc785\ud68c\ube44", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "5\ub144 \uc18c\uba78\ud615", "\uc804\uad6d \uc81c\ud734 \uace8\ud504\uc7a5"], ["flag", "\uadf8\ub9b0\ud53c", "4\uc778 \uc815\uc0b0 \uadf8\ub9b0\ud53c \uba74\uc81c", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uc5f0 30\ud68c  \u00b7  \uc6d4 5\ud68c", "\uc5f0\uac04 \uc8fc\uc911 20\ud68c \u00b7 \uc8fc\ub9d0 10\ud68c"], ["globe", "\ud574\uc678 \uc774\uc6a9", "\uc5f0\uac04 \ud55c\ub3c4 \ub0b4 \uc774\uc6a9 \uac00\ub2a5", ""], ["user", "\uc774\uc6a9 \uc704\uc784", "100% \uac00\ub2a5", ""], ["switch", "\uc591\ub3c4\u00b7\uc591\uc218", "\ud574\ub2f9 \uc5c6\uc74c", ""]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "\uc601\ub0a8\uad8c\uc740 \uc601\ub0a8\u00b7\ud638\ub0a8, \ud638\ub0a8\uad8c\uc740 \ud638\ub0a8 \uc81c\ud734 \ucf54\uc2a4\uc5d0 \ud55c\ud569\ub2c8\ub2e4. \uc5f0 30\ud68c\ub294 \uc6d4 5\ud68c, \uc5f0 50\ud68c\ub294 \uc6d4 7\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud569\ub2c8\ub2e4."], "rounds": "\uc5f0 30\ud68c", "term": "5\ub144"}, {"alt": "4\uc778 \uba74\uc81c", "label": "\uc785\ud68c\ube44", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "5\ub144 \uc18c\uba78\ud615", "\uc804\uad6d \uc81c\ud734 \uace8\ud504\uc7a5"], ["flag", "\uadf8\ub9b0\ud53c", "4\uc778 \uc815\uc0b0 \uadf8\ub9b0\ud53c \uba74\uc81c", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uc5f0 50\ud68c  \u00b7  \uc6d4 7\ud68c", "\uc5f0\uac04 \uc8fc\uc911 30\ud68c \u00b7 \uc8fc\ub9d0 20\ud68c"], ["globe", "\ud574\uc678 \uc774\uc6a9", "\uc5f0\uac04 \ud55c\ub3c4 \ub0b4 \uc774\uc6a9 \uac00\ub2a5", ""], ["user", "\uc774\uc6a9 \uc704\uc784", "100% \uac00\ub2a5", ""], ["switch", "\uc591\ub3c4\u00b7\uc591\uc218", "\ud574\ub2f9 \uc5c6\uc74c", ""]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "\uc601\ub0a8\uad8c\uc740 \uc601\ub0a8\u00b7\ud638\ub0a8, \ud638\ub0a8\uad8c\uc740 \ud638\ub0a8 \uc81c\ud734 \ucf54\uc2a4\uc5d0 \ud55c\ud569\ub2c8\ub2e4. \uc5f0 30\ud68c\ub294 \uc6d4 5\ud68c, \uc5f0 50\ud68c\ub294 \uc6d4 7\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud569\ub2c8\ub2e4."], "rounds": "\uc5f0 50\ud68c", "term": "5\ub144"}, {"alt": "4\uc778 \uba74\uc81c", "label": "\uc785\ud68c\ube44", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "2\ub144 \uc18c\uba78\ud615", "\uc601\ub0a8\u00b7\ud638\ub0a8 \uc9c0\uc5ed \uc81c\ud734 \uace8\ud504\uc7a5"], ["flag", "\uadf8\ub9b0\ud53c", "4\uc778 \uc815\uc0b0 \uadf8\ub9b0\ud53c \uba74\uc81c", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uc5f0 30\ud68c  \u00b7  \uc6d4 5\ud68c", "\uc5f0\uac04 \uc8fc\uc911 20\ud68c \u00b7 \uc8fc\ub9d0 10\ud68c"], ["globe", "\ud574\uc678 \uc774\uc6a9", "\uc5f0\uac04 \ud55c\ub3c4 \ub0b4 \uc774\uc6a9 \uac00\ub2a5", ""], ["user", "\uc774\uc6a9 \uc704\uc784", "100% \uac00\ub2a5", ""], ["switch", "\uc591\ub3c4\u00b7\uc591\uc218", "\ud574\ub2f9 \uc5c6\uc74c", ""]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "\uc601\ub0a8\uad8c\uc740 \uc601\ub0a8\u00b7\ud638\ub0a8, \ud638\ub0a8\uad8c\uc740 \ud638\ub0a8 \uc81c\ud734 \ucf54\uc2a4\uc5d0 \ud55c\ud569\ub2c8\ub2e4. \uc5f0 30\ud68c\ub294 \uc6d4 5\ud68c, \uc5f0 50\ud68c\ub294 \uc6d4 7\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud569\ub2c8\ub2e4."], "rounds": "\uc5f0 30\ud68c", "term": "2\ub144"}, {"alt": "4\uc778 \uba74\uc81c", "label": "\uc785\ud68c\ube44", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "2\ub144 \uc18c\uba78\ud615", "\uc601\ub0a8\u00b7\ud638\ub0a8 \uc9c0\uc5ed \uc81c\ud734 \uace8\ud504\uc7a5"], ["flag", "\uadf8\ub9b0\ud53c", "4\uc778 \uc815\uc0b0 \uadf8\ub9b0\ud53c \uba74\uc81c", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uc5f0 50\ud68c  \u00b7  \uc6d4 7\ud68c", "\uc5f0\uac04 \uc8fc\uc911 30\ud68c \u00b7 \uc8fc\ub9d0 20\ud68c"], ["globe", "\ud574\uc678 \uc774\uc6a9", "\uc5f0\uac04 \ud55c\ub3c4 \ub0b4 \uc774\uc6a9 \uac00\ub2a5", ""], ["user", "\uc774\uc6a9 \uc704\uc784", "100% \uac00\ub2a5", ""], ["switch", "\uc591\ub3c4\u00b7\uc591\uc218", "\ud574\ub2f9 \uc5c6\uc74c", ""]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "\uc601\ub0a8\uad8c\uc740 \uc601\ub0a8\u00b7\ud638\ub0a8, \ud638\ub0a8\uad8c\uc740 \ud638\ub0a8 \uc81c\ud734 \ucf54\uc2a4\uc5d0 \ud55c\ud569\ub2c8\ub2e4. \uc5f0 30\ud68c\ub294 \uc6d4 5\ud68c, \uc5f0 50\ud68c\ub294 \uc6d4 7\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud569\ub2c8\ub2e4."], "rounds": "\uc5f0 50\ud68c", "term": "2\ub144"}, {"alt": "4\uc778 \uba74\uc81c", "label": "\uc785\ud68c\ube44", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "2\ub144 \uc18c\uba78\ud615", "\ud638\ub0a8 \uc9c0\uc5ed \uc81c\ud734 \uace8\ud504\uc7a5"], ["flag", "\uadf8\ub9b0\ud53c", "4\uc778 \uc815\uc0b0 \uadf8\ub9b0\ud53c \uba74\uc81c", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uc5f0 30\ud68c  \u00b7  \uc6d4 5\ud68c", "\uc5f0\uac04 \uc8fc\uc911 20\ud68c \u00b7 \uc8fc\ub9d0 10\ud68c"], ["globe", "\ud574\uc678 \uc774\uc6a9", "\uc5f0\uac04 \ud55c\ub3c4 \ub0b4 \uc774\uc6a9 \uac00\ub2a5", ""], ["user", "\uc774\uc6a9 \uc704\uc784", "100% \uac00\ub2a5", ""], ["switch", "\uc591\ub3c4\u00b7\uc591\uc218", "\ud574\ub2f9 \uc5c6\uc74c", ""]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "\uc601\ub0a8\uad8c\uc740 \uc601\ub0a8\u00b7\ud638\ub0a8, \ud638\ub0a8\uad8c\uc740 \ud638\ub0a8 \uc81c\ud734 \ucf54\uc2a4\uc5d0 \ud55c\ud569\ub2c8\ub2e4. \uc5f0 30\ud68c\ub294 \uc6d4 5\ud68c, \uc5f0 50\ud68c\ub294 \uc6d4 7\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud569\ub2c8\ub2e4."], "rounds": "\uc5f0 30\ud68c", "term": "2\ub144"}, {"alt": "4\uc778 \uba74\uc81c", "label": "\uc785\ud68c\ube44", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "2\ub144 \uc18c\uba78\ud615", "\ud638\ub0a8 \uc9c0\uc5ed \uc81c\ud734 \uace8\ud504\uc7a5"], ["flag", "\uadf8\ub9b0\ud53c", "4\uc778 \uc815\uc0b0 \uadf8\ub9b0\ud53c \uba74\uc81c", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uc5f0 50\ud68c  \u00b7  \uc6d4 7\ud68c", "\uc5f0\uac04 \uc8fc\uc911 30\ud68c \u00b7 \uc8fc\ub9d0 20\ud68c"], ["globe", "\ud574\uc678 \uc774\uc6a9", "\uc5f0\uac04 \ud55c\ub3c4 \ub0b4 \uc774\uc6a9 \uac00\ub2a5", ""], ["user", "\uc774\uc6a9 \uc704\uc784", "100% \uac00\ub2a5", ""], ["switch", "\uc591\ub3c4\u00b7\uc591\uc218", "\ud574\ub2f9 \uc5c6\uc74c", ""]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "\uc601\ub0a8\uad8c\uc740 \uc601\ub0a8\u00b7\ud638\ub0a8, \ud638\ub0a8\uad8c\uc740 \ud638\ub0a8 \uc81c\ud734 \ucf54\uc2a4\uc5d0 \ud55c\ud569\ub2c8\ub2e4. \uc5f0 30\ud68c\ub294 \uc6d4 5\ud68c, \uc5f0 50\ud68c\ub294 \uc6d4 7\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud569\ub2c8\ub2e4."], "rounds": "\uc5f0 50\ud68c", "term": "2\ub144"}], "date": "2026.11.01", "desc": "\uc218\ub3c4\uad8c\uc5d0\ub294 \uc804\uad6d\ud615 \uc870\uac74\uc774 \uc801\uc6a9\ub429\ub2c8\ub2e4. 30\ud68c\ub294 \uc8fc\uc911 20\ud68c\uc640 \uc8fc\ub9d0 10\ud68c, 50\ud68c\ub294 \uc8fc\uc911 30\ud68c\uc640 \uc8fc\ub9d0 20\ud68c\ub85c \uad6c\uc131\ub429\ub2c8\ub2e4. \uce74\ud2b8\ube44\uc640 \uce90\ub514\ud53c\ub294 \ubcc4\ub3c4\uc785\ub2c8\ub2e4.", "en": "PREMIUM", "id": "premium-expire", "name": "\ud504\ub9ac\ubbf8\uc5c4 \uc18c\uba78\ud615", "options": [["\uc804\uad6d 2\ub144 \u00b7 30\ud68c", "5,300", "", "\uc6d4 5\ud68c"], ["\uc804\uad6d 2\ub144 \u00b7 50\ud68c", "9,000", "", "\uc6d4 7\ud68c"], ["\uc804\uad6d 3\ub144 \u00b7 30\ud68c", "7,800", "", "\uc6d4 5\ud68c"], ["\uc804\uad6d 3\ub144 \u00b7 50\ud68c", "12,600", "", "\uc6d4 7\ud68c"], ["\uc804\uad6d 5\ub144 \u00b7 30\ud68c", "12,500", "", "\uc6d4 5\ud68c"], ["\uc804\uad6d 5\ub144 \u00b7 50\ud68c", "19,000", "", "\uc6d4 7\ud68c"], ["\uc601\ub0a8\uad8c 2\ub144 \u00b7 30\ud68c", "4,800", "", "\uc601\ub0a8\u00b7\ud638\ub0a8 \uc9c0\uc5ed"], ["\uc601\ub0a8\uad8c 2\ub144 \u00b7 50\ud68c", "8,000", "", "\uc601\ub0a8\u00b7\ud638\ub0a8 \uc9c0\uc5ed"], ["\ud638\ub0a8\uad8c 2\ub144 \u00b7 30\ud68c", "3,500", "", "\ud638\ub0a8 \uc9c0\uc5ed"], ["\ud638\ub0a8\uad8c 2\ub144 \u00b7 50\ud68c", "5,900", "", "\ud638\ub0a8 \uc9c0\uc5ed"]], "points": ["\uc804\uad6d\ud615\uacfc \uad8c\uc5ed\ud615 \uc911 \uc120\ud0dd", "\uc794\uc5ec \ud69f\uc218 \ub0b4 \ud574\uc678 \uc774\uc6a9", "100% \uc704\uc784 \uac00\ub2a5"], "rounds": "\uc5f0 30\ud68c\u00b750\ud68c", "tax": "VAT \ubcc4\ub3c4", "term": "2\u00b73\u00b75\ub144"}, {"benefit": "\uad6d\ub0b4 \uc8fc\uc911 8\ub9cc\uc6d0 \u00b7 \ud574\uc678 $60", "category": 2, "conditions": [{"alt": "\uc8fc\uc911 8\ub9cc\uc6d0", "label": "\uc785\ud68c\ube44", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "8\ub144 \uc18c\uba78\ud615", "\uae30\uba85 1\uc778 + \ubb34\uae30\uba85 3\uc778"], ["flag", "\uadf8\ub9b0\ud53c", "\uad6d\ub0b4 \uc8fc\uc911 8\ub9cc\uc6d0  \u00b7  \ud574\uc678 US$60", "\uad6d\ub0b4 \uc8fc\ub9d0\uc740 \uc218\ub3c4\uad8c\u00b7\uac15\uc6d0 12\ub9cc\uc6d0, \uc601\ub0a8\u00b7\ucda9\uccad\u00b7\uc81c\uc8fc 10\ub9cc\uc6d0, \ud638\ub0a8 8\ub9cc\uc6d0"], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uc5f0 60\ud68c", "\uad6d\ub0b4 \uc5f0 48\ud68c \u00b7 \ud574\uc678 \uc5f0 12\ud68c"], ["rounds", "\uad6d\ub0b4 \uc6d4 \ud55c\ub3c4", "\uc6d4 4\ud68c", "\uc8fc\uc911 2\ud68c \u00b7 \uc8fc\ub9d0 2\ud68c"], ["gift", "\uc120\ud0dd \ud61c\ud0dd", "\ud574\uc678\uc5ec\ud589 \uc0c1\ud488\uad8c 1,000\ub9cc\uc6d0", "\ub610\ub294 \uc774\uc5d0 \uc0c1\ub2f9\ud558\ub294 \uba54\uc774\uc800 \ub300\ud68c \uc9c1\uad00 \ud22c\uc5b4 \uc6b0\uc120 \uad00\ub78c\uad8c"], ["user", "\uc774\uc6a9 \uc704\uc784", "\uc5f0 60\ud68c", ""], ["sheet", "\uba85\uc758\uac1c\uc11c", "\uc785\ud68c 1\ub144 \ud6c4 \uc5f0 1\ud68c", ""]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4."], "rounds": "\uc5f0 60\ud68c", "term": "8\ub144"}], "date": "2024.01.01", "desc": "\uad6d\ub0b4 \uc8fc\ub9d0 \uadf8\ub9b0\ud53c\ub294 \uc9c0\uc5ed\uc5d0 \ub530\ub77c 8\ub9cc~12\ub9cc\uc6d0\uc785\ub2c8\ub2e4. \ud574\uc678 \uc5ec\ud589 \uc0c1\ud488\uad8c 1,000\ub9cc\uc6d0 \ub610\ub294 \uc774\uc5d0 \uc0c1\ub2f9\ud558\ub294 \uba54\uc774\uc800 \ub300\ud68c \uad00\ub78c \uc6b0\uc120\uad8c\uc744 \uc81c\uacf5\ud569\ub2c8\ub2e4.", "en": "PREMIUM GOLD", "id": "premium-gold", "name": "\ud504\ub9ac\ubbf8\uc5c4 \uace8\ub4dc", "options": [["1+3", "19,900", "", "\uae30\uba85 1\uc778 + \ubb34\uae30\uba85 3\uc778"]], "points": ["\uad6d\ub0b4 48\ud68c \u00b7 \ud574\uc678 12\ud68c", "\uc5f0 60\ud68c \uc704\uc784 \uac00\ub2a5", "\ud574\uc678 \uc5ec\ud589 \ub610\ub294 \ub300\ud68c \uad00\ub78c \ud61c\ud0dd"], "rounds": "\uc5f0 60\ud68c", "tax": "VAT \ud3ec\ud568", "term": "8\ub144"}, {"benefit": "\uc785\ud68c\uae08 \uc804\uc561 \ubc18\ud658", "category": 3, "conditions": [{"alt": "", "label": "\uc785\ud68c\uae08", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "5\ub144", "\ub9cc\uae30 \uc2dc \uc785\ud68c\uae08 \uc804\uc561 \ubc18\ud658"], ["flag", "\uadf8\ub9b0\ud53c", "4\uc778 \uc815\uc0b0 \uadf8\ub9b0\ud53c\uc758 50%", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uad6d\ub0b4\uc678 \uc5f0 50\ud68c", "\uc8fc\uc911 30\ud68c \u00b7 \uc8fc\ub9d0 20\ud68c"], ["rounds", "\uc6d4 \uc774\uc6a9 \ud55c\ub3c4", "\uc6d4 5\ud68c", "\uc8fc\uc911 3\ud68c \u00b7 \uc8fc\ub9d0 2\ud68c"], ["switch", "\ubcc0\uacbd \uc120\ud0dd", "\uc62c\uadf8\ub9b0 \uc5f0 25\ud68c\ub85c \uc804\ud658 \uac00\ub2a5", "4\uc778 \uc815\uc0b0 \uadf8\ub9b0\ud53c 100% \u00b7 \uc5f0\uac04 \uc8fc\uc911 15\ud68c, \uc8fc\ub9d0 10\ud68c / \uc6d4 3\ud68c \uc911 \uc8fc\uc911 2\ud68c, \uc8fc\ub9d0 1\ud68c"], ["users", "\uc591\ub3c4\u00b7\uc591\uc218", "\ud574\ub2f9 \uc5c6\uc74c", ""], ["sheet", "\uba85\uc758\uac1c\uc11c", "\uc785\ud68c 1\ub144 \ud6c4 \uc5f0 1\ud68c", "\uae30\uba85\uc778 \ubcc0\uacbd \uac00\ub2a5"]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "\uc785\ud68c\uae08\uc5d0 \ub300\ud55c \uc138\uae08\uacc4\uc0b0\uc11c \ub300\uc2e0 \uacc4\uc57d\uc11c\uc640 \ud68c\uc6d0\uad8c \ud655\uc778\uc11c\ub97c \uc81c\uacf5\ud569\ub2c8\ub2e4."], "rounds": "\uc5f0 50\ud68c", "term": "5\ub144"}, {"alt": "", "label": "\uc785\ud68c\uae08", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "5\ub144", "\ub9cc\uae30 \uc2dc \uc785\ud68c\uae08 \uc804\uc561 \ubc18\ud658"], ["flag", "\uadf8\ub9b0\ud53c", "4\uc778 \uc815\uc0b0 \uadf8\ub9b0\ud53c\uc758 100%", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uad6d\ub0b4\uc678 \uc5f0 60\ud68c", "\uc8fc\uc911 36\ud68c \u00b7 \uc8fc\ub9d0 24\ud68c"], ["rounds", "\uc6d4 \uc774\uc6a9 \ud55c\ub3c4", "\uc6d4 6\ud68c", "\uc8fc\uc911 3\ud68c \u00b7 \uc8fc\ub9d0 3\ud68c"], ["users", "\uc591\ub3c4\u00b7\uc591\uc218", "\ud574\ub2f9 \uc5c6\uc74c", ""], ["sheet", "\uba85\uc758\uac1c\uc11c", "\uc785\ud68c 1\ub144 \ud6c4 \uc5f0 1\ud68c", "\uae30\uba85\uc778 \ubcc0\uacbd \uac00\ub2a5"]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "\uc785\ud68c\uae08\uc5d0 \ub300\ud55c \uc138\uae08\uacc4\uc0b0\uc11c \ub300\uc2e0 \uacc4\uc57d\uc11c\uc640 \ud68c\uc6d0\uad8c \ud655\uc778\uc11c\ub97c \uc81c\uacf5\ud569\ub2c8\ub2e4."], "rounds": "\uc5f0 60\ud68c", "term": "5\ub144"}], "date": "2026.02.01", "desc": "50\ud68c\ud615\uc740 \uc8fc\uc911 30\ud68c\uc640 \uc8fc\ub9d0 20\ud68c, \uc62c\uadf8\ub9b0 60\ud68c\ud615\uc740 \uc8fc\uc911 36\ud68c\uc640 \uc8fc\ub9d0 24\ud68c\uc785\ub2c8\ub2e4. 50\ud68c\ud615\uc740 \uc62c\uadf8\ub9b0 25\ud68c \uc870\uac74\uc73c\ub85c \ubcc0\uacbd\ud558\ub294 \uc120\ud0dd\uc9c0\ub3c4 \uc788\uc2b5\ub2c8\ub2e4.", "en": "REFUNDABLE", "id": "refund-5", "name": "5\ub144 \ubc18\ud658\ud615", "options": [["50\ud68c", "30,000", "400", "4\uc778 \uc815\uc0b0 \uadf8\ub9b0\ud53c 50% \ud61c\ud0dd"], ["\uc62c\uadf8\ub9b0 60\ud68c", "60,000", "800", "4\uc778 \uc815\uc0b0 \uadf8\ub9b0\ud53c 100% \ud61c\ud0dd"]], "points": ["\ub9cc\uae30 \uc2dc \uc785\ud68c\uae08 \uc804\uc561 \ubc18\ud658", "\uad6d\ub0b4\uc678 \ud1b5\ud569 \uc6d4 5\ud68c \ub610\ub294 6\ud68c", "50\ud68c\u00b7\uc62c\uadf8\ub9b0 60\ud68c \uc911 \uc120\ud0dd"], "rounds": "\uc5f0 50\ud68c\u00b760\ud68c", "tax": "\uc5f0\ud68c\ube44 VAT \ubcc4\ub3c4", "term": "5\ub144"}, {"benefit": "\ubcf4\uc99d\uae08 1\uc5b5\uc6d0 \ubc18\ud658", "category": 3, "conditions": [{"alt": "", "label": "\ucd1d \uc785\ud68c\uae08", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "5\ub144", "\ub9cc\uae30 \uc2dc \ubcf4\uc99d\uae08 1\uc5b5\uc6d0 \ubc18\ud658"], ["flag", "\uadf8\ub9b0\ud53c", "\uae30\uba85 \ubb34\ub8cc  \u00b7  \ubb34\uae30\uba85 \uc815\uc0b0 \uadf8\ub9b0\ud53c 50%", "\uc704\uc784 \uc2dc \uae30\uba85 \ubb34\ub8cc \ud61c\ud0dd \uc81c\uc678"], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uad6d\ub0b4\uc678 \uc5f0 30\ud68c", "\uc6d4 3\ud68c \uc911 \uc8fc\uc911 2\ud68c \u00b7 \uc8fc\ub9d0 1\ud68c"], ["coins", "\uc785\ud68c\uae08 \uad6c\uc131", "\ubcf4\uc99d\uae08 1\uc5b5\uc6d0", "\uc18c\uba78 \uc785\ud68c\uae08 6,000\ub9cc\uc6d0\uc740 \ubc18\ud658\ub418\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4."], ["pin", "\uad6d\ub0b4 \uc774\uc6a9 \uc9c0\uc5ed", "\uc804\uad6d \uc81c\ud734 \uace8\ud504\uc7a5", ""], ["user", "\uc774\uc6a9 \uc704\uc784", "100% \uac00\ub2a5", ""]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "\uc601\ub0a8\uad8c\uc740 \uc601\ub0a8\u00b7\ud638\ub0a8, \ud638\ub0a8\uad8c\uc740 \ud638\ub0a8 \uc81c\ud734 \ucf54\uc2a4\uc5d0 \ud55c\ud569\ub2c8\ub2e4. \ub9cc\uae30 \ubc18\ud658\uc561\uc740 \ubaa8\ub4e0 \uad8c\uc5ed\uc5d0\uc11c 1\uc5b5\uc6d0\uc785\ub2c8\ub2e4."], "rounds": "\uc5f0 30\ud68c", "term": "5\ub144"}, {"alt": "", "label": "\ucd1d \uc785\ud68c\uae08", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "5\ub144", "\ub9cc\uae30 \uc2dc \ubcf4\uc99d\uae08 1\uc5b5\uc6d0 \ubc18\ud658"], ["flag", "\uadf8\ub9b0\ud53c", "\uae30\uba85 \ubb34\ub8cc  \u00b7  \ubb34\uae30\uba85 \uc815\uc0b0 \uadf8\ub9b0\ud53c 50%", "\uc704\uc784 \uc2dc \uae30\uba85 \ubb34\ub8cc \ud61c\ud0dd \uc81c\uc678"], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uad6d\ub0b4\uc678 \uc5f0 30\ud68c", "\uc6d4 3\ud68c \uc911 \uc8fc\uc911 2\ud68c \u00b7 \uc8fc\ub9d0 1\ud68c"], ["coins", "\uc785\ud68c\uae08 \uad6c\uc131", "\ubcf4\uc99d\uae08 1\uc5b5\uc6d0", "\uc18c\uba78 \uc785\ud68c\uae08 5,000\ub9cc\uc6d0\uc740 \ubc18\ud658\ub418\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4."], ["pin", "\uad6d\ub0b4 \uc774\uc6a9 \uc9c0\uc5ed", "\uc601\ub0a8\u00b7\ud638\ub0a8 \uc81c\ud734 \uace8\ud504\uc7a5", ""], ["user", "\uc774\uc6a9 \uc704\uc784", "100% \uac00\ub2a5", ""]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "\uc601\ub0a8\uad8c\uc740 \uc601\ub0a8\u00b7\ud638\ub0a8, \ud638\ub0a8\uad8c\uc740 \ud638\ub0a8 \uc81c\ud734 \ucf54\uc2a4\uc5d0 \ud55c\ud569\ub2c8\ub2e4. \ub9cc\uae30 \ubc18\ud658\uc561\uc740 \ubaa8\ub4e0 \uad8c\uc5ed\uc5d0\uc11c 1\uc5b5\uc6d0\uc785\ub2c8\ub2e4."], "rounds": "\uc5f0 30\ud68c", "term": "5\ub144"}, {"alt": "", "label": "\ucd1d \uc785\ud68c\uae08", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "5\ub144", "\ub9cc\uae30 \uc2dc \ubcf4\uc99d\uae08 1\uc5b5\uc6d0 \ubc18\ud658"], ["flag", "\uadf8\ub9b0\ud53c", "\uae30\uba85 \ubb34\ub8cc  \u00b7  \ubb34\uae30\uba85 \uc815\uc0b0 \uadf8\ub9b0\ud53c 50%", "\uc704\uc784 \uc2dc \uae30\uba85 \ubb34\ub8cc \ud61c\ud0dd \uc81c\uc678"], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uad6d\ub0b4\uc678 \uc5f0 30\ud68c", "\uc6d4 3\ud68c \uc911 \uc8fc\uc911 2\ud68c \u00b7 \uc8fc\ub9d0 1\ud68c"], ["coins", "\uc785\ud68c\uae08 \uad6c\uc131", "\ubcf4\uc99d\uae08 1\uc5b5\uc6d0", "\uc18c\uba78 \uc785\ud68c\uae08 3,000\ub9cc\uc6d0\uc740 \ubc18\ud658\ub418\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4."], ["pin", "\uad6d\ub0b4 \uc774\uc6a9 \uc9c0\uc5ed", "\ud638\ub0a8 \uc81c\ud734 \uace8\ud504\uc7a5", ""], ["user", "\uc774\uc6a9 \uc704\uc784", "100% \uac00\ub2a5", ""]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uac19\uc740 \uace8\ud504\uc7a5\uc740 \uc6d4 2\ud68c\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubc14\uafc0 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ub0a8\uc740 \ud69f\uc218\ub294 \uc774\uc6d4\ub418\uc9c0 \uc54a\uc73c\uba70 \ud574\uc678 \uc774\uc6a9 \ud55c\ub3c4\ub294 \uace8\ud504\uc7a5\ub9c8\ub2e4 \ub2e4\ub985\ub2c8\ub2e4.", "\uc601\ub0a8\uad8c\uc740 \uc601\ub0a8\u00b7\ud638\ub0a8, \ud638\ub0a8\uad8c\uc740 \ud638\ub0a8 \uc81c\ud734 \ucf54\uc2a4\uc5d0 \ud55c\ud569\ub2c8\ub2e4. \ub9cc\uae30 \ubc18\ud658\uc561\uc740 \ubaa8\ub4e0 \uad8c\uc5ed\uc5d0\uc11c 1\uc5b5\uc6d0\uc785\ub2c8\ub2e4."], "rounds": "\uc5f0 30\ud68c", "term": "5\ub144"}], "date": "2026.11.01", "desc": "\ub9cc\uae30\uc5d0\ub294 \ubcf4\uc99d\uae08 1\uc5b5\uc6d0\uc744 \ub3cc\ub824\ubc1b\uc2b5\ub2c8\ub2e4. \uad8c\uc5ed\ubcc4 \uc18c\uba78 \uc785\ud68c\uae08\uc740 \ubc18\ud658 \ub300\uc0c1\uc5d0\uc11c \uc81c\uc678\ub429\ub2c8\ub2e4. \uc601\ub0a8\uad8c\uc740 \uc601\ub0a8\u00b7\ud638\ub0a8, \ud638\ub0a8\uad8c\uc740 \ud638\ub0a8 \uc9c0\uc5ed\uc5d0\uc11c \uc774\uc6a9\ud569\ub2c8\ub2e4.", "en": "REFUNDABLE 30", "id": "refund-30", "name": "5\ub144 \ubc18\ud658\ud615 30", "options": [["\uc804\uad6d", "16,000", "330", "\ubcf4\uc99d\uae08 1\uc5b5\uc6d0 + \uc18c\uba78 \uc785\ud68c\uae08 6,000\ub9cc\uc6d0"], ["\uc601\ub0a8\uad8c", "15,000", "330", "\ubcf4\uc99d\uae08 1\uc5b5\uc6d0 + \uc18c\uba78 \uc785\ud68c\uae08 5,000\ub9cc\uc6d0"], ["\ud638\ub0a8\uad8c", "13,000", "330", "\ubcf4\uc99d\uae08 1\uc5b5\uc6d0 + \uc18c\uba78 \uc785\ud68c\uae08 3,000\ub9cc\uc6d0"]], "points": ["\uae30\uba85 \uadf8\ub9b0\ud53c \ubb34\ub8cc \u00b7 \ubb34\uae30\uba85 50%", "\uc8fc\uc911 2\ud68c\uc640 \uc8fc\ub9d0 1\ud68c, \uc6d4 3\ud68c", "\uc704\uc784 \uc2dc \uae30\uba85 \ubb34\ub8cc \ud61c\ud0dd \uc81c\uc678"], "rounds": "\uc5f0 30\ud68c", "tax": "VAT \ud3ec\ud568", "term": "5\ub144"}, {"benefit": "\uadf8\ub9b0\ud53c\u00b7\uc219\ubc15\u00b7\uc870\uc2dd \ud3ec\ud568", "category": 4, "conditions": [{"alt": "\uc219\ubc15\u00b7\uc870\uc2dd", "label": "\ud68c\uc6d0\uac00", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "5\ub144", "\uae30\uba85 1\uc778 + \ubb34\uae30\uba85 1\uc778"], ["flag", "\ud3ec\ud568 \ud61c\ud0dd", "\uadf8\ub9b0\ud53c \u00b7 \uc219\ubc15\ube44 \u00b7 \uc870\uc2dd", ""], ["ball", "11\uc6d4~2\uc6d4", "\uc5f0 30\ubc15", "\ud55c \ubc88 \ubc29\ubb38\ud560 \ub54c \ucd5c\ub300 10\uc77c \uccb4\ub958"], ["rounds", "3\uc6d4~10\uc6d4", "\ubb34\uc81c\ud55c \uc774\uc6a9", ""], ["pin", "\uc774\uc6a9 \uc2dc\uc124", "\ud0dc\uad6d \ub85c\ud130\uc2a4\ubc38\ub9acCC", "Grand Sappaya Hotel"], ["user", "\uc774\uc6a9 \uc704\uc784", "\uc704\uc784 \ubd88\uac00", ""]], "notes": ["\uace8\ud504\uc7a5\uc740 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uce74\ud2b8\ube44\u00b7\uce90\ub514\ud53c\u00b7\uce90\ub514\ud301, \uc911\uc2dd\uacfc \uc11d\uc2dd, \uc0cc\ub529 \ubc0f \uc774\ub3d9 \ube44\uc6a9\uc740 \ubcc4\ub3c4\uc785\ub2c8\ub2e4."], "rounds": "\ud0dc\uad6d", "term": "5\ub144"}, {"alt": "\uc219\ubc15\u00b7\uc870\uc2dd", "label": "\ud68c\uc6d0\uac00", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "5\ub144", "\uae30\uba85 1\uc778 + \ubb34\uae30\uba85 3\uc778"], ["flag", "\ud3ec\ud568 \ud61c\ud0dd", "\uadf8\ub9b0\ud53c \u00b7 \uc219\ubc15\ube44 \u00b7 \uc870\uc2dd", ""], ["ball", "11\uc6d4~2\uc6d4", "\uc5f0 30\ubc15", "\ud55c \ubc88 \ubc29\ubb38\ud560 \ub54c \ucd5c\ub300 10\uc77c \uccb4\ub958"], ["rounds", "3\uc6d4~10\uc6d4", "\ubb34\uc81c\ud55c \uc774\uc6a9", ""], ["pin", "\uc774\uc6a9 \uc2dc\uc124", "\ud0dc\uad6d \ub85c\ud130\uc2a4\ubc38\ub9acCC", "Grand Sappaya Hotel"], ["user", "\uc774\uc6a9 \uc704\uc784", "\uc81c\ud55c \uc5c6\uc74c", ""]], "notes": ["\uace8\ud504\uc7a5\uc740 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uce74\ud2b8\ube44\u00b7\uce90\ub514\ud53c\u00b7\uce90\ub514\ud301, \uc911\uc2dd\uacfc \uc11d\uc2dd, \uc0cc\ub529 \ubc0f \uc774\ub3d9 \ube44\uc6a9\uc740 \ubcc4\ub3c4\uc785\ub2c8\ub2e4."], "rounds": "\ud0dc\uad6d", "term": "5\ub144"}], "date": "2026.08.01", "desc": "11\uc6d4\ubd80\ud130 2\uc6d4\uae4c\uc9c0\ub294 \ud55c \ubc88\uc5d0 \ucd5c\ub300 10\uc77c \uccb4\ub958\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uce74\ud2b8\ube44\u00b7\uce90\ub514\ud53c\u00b7\ud301\u00b7\uc911\uc2dd\u00b7\uc11d\uc2dd\u00b7\uc774\ub3d9 \ube44\uc6a9\uc740 \ubcc4\ub3c4\uc785\ub2c8\ub2e4.", "en": "LOTUS VALLEY", "id": "lotus-valley", "name": "\ub85c\ud130\uc2a4 \ubc38\ub9ac", "options": [["S \u00b7 2\uc778", "699", "", "\uae30\uba85 1\uc778 + \ubb34\uae30\uba85 1\uc778 \u00b7 \uc704\uc784 \ubd88\uac00"], ["G \u00b7 4\uc778", "1,399", "", "\uae30\uba85 1\uc778 + \ubb34\uae30\uba85 3\uc778 \u00b7 \uc704\uc784 \uac00\ub2a5"]], "points": ["\ud0dc\uad6d \ub85c\ud130\uc2a4\ubc38\ub9acCC", "\uadf8\ub79c\ub4dc \uc0ac\ud30c\uc57c \ud638\ud154 \uc219\ubc15", "11~2\uc6d4 \uc5f0 30\ubc15 \u00b7 3~10\uc6d4 \ubb34\uc81c\ud55c"], "rounds": "\ud0dc\uad6d \ub9ac\uc870\ud2b8", "tax": "VAT \ud3ec\ud568", "term": "5\ub144"}, {"benefit": "\uadf8\ub9b0\ud53c 50% \uc9c0\uc6d0", "category": 5, "conditions": [{"alt": "50% \uc9c0\uc6d0", "label": "\uc785\ud68c\ube44", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "3\ub144 \uc18c\uba78\ud615", ""], ["flag", "\uadf8\ub9b0\ud53c", "50% \uc9c0\uc6d0", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uc5f0 20\ud68c  \u00b7  \uc6d4 3\ud68c", "\uc8fc\ub9d0\uc740 \uc5f0 \ucd5c\ub300 8\ud68c, \uc6d4 1\ud68c"], ["globe", "\ud574\uc678 \uc774\uc6a9", "\uc5f0\uac04 \ud55c\ub3c4 \ub0b4 \uc774\uc6a9 \uac00\ub2a5", ""], ["wallet", "\ub0a9\ubd80 \ubc29\ubc95", "\uc77c\uc2dc \ub0a9\ubd80", "\ucd1d 699\ub9cc\uc6d0"], ["users", "\ucee4\ubba4\ub2c8\ud2f0", "\ub9e4\uc6d4 \uc774\ub108\uc11c\ud074 \ud589\uc0ac \ucc38\uc5ec", ""], ["gift", "\ucd94\uac00 \ud61c\ud0dd", "WGL BAGC NFT \uc9c0\uae09", "\ud68c\uc6d0 \uc804\uc6a9 \uc774\ubca4\ud2b8 \ubc0f \ub9de\ucda4 \uad7f\uc988 \uc81c\uc791"]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\ub9d0\uc744 \ucd94\uac00\ub85c \uc774\uc6a9\ud560 \uacbd\uc6b0 \uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubcc0\uacbd\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4."], "rounds": "\uc5f0 20\ud68c", "term": "3\ub144"}, {"alt": "50% \uc9c0\uc6d0", "label": "\uc6d4 \ub0a9\ubd80\uc561", "lines": [["date", "\uc774\uc6a9 \uae30\uac04", "3\ub144 \uc18c\uba78\ud615", ""], ["flag", "\uadf8\ub9b0\ud53c", "50% \uc9c0\uc6d0", ""], ["ball", "\uc774\uc6a9 \ud69f\uc218", "\uc5f0 20\ud68c  \u00b7  \uc6d4 3\ud68c", "\uc8fc\ub9d0\uc740 \uc5f0 \ucd5c\ub300 8\ud68c, \uc6d4 1\ud68c"], ["globe", "\ud574\uc678 \uc774\uc6a9", "\uc5f0\uac04 \ud55c\ub3c4 \ub0b4 \uc774\uc6a9 \uac00\ub2a5", ""], ["wallet", "\ub0a9\ubd80 \ubc29\ubc95", "\uc6d4 59\ub9cc\uc6d0\uc529 12\uac1c\uc6d4", "\ucd1d 708\ub9cc\uc6d0"], ["users", "\ucee4\ubba4\ub2c8\ud2f0", "\ub9e4\uc6d4 \uc774\ub108\uc11c\ud074 \ud589\uc0ac \ucc38\uc5ec", ""], ["gift", "\ucd94\uac00 \ud61c\ud0dd", "WGL BAGC NFT \uc9c0\uae09", "\ud68c\uc6d0 \uc804\uc6a9 \uc774\ubca4\ud2b8 \ubc0f \ub9de\ucda4 \uad7f\uc988 \uc81c\uc791"]], "notes": ["1\uc778\ub2f9 \ud558\ub8e8 1\ud68c, 18\ud640\uae4c\uc9c0 \uc774\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.", "\uc8fc\ub9d0\uc744 \ucd94\uac00\ub85c \uc774\uc6a9\ud560 \uacbd\uc6b0 \uc8fc\uc911 2\ud68c\ub97c \uc8fc\ub9d0 1\ud68c\ub85c \ubcc0\uacbd\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4."], "rounds": "\uc5f0 20\ud68c", "term": "3\ub144"}], "date": "2025.02", "desc": "\uc6d4 \uc8fc\ub9d0 \uc774\uc6a9\uc740 \ucd5c\ub300 1\ud68c\uc785\ub2c8\ub2e4. \uc5f0\uac04 \ud69f\uc218 \ub0b4\uc5d0\uc11c \ud574\uc678 \ucf54\uc2a4\ub3c4 \uc774\uc6a9\ud560 \uc218 \uc788\uc73c\uba70 \uc815\uae30 \ucee4\ubba4\ub2c8\ud2f0 \ud589\uc0ac\uc640 WGL NFT \ud61c\ud0dd\uc744 \uc81c\uacf5\ud569\ub2c8\ub2e4.", "en": "WGL", "id": "wgl-699", "name": "WGL 699", "options": [["\uc77c\uc2dc \ub0a9\ubd80", "699", "", "\ud55c \ubc88\uc5d0 \ub0a9\ubd80"], ["\uc6d4 \ub0a9\ubd80", "59", "", "\ub9e4\uc6d4 59\ub9cc\uc6d0\uc529 12\uac1c\uc6d4 \u00b7 \ucd1d 708\ub9cc\uc6d0"]], "points": ["\uc8fc\ub9d0 \uc5f0 \ucd5c\ub300 8\ud68c", "\uad6d\ub0b4\uc678 \ud569\uc0b0 \uc6d4 3\ud68c", "\uc601\uace8\ud37c \ucee4\ubba4\ub2c8\ud2f0 \ucc38\uc5ec"], "rounds": "\uc5f0 20\ud68c", "tax": "VAT \ud3ec\ud568", "term": "3\ub144"}]</script>
 <script>'use strict';
 const $=(q,el=document)=>el.querySelector(q), $$=(q,el=document)=>Array.from(el.querySelectorAll(q));
 const items=JSON.parse($('#products-data').textContent);
+const storedPlans=new Map();
 const icon = name=>'<svg class="ic" aria-hidden="true"><use href="#ic-'+name+'"></use></svg>';
 const at = id => document.getElementById(id);
 const selectBtn=(query,selected)=> $$(query).forEach(b=>b.setAttribute('aria-pressed',String(b===selected)));
@@ -1569,7 +1640,88 @@ const money=n=>{
   const x=Number(n.replaceAll(',',''));
   return [(x>=10000?Math.floor(x/10000)+'억':''),x%10000?(x%10000).toLocaleString('ko-KR')+'만':''].filter(Boolean).join(' ')+'원';
 };
-const me=at('video'),hero=at('hero'),stage=at('cinema'),movie=at('movie'),controls=at('controls'),mobile=matchMedia('(max-width:860px),(max-height:560px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+function openBox(key){
+  const prev=$('dialog[open]');
+  if(prev && !(prev.id==='detail' && at('sheetBody')))prev.close();
+  const dlg=at(key);
+  if(key==='compare'){
+    updateComparison();
+    setCompare(innerWidth<925?'5':'all');
+  }
+  dlg.showModal();dlg.scrollTop=0;
+  if(typeof visibility==='function')visibility();
+}
+for(const dlg of $$('dialog')){
+   if(typeof visibility==='function')dlg.addEventListener('close',visibility);
+   dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const box=dlg.getBoundingClientRect();if(e.clientX<box.x||e.clientX>box.right||e.clientY<box.y||e.clientY>box.bottom)dlg.close()});
+}
+const interest=at('interest'),pick=at('pick'),msg=at('message');
+let eventName='';
+function writeMessage(){
+  const name=interest.selectedOptions[0].text;
+  const caption=interest.value==='event'&&eventName?eventName:name;
+  const v=pick.selectedOptions[0]?' ('+pick.selectedOptions[0].text+')':'';
+  msg.value='안녕하세요, 강현식 지사장님. '+caption+v+(interest.value==='event'?' 참가 일정과 신청 방법이 궁금합니다.':interest.value==='golf'?'의 이용 가능 코스와 예약 조건을 알고 싶습니다.':' 관련 상담과 자료를 요청드립니다.');
+  if(interest.value==='branch')msg.value=branchMessage();
+  $('.copyStatus').textContent='';
+}
+function loadOptions(index=0){
+  const p=items.find(p=>p.id===interest.value);pick.replaceChildren();
+  at('pickLabel').hidden=!p;
+  if(p){p.options.forEach((opt,i)=>pick.add(new Option(opt[0],i)));pick.selectedIndex=index}
+  writeMessage();
+}
+function inquiry(id,index=0,event=''){
+  interest.value=id;eventName=event;loadOptions(index);openBox('inquiry');
+}
+interest.onchange=()=>{eventName='';loadOptions(storedPlans.get(interest.value)??0)};pick.onchange=writeMessage;
+msg.oninput=()=>$('.copyStatus').textContent='';
+async function copyInquiry(){
+  let ok=false;
+  try{await navigator.clipboard.writeText(msg.value);ok=true}catch(e){
+    msg.focus();msg.select();try{ok=document.execCommand('copy')}catch(e){}
+  }
+  $('.copyStatus').textContent=ok?'복사했습니다.':'선택한 문구를 복사해 주세요.';
+}
+at('copy').onclick=copyInquiry;
+at('copyChat').onclick=copyInquiry;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a');
+  $$('details.language[open],details.family[open]').forEach(el=>{if(!el.contains(e.target))el.open=false});
+  if(!b)return;
+  const d=b.dataset;
+  if(b.matches('[data-dismiss]'))b.closest('dialog').close();
+  else if(b.closest('#menu')&&b.tagName==='A')at('menu').close();
+  else if(d.open)openBox(d.open);
+  else if('contact'in d){
+    if(document.body.dataset.entry==='branch')branchInquiry();
+    else inquiry(d.contact,storedPlans.get(d.contact)??0,d.event||'');
+  }
+  else if(d.detail)detail(d.detail);
+  else if(document.body.dataset.entry!=='branch')homeAction(b,d);
+  if(b.closest('.desktop')){
+    const group=b.closest('.desktop>div');
+    group.classList.add('suppress');b.blur();
+  }
+});
+$$('.desktop>div').forEach(group=>{
+  group.addEventListener('pointerleave',()=>group.classList.remove('suppress'));
+  group.addEventListener('focusin',()=>group.classList.remove('suppress'));
+});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ $$('details.language[open],details.family[open]').forEach(el=>el.open=false);
+ if(document.activeElement.closest('.desktop'))document.activeElement.blur();
+});
+
+// The static preview also supports opening index.html directly from disk.
+if(location.protocol==='file:'){
+  for(const a of $$('a[href]')){
+    const href=a.getAttribute('href');
+    if(href.startsWith('#')||!href.endsWith('/')&&!href.includes('/#')||href.includes(':'))continue;
+    a.setAttribute('href',href.replace(/\/(?=#|$)/,'/index.html'));
+  }
+}const me=at('video'),hero=at('hero'),stage=at('cinema'),movie=at('movie'),controls=at('controls'),mobile=matchMedia('(max-width:860px),(max-height:560px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const source=$('#movieData');
 const movieSrc=source?source.textContent.trim():(mobile.matches?me.dataset.sd:me.dataset.hd);
 me.src=movieSrc;
@@ -1692,18 +1844,6 @@ addEventListener('resize',measure);document.fonts.ready.then(measure);
 at('closeNotice').onclick=()=>{at('notice').hidden=true;measure()};
 measure();
 
-function openBox(key){
-  const prev=$('dialog[open]');
-  if(prev && prev!==reader)prev.close();
-  const dlg=at(key);
-  if(key==='compare')setCompare(innerWidth<925?'5':'all');
-  dlg.showModal();dlg.scrollTop=0;
-  visibility();
-}
-for(const dlg of $$('dialog')){
-   dlg.addEventListener('close',visibility);
-   dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const box=dlg.getBoundingClientRect();if(e.clientX<box.x||e.clientX>box.right||e.clientY<box.y||e.clientY>box.bottom)dlg.close()});
-}
 function chooseGroup(number){
   selectBtn('[data-filter]', $('[data-filter="'+number+'"]'));
   $$('.product').forEach(card=>card.hidden=number!=='0'&&card.dataset.group!==number);
@@ -1713,22 +1853,39 @@ function visitProducts(group,id){
   const list=$('.inlineGuides');
   if(list && list.offsetWidth){
     const target=id?at('guide-'+id):$('.inlineGuide[data-group="'+group+'"]',list);
+    if(target){
+      const productId=target.id.slice(6);
+      linkJoinPlan(productId,storedPlans.get(productId)??0);
+    }
     (target||at('products')).scrollIntoView();
     return;
   }
   chooseGroup(group);
   (id?at('p-'+id):at('products')).scrollIntoView();
 }
+function updateComparison(){
+  for(const row of $$('#compare tbody tr')){
+    const id=$('[data-detail]',row).dataset.detail;
+    const p=items.find(p=>p.id===id),i=storedPlans.get(id)??0;
+    const [name,fee,annual]=p.options[i],plan=p.conditions?.[i];
+    const term=plan?.term||p.term;
+    const rounds=id==='lotus-valley'?p.rounds:plan?.rounds||p.rounds;
+    const price=id==='wgl-699'&&i?'월 '+money(fee)+' × 12개월':money(fee);
+    const values=[term,rounds,name,price,annual?money(annual):'미표기',p.benefit];
+    $('.comparePlan',row).textContent=name;
+    values.forEach((value,j)=>row.cells[j+1].textContent=value);
+  }
+}
 function setCompare(col){
   selectBtn('[data-column]',document.querySelector('[data-column="'+col+'"]'));
   document.querySelectorAll('.tableWrap tr').forEach(row=>Array.from(row.cells).forEach((c,n)=>{
-    c.hidden=col!=='all'&&n!==0&&n+1!==Number(col)&&!(innerWidth>=620&&n===3);
+    c.hidden=col!=='all'&&n!==0&&n+1!==Number(col);
   }));
   $('.tableWrap').classList.toggle('single',col!=='all');
   $('.tableWrap').scrollLeft=0;
 }
 // Product information, screen & A4. Prices are read directly from the home-page catalogue.
-const reader=at('detail'), storedPlans=new Map();
+const reader=at('detail');
 let currentId='', currentOption=0, returnHash='#top';
 function saveRoute(hash){
   try{if(location.hash!==hash)history.replaceState(null,'',hash)}catch{}
@@ -1833,7 +1990,16 @@ if(window.frameElement?.id==='site'&&location.href==='about:srcdoc'){
   },{passive:true});
 }
 const guideGroups=$('.guideGroups');
-const groupStarts=$$('button',guideGroups).map(b=>$('.inlineGuide[data-group="'+b.dataset.category+'"]'));
+function linkJoinPlan(id,index){
+  for(const link of $$('a[data-join],a[href*="membership/join"]')){
+    const url=new URL(link.href);
+    url.searchParams.set('plan',id+'/'+(index+1));
+    link.href=url.href;
+  }
+}
+const guideJump=$('.guideJump'),jumpProduct=at('jumpProduct');
+const panels=$$('.inlineGuide');
+jumpProduct.onchange=()=>visitProducts('0',jumpProduct.value);
 function renderInline(p,i){
   const panel=at('guide-'+p.id);
   if(panel.dataset.index===String(i))return;
@@ -1853,17 +2019,26 @@ function renderInline(p,i){
   }
 }
 function markGroup(){
-  const edge=guideGroups.getBoundingClientRect().bottom+24;
-  let active=0;
-  groupStarts.forEach((el,i)=>{if(el.getBoundingClientRect().top<=edge)active=i});
-  if(guideGroups.children[active].hasAttribute('aria-current'))return;
+  const bounds=guideJump.getBoundingClientRect();
+  document.body.classList.toggle('inGuides',bounds.top<innerHeight-56&&bounds.bottom>at('header').offsetHeight);
+  const edge=bounds.bottom+24;
+  let active=panels[0];
+  for(const panel of panels){
+    if(panel.getBoundingClientRect().top>edge)break;
+    active=panel;
+  }
+  const id=active.id.slice(6);
+  if(jumpProduct.value!==id)jumpProduct.value=id;
+  const group=guideGroups.children[Number(active.dataset.group)-1];
+  if(group.hasAttribute('aria-current'))return;
   for(const b of guideGroups.children)b.removeAttribute('aria-current');
-  guideGroups.children[active].setAttribute('aria-current','location');
+  group.setAttribute('aria-current','location');
 }
 function syncGuides(){
   at('products').classList.toggle('showGuides',inlineMode.matches);
   if(!inlineMode.matches){
     removeEventListener('scroll',markGroup);
+    document.body.classList.remove('inGuides');
     return;
   }
   for(const p of items)renderInline(p,storedPlans.get(p.id)??0);
@@ -1876,6 +2051,7 @@ for(const p of items){
   if(select)select.onchange=()=>{
     const i=select.selectedIndex;
     storedPlans.set(p.id,i);
+    linkJoinPlan(p.id,i);
     renderInline(p,i);
     $('.inlineStatus',panel).textContent=planSummary(p,i);
     if(location.hash.split('/')[0]==='#'+p.id)saveRoute('#'+p.id+(i?'/'+(i+1):''));
@@ -1894,6 +2070,7 @@ function planSummary(p,i){
 }
 function renderPlan(p,i){
   currentOption=i;storedPlans.set(p.id,i);
+  linkJoinPlan(p.id,i);
   if(inlineMode.matches)renderInline(p,i);
   saveRoute('#'+p.id+(i?'/'+(i+1):''));
   const v=at('variant');
@@ -1912,6 +2089,7 @@ function detail(id){
   if(inlineMode.matches&&!reader.open&&document.body.dataset.entry==='home'){
     $('dialog[open]')?.close();
     renderInline(p,storedPlans.get(id)??0);
+    linkJoinPlan(id,storedPlans.get(id)??0);
     visitProducts('0',id);
     return;
   }
@@ -1953,44 +2131,8 @@ at('askSide').onclick=at('askMobile').onclick=()=>inquiry(currentId,currentOptio
 at('toList').onclick=()=>{returnHash='#products';reader.close();chooseGroup('0');at('products').scrollIntoView({behavior:'instant'})};
 at('toHome').onclick=()=>{returnHash='#top';reader.close();window.scrollTo({top:0,behavior:'instant'})};
 
-const interest=at('interest'),pick=at('pick'),msg=at('message');
-let eventName='';
-function writeMessage(){
-  const name=interest.selectedOptions[0].text;
-  const caption=interest.value==='event'&&eventName?eventName:name;
-  const v=pick.selectedOptions[0]?' ('+pick.selectedOptions[0].text+')':'';
-  msg.value='안녕하세요, 강현식 지사장님. '+caption+v+(interest.value==='event'?' 참가 일정과 신청 방법이 궁금합니다.':interest.value==='golf'?'의 이용 가능 코스와 예약 조건을 알고 싶습니다.':' 관련 상담과 자료를 요청드립니다.');
-  $('.copyStatus').textContent='';
-}
-function loadOptions(index=0){
-  const p=items.find(p=>p.id===interest.value);pick.replaceChildren();
-  at('pickLabel').hidden=!p;
-  if(p){p.options.forEach((opt,i)=>pick.add(new Option(opt[0],i)));pick.selectedIndex=index}
-  writeMessage();
-}
-function inquiry(id,index=0,event=''){
-  interest.value=id;eventName=event;loadOptions(index);openBox('inquiry');
-}
-interest.onchange=()=>{eventName='';loadOptions()};pick.onchange=writeMessage;
-msg.oninput=()=>$('.copyStatus').textContent='';
-at('copy').onclick=async()=>{
-  let ok=false;
-  try{await navigator.clipboard.writeText(msg.value);ok=true}catch(e){
-    msg.focus();msg.select();try{ok=document.execCommand('copy')}catch(e){}
-  }
-  $('.copyStatus').textContent=ok?'복사했습니다.':'선택한 문구를 복사해 주세요.';
-};
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button,a');
-  $$('details.language[open],details.family[open]').forEach(el=>{if(!el.contains(e.target))el.open=false});
-  if(!b)return;
-  const d=b.dataset;
-  if(b.matches('[data-dismiss]'))b.closest('dialog').close();
-  else if(b.closest('#menu')&&b.tagName==='A')at('menu').close();
-  else if(d.open)openBox(d.open);
-  else if('contact'in d)inquiry(d.contact,0,d.event||'');
-  else if(d.column)setCompare(d.column);
-  else if(d.detail)detail(d.detail);
+function homeAction(b,d){
+  if(d.column)setCompare(d.column);
   else if(d.filter)chooseGroup(d.filter);
   else if(d.category)visitProducts(d.category);
   else if(d.news){
@@ -1998,20 +2140,7 @@ document.addEventListener('click',e=>{
      $$('[data-news-list]').forEach(n=>n.hidden=n.dataset.newsList!==d.news);
      queue();
   }
-  if(b.closest('.desktop')){
-    const group=b.closest('.desktop>div');
-    group.classList.add('suppress');b.blur();
-  }
-});
-$$('.desktop>div').forEach(group=>{
-  group.addEventListener('pointerleave',()=>group.classList.remove('suppress'));
-  group.addEventListener('focusin',()=>group.classList.remove('suppress'));
-});
-document.addEventListener('keydown',e=>{
- if(e.key!=='Escape')return;
- $$('details.language[open],details.family[open]').forEach(el=>el.open=false);
- if(document.activeElement.closest('.desktop'))document.activeElement.blur();
-});
+}
 const expand=at('expand');
 expand.onclick=()=>{
   const open=expand.getAttribute('aria-expanded')!=='true';
@@ -2204,5 +2333,4 @@ else if(!routeId && document.body.dataset.entry==='guide')detail('refund-5');
   new IntersectionObserver(([entry])=>{
     document.body.classList.toggle('readingGallery',entry.isIntersecting);
   }).observe(gallery);
-})();</script>
-</body></html>
+})();</script></body></html>

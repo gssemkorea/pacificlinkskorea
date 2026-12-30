@@ -1,5 +1,5 @@
 // Product information, screen & A4. Prices are read directly from the home-page catalogue.
-const reader=at('detail'), storedPlans=new Map();
+const reader=at('detail');
 let currentId='', currentOption=0, returnHash='#top';
 function saveRoute(hash){
   try{if(location.hash!==hash)history.replaceState(null,'',hash)}catch{}
@@ -104,7 +104,16 @@ if(window.frameElement?.id==='site'&&location.href==='about:srcdoc'){
   },{passive:true});
 }
 const guideGroups=$('.guideGroups');
-const groupStarts=$$('button',guideGroups).map(b=>$('.inlineGuide[data-group="'+b.dataset.category+'"]'));
+function linkJoinPlan(id,index){
+  for(const link of $$('a[data-join],a[href*="membership/join"]')){
+    const url=new URL(link.href);
+    url.searchParams.set('plan',id+'/'+(index+1));
+    link.href=url.href;
+  }
+}
+const guideJump=$('.guideJump'),jumpProduct=at('jumpProduct');
+const panels=$$('.inlineGuide');
+jumpProduct.onchange=()=>visitProducts('0',jumpProduct.value);
 function renderInline(p,i){
   const panel=at('guide-'+p.id);
   if(panel.dataset.index===String(i))return;
@@ -124,17 +133,26 @@ function renderInline(p,i){
   }
 }
 function markGroup(){
-  const edge=guideGroups.getBoundingClientRect().bottom+24;
-  let active=0;
-  groupStarts.forEach((el,i)=>{if(el.getBoundingClientRect().top<=edge)active=i});
-  if(guideGroups.children[active].hasAttribute('aria-current'))return;
+  const bounds=guideJump.getBoundingClientRect();
+  document.body.classList.toggle('inGuides',bounds.top<innerHeight-56&&bounds.bottom>at('header').offsetHeight);
+  const edge=bounds.bottom+24;
+  let active=panels[0];
+  for(const panel of panels){
+    if(panel.getBoundingClientRect().top>edge)break;
+    active=panel;
+  }
+  const id=active.id.slice(6);
+  if(jumpProduct.value!==id)jumpProduct.value=id;
+  const group=guideGroups.children[Number(active.dataset.group)-1];
+  if(group.hasAttribute('aria-current'))return;
   for(const b of guideGroups.children)b.removeAttribute('aria-current');
-  guideGroups.children[active].setAttribute('aria-current','location');
+  group.setAttribute('aria-current','location');
 }
 function syncGuides(){
   at('products').classList.toggle('showGuides',inlineMode.matches);
   if(!inlineMode.matches){
     removeEventListener('scroll',markGroup);
+    document.body.classList.remove('inGuides');
     return;
   }
   for(const p of items)renderInline(p,storedPlans.get(p.id)??0);
@@ -147,6 +165,7 @@ for(const p of items){
   if(select)select.onchange=()=>{
     const i=select.selectedIndex;
     storedPlans.set(p.id,i);
+    linkJoinPlan(p.id,i);
     renderInline(p,i);
     $('.inlineStatus',panel).textContent=planSummary(p,i);
     if(location.hash.split('/')[0]==='#'+p.id)saveRoute('#'+p.id+(i?'/'+(i+1):''));
@@ -165,6 +184,7 @@ function planSummary(p,i){
 }
 function renderPlan(p,i){
   currentOption=i;storedPlans.set(p.id,i);
+  linkJoinPlan(p.id,i);
   if(inlineMode.matches)renderInline(p,i);
   saveRoute('#'+p.id+(i?'/'+(i+1):''));
   const v=at('variant');
@@ -183,6 +203,7 @@ function detail(id){
   if(inlineMode.matches&&!reader.open&&document.body.dataset.entry==='home'){
     $('dialog[open]')?.close();
     renderInline(p,storedPlans.get(id)??0);
+    linkJoinPlan(id,storedPlans.get(id)??0);
     visitProducts('0',id);
     return;
   }

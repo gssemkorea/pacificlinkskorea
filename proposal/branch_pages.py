@@ -1,0 +1,75 @@
+"""Local detail pages. Route aliases match the existing navigation data."""
+PAGES = {
+    'join': dict(path='membership/join', title='입회 안내', en='HOW TO JOIN', group='membership', parent='멤버십',
+                 intro='멤버십 선택부터 회원카드 발급까지, 입회 과정을 한눈에 살펴보세요.',
+                 action='입회 준비하기', contact='강현식 지사장과 입회를 준비하세요'),
+    'concierge': dict(path='concierge', title='컨시어지 서비스', en='CONCIERGE', group='travel', parent='골프 여행',
+                      intro='라운드와 숙소, 공항에서 골프장까지의 이동을 한 번에 계획하세요.',
+                      action='맞춤 일정 준비', contact='여행 목적에 맞춰 일정을 함께 준비합니다'),
+    'korea': dict(path='golf/korea', title='국내 골프장', en='KOREA COURSES', group='golf', parent='골프장',
+                  intro='수도권부터 제주까지, 자주 찾는 지역의 라운드를 계획해 보세요.',
+                  action='희망 지역 선택',contact='원하는 지역과 라운드 일정을 알려주세요',photo='golf-korea-1200.webp'),
+    'featured': dict(path='golf/featured', title='추천 명문 코스', en='FEATURED COURSES',group='golf',parent='골프장',
+                     intro='사막의 스타디움 홀부터 바다를 따라 이어지는 링크스까지, 네 곳의 코스를 비교해 보세요.',
+                     action='코스 선택하기',contact='가고 싶은 코스와 여행 시기를 알려주세요'),
+    'major': dict(path='travel/major', title='메이저 대회 직관 투어', en='MAJOR TOURS',group='travel',parent='골프 여행',
+                  intro='메이저 대회 관람과 개최지 인근 라운드를 하나의 여행으로 준비하세요.',
+                  action='관심 대회 선택',contact='관람하고 싶은 대회를 알려주세요',photo='major-the-open-1170.webp')
+}
+
+FAQ = {
+    'join': [
+        ('상품을 정하지 않아도 상담할 수 있나요?', '네. 주로 가는 지역, 주말 이용 빈도와 동반 인원을 알려주시면 적합한 가입 구성을 함께 살펴봅니다.'),
+        ('개인과 법인의 준비사항은 어떻게 다른가요?', '개인은 실제 이용자와 동반 형태를, 법인은 기명자와 위임 범위를 먼저 정하세요. 구비서류는 계약 주체와 상품에 따라 담당자가 안내합니다.'),
+        ('입회금은 만기에 모두 돌려받나요?', '반환형도 상품별로 반환 범위가 다릅니다. 5년 반환형 30은 보증금과 소멸 입회금을 구분해 계약 내용을 확인하세요.')],
+    'concierge': [
+        ('여행 날짜가 확정되어야 하나요?', '계획 단계에서도 희망하는 달과 인원으로 상담할 수 있습니다. 실제 서비스는 회원 여부와 확정 일정에 따라 달라집니다.'),
+        ('가족이 골프를 치지 않아도 되나요?', '라운드 참여 인원과 동반 가족을 나누어 알려주세요. 식사와 관광, 합류 시간 등을 함께 조율할 수 있습니다.'),
+        ('상담에 포함하면 예약도 완료되나요?', '선택한 항목은 상담을 위한 요청입니다. 운영처가 가능 여부와 비용을 안내한 뒤 별도로 예약합니다.')],
+    'korea': [
+        ('권역을 고르면 모든 코스를 이용할 수 있나요?', '상품별 이용 지역과 제휴 상태에 따라 다릅니다. 희망 코스와 가입 구성을 함께 확인하세요.'),
+        ('주말 이용 횟수는 어떻게 확인하나요?', '상품별 연간 횟수와 월 한도, 주중·주말 조건을 확인하세요. 일부 조건은 지역과 성수기에 따라 달라집니다.'),
+        ('희망 골프장을 아직 정하지 못했습니다.', '출발지와 이동할 수 있는 시간, 이용 요일을 남겨주시면 상담할 때 적합한 지역을 함께 살펴봅니다.')],
+    'featured': [
+        ('여러 코스를 함께 상담할 수 있나요?', '먼저 한 코스를 선택하고 상담창에 다른 희망 코스와 날짜를 추가하세요.'),
+        ('표시된 코스는 언제든 예약할 수 있나요?', '코스 운영 일정과 대회, 회원 이용 조건에 따라 달라집니다. 항공편을 확정하기 전에 가능한 날짜를 확인하세요.'),
+        ('숙박과 이동도 함께 준비할 수 있나요?', '상담 문구에 숙소 위치와 이동 요청을 추가하면 골프 일정과 함께 조율할 수 있습니다.')],
+    'major': [
+        ('관람만 신청할 수 있나요?', '라운드 희망에서 관람만 선택하면 해당 요청이 상담 문구에 들어갑니다. 실제 구성은 대회별로 확인합니다.'),
+        ('여행 기간과 개최지는 매년 같은가요?', '대회마다 일정이 달라지고 일부 대회는 개최 코스도 바뀝니다. 카드의 일정은 예시이며 희망 연도의 공식 일정을 확인해야 합니다.'),
+        ('티켓과 항공권은 언제 확정되나요?', '상담 요청으로 좌석이 확보되지는 않습니다. 운영처에서 티켓과 항공편, 숙소의 예약 가능 여부와 비용을 안내합니다.')]
+}
+
+def navigation(home, root='', standalone=False):
+    paths={'/'+page['path']:page['path']+'/' for page in PAGES.values()}
+    paths.update({'/travel':'travel/major/','/concierge/cases':'concierge/#cases'})
+    paths.update({'/travel/major/'+key:'travel/major/#'+code for code,key,*_ in home.tours})
+    def local(path):
+        return path.startswith('#') or path.partition('#')[0] in paths
+    def url(path):
+        if path.startswith('#'):
+            return ('' if standalone else root)+path
+        name,sep,anchor=path.partition('#')
+        if name in paths:
+            return root+paths[name]+sep+anchor
+        return home.url(path)
+    menus=[]
+    for label,key,children in home.menus:
+        links=[(name,{'#featured':'/golf/featured','#travel':'/travel'}.get(path,path)) for name,path in children]
+        menus.append((label,key,links))
+    return dict(local=local,url=url,menus=menus)
+
+def render(home,data):
+    template=home.env.get_template('branch.jinja')
+    for key,page in PAGES.items():
+        root='../'*len(page['path'].split('/'))
+        context=dict(data,**navigation(home,root))
+        context.update(page=page,key=key,root=root,portable=False,questions=FAQ[key],js=home.read('branch.js'),
+                       asset=lambda name:root+'proposal/media/'+name,
+                       icons=home.read('icons.svg').replace('</defs>',home.read('leaflet/symbols.svg')+'</defs>'),
+                       guide_pdf=root+'output/pdf/PLK-Membership.pdf')
+        html=template.render(**context).replace('<body id="top">',f'<body id="top" data-entry="branch" data-page="{key}">')
+        out=home.ROOT.parent/page['path']/'index.html'
+        out.parent.mkdir(parents=True,exist_ok=True)
+        out.write_text(html,encoding='utf8')
+        print(page['path'],out.stat().st_size)

@@ -1,0 +1,12 @@
+<div class="regionMap">
+<svg viewBox="0 0 360 340" aria-hidden="true">
+<defs><pattern id="water" patternUnits="userSpaceOnUse" width="14" height="14"><circle cx="7" cy="7" r="1" fill="#357e9c" opacity=".16"/></pattern></defs>
+<rect width="100%" height="100%" fill="url(#water)"/>
+<path d="M103 68 121 55 126 43 151 31 190 35 214 12 229 44 253 78 259 108 271 136 266 168 277 178 267 192 264 211 250 218 241 238 219 237 207 250 193 239 174 257 163 249 150 267 135 259 113 277 110 259 97 254 93 228 105 212 102 197 115 172 111 156 98 143 89 112 98 107 113 130 124 108 117 94 122 82Z M95 309 Q113 291 148 298 Q153 312 118 318 Q92 320 95 309Z M83 266 l5 5 -6 8 -7 -5Z M162 267 l7 -3 -2 8 -7 2Z" fill="#b6e0ea" stroke="#75bbce" stroke-width="1.5"/>
+<path d="M155 35 179 75 166 110 119 99 M173 100 227 119 260 101 M106 177 143 170 181 185 197 152 185 109 M181 185 169 225 183 246" fill="none" stroke="white" stroke-width="2"/>
+</svg>
+{% for name,x,y in [('수도권',35,21),('강원·춘천권',66,20),('충청권',40,40),('영남권',67,54),('호남권',36,65),('제주',33,90)] %}
+<button type="button" data-map="{{name}}" style="left:{{x}}%;top:{{y}}%" aria-pressed="{{'true' if loop.first else 'false'}}">{{name}}</button>
+{% endfor %}
+<small>권역 안내도</small>
+</div>

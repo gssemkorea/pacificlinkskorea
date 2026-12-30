@@ -275,3 +275,44 @@ body.watchingFilm .float,body.watchingFilm .mobilebar{display:none}
  .categories>button{grid-template-columns:1fr;grid-template-rows:auto;padding:20px 20px 16px}
  .categories .textlink{grid-column:1;grid-row:auto;border-top:1px solid var(--edge);margin-top:10px;padding-top:12px}
 }
+.selectHeadline img{height:auto;aspect-ratio:1000/630}
+.joinRoute{display:flex;justify-content:center;margin:-12px auto 20px}
+.showGuides .joinRoute{margin:-5px auto 14px}
+.mobileTop,.comparePlan{display:none}
+.tableWrap.single .comparePlan{display:block;color:var(--soft);font-weight:550;line-height:1.35;font-size:13px}
+#compare .single .textlink{padding:2px 0}
+#compare .single td{font-variant-numeric:tabular-nums}
+#compare .single tr>:nth-child(5),#compare .single tr>:nth-child(6){text-align:right}
+.contactButtons{grid-template-columns:1fr 1.3fr}
+@media(max-width:860px){
+ .mobilebar{grid-template-columns:1.13fr 1fr 1fr;color:var(--blue)}
+ .mobilebar>*{font-size:clamp(14px,3.9vw,16px);gap:5px}
+ .mobilebar .callBranch{background:var(--blue);color:white}
+ .showTools:not(.inGuides,.watchingFilm,.readingGallery) .mobileTop{
+  display:flex;position:fixed;z-index:14;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));
+  width:44px;height:44px;background:white;color:var(--blue);border:1px solid var(--line);box-shadow:0 4px 18px #0b375028
+ }
+ .ending.showTools .mobileTop{bottom:20px}
+ .firstCopy h1 span{display:block}
+ .firstCopy{gap:12px}
+}
+@media(max-width:767px){
+ :root{--section:48px}
+ .head{margin-bottom:24px}
+ .head .intro{font-size:16px;line-height:1.6}
+ #membership:has(.inlineGuides) .categories+.actions{display:none}
+ #compare .tableWrap.single th,#compare .tableWrap.single td{padding:7px 6px}
+ #compare .tableWrap.single td{font-size:15px}
+ #compare .dialog-inner>p:first-child{font-size:14px}
+ #compare .compareBy{margin-top:12px}
+ #compare .tableWrap{margin:14px 0}
+}
+@media(max-width:365px){
+ .contactButtons #copyChat .ic{display:none}
+ .contactButtons{gap:6px}
+}
+.footlogo>div>a{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+@media(max-width:680px){
+  footer .footlogo>div{flex-wrap:wrap;gap:14px}
+  footer .footlogo .family{flex-basis:100%}
+}

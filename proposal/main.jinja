@@ -1,38 +1,5 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0a1f33">
-<title>퍼시픽링스 코리아 수도권지사 | 골프 멤버십과 여행</title>
-<style>@font-face{font-family:Pretendard;src:url("{{ asset('PretendardVariable.woff2') }}") format("woff2");font-weight:100 900;font-display:swap}
-{{ style|safe }}
-{% include 'gallery.css' %}
-</style>
-</head>
-{% macro icon(key) %}<svg class="ic" aria-hidden="true"><use href="#ic-{{key}}"></use></svg>{% endmacro %}
-{% macro dest(path) %}href="{{url(path)}}"{% if not path.startswith('#') %} target="_blank" rel="noopener"{% endif %}{% endmacro %}
-{% macro heading(tag,title,lead='') %}<div class="head"><p class="tag">{{tag}}</p><h2>{{title}}</h2>{% if lead %}<p class="intro">{{lead}}</p>{% endif %}</div>{% endmacro %}
-{% macro consult(label='지사장 상담 신청',cls='btn primary',pid='') %}<button type="button" class="{{cls}}" data-contact="{{pid}}">{{label}}{{icon('arrow')}}</button>{% endmacro %}
-{% macro close() %}<button class="sq" data-dismiss aria-label="닫기">{{icon('close')}}</button>{% endmacro %}
-{% macro langs() %}<details class="language"><summary>{{icon('globe')}} 한국어 {{icon('down')}}</summary><div>{% for code,l in [('en','English'),('ja','日本語'),('zh','简体中文'),('th','ไทย')] %}<a {{dest('/'+code+'/')}} lang="{{code}}">{{l}}{{icon('diag')}}</a>{% endfor %}</div></details>{% endmacro %}
-<body id="top">
-{{icons|safe}}
-<a class="skip" href="#main">본문 바로가기</a>
-<div class="notice" id="notice"><div class="wrap"><button data-detail="lotus-valley"><b>NOTICE</b><span>로터스 밸리 5년 멤버십 · 그린피와 숙박, 조식 혜택</span>{{icon('arrow')}}</button><button class="sq" id="closeNotice" aria-label="상단 알림 닫기">{{icon('close')}}</button></div></div>
-<div class="utility"><div class="wrap"><a href="#faq">고객센터</a><a {{dest('/app')}}>앱 다운로드</a>{{langs()}}</div></div>
-<header id="header"><div class="wrap nav">
-<a class="logo" href="#top" aria-label="퍼시픽링스 수도권지사 홈"><img src="{{asset('logo.svg')}}" alt="PACIFICLINKS KOREA"><span>수도권지사</span></a>
-<nav aria-label="주요 메뉴" class="desktop">{% for name,key,sub in menus %}<div><a href="#{{key}}">{{name}}</a><div class="dropdown">{% for title,path in sub %}<a {{dest(path)}}>{{title}}{% if path[0]!='#' %}{{icon('diag')}}{% endif %}</a>{% endfor %}</div></div>{% endfor %}</nav>
-<div class="navcta"><a class="telephone" href="tel:01047342000">{{icon('phone')}}010-4734-2000</a><button class="btn primary sm" data-contact="">상담 신청</button><button class="sq mobile" data-open="menu" aria-label="전체 메뉴" aria-haspopup="dialog">{{icon('menu')}}</button></div>
-</div></header>
-<dialog id="menu" aria-labelledby="menutitle"><div class="dialog-head"><b id="menutitle">수도권지사</b>{{close()}}</div><div class="dialog-inner">
-<nav>{% for name,key,sub in menus %}<div><a class="mobile-title" href="#{{key}}">{{name}} {{icon('arrow')}}</a><div class="mini-nav">{% for title,path in sub %}<a {{dest(path)}}>{{title}}</a>{% endfor %}</div></div>{% endfor %}</nav>
-<a href="#manager" class="mobile-title">강현식 지사장 소개 {{icon('arrow')}}</a>
-<a class="mobile-title" href="tel:01047342000">010-4734-2000 {{icon('phone')}}</a>
-<div class="mobile-title">{{langs()}}<button data-open="alerts" class="textlink">알림 보기</button></div></div></dialog>
-<main id="main">
+{% extends 'shell.jinja' %}
+{% block content %}
 <section id="hero" aria-label="수도권지사 브랜드 영상">
 <div class="cinema" id="cinema">
 <div class="ambient" style="background-image:url('{{asset('poster.jpg')}}')"></div>
@@ -45,18 +12,17 @@
 <button id="sound" aria-pressed="false">{{icon('audio')}}<span>소리 켜기</span></button>
 <button id="pause">{{icon('pause')}}<span>일시정지</span></button>
 </div>
-<a class="cue" href="#manager"><b>주말 라운드, 국내 280여 개 골프장에서 그린피 절반으로</b><small>SCROLL {{icon('down')}}</small></a>
+<a class="cue" href="#manager"><b>수도권지사장 소개</b><small>SCROLL {{icon('down')}}</small></a>
 <div class="firstCopy"><div class="tag">Pacific Links Korea · 수도권지사</div>
-<h1><span>주말 라운드,</span> <span>국내 280여 개 골프장에서</span> <span>그린피 절반으로</span></h1>
-<p>멤버십 한 장으로 국내 280여 개, 해외 1,000여 개 골프장까지. 개인·법인 멤버십을 담당 지사장이 직접 안내합니다.</p>
-<div class="actions"><a class="btn primary" href="#products">내게 맞는 상품 확인</a><button class="btn ghost" data-contact="">자료 받기</button></div>
-<small>강현식 지사장 &nbsp;·&nbsp; 라이프 멤버십은 정산 그린피의 50% 부담</small>
+<h1><span>라이프 멤버십</span> <span>정산 그린피는 절반만</span></h1>
+<p>주로 가는 지역과 연간 라운드 횟수에 맞춰 개인·법인 멤버십을 비교해 보세요.</p>
+<div class="actions"><a class="btn primary" href="#products">8개 상품 보기 {{icon('down')}}</a></div>
 </div></div></section>
 
 <section id="manager" aria-labelledby="managerTitle"><div class="wrap manager">
 <div class="mc"><div class="tag">SINCE 2009 · PACIFICLINKS KOREA</div>
 <h2 id="managerTitle">골프,<br><em>그 이상의 라이프</em></h2>
-<p>국내 280여 개, 해외 1,000여 개 골프장.<br>수도권지사 강현식 지사장이 직접 안내합니다.</p></div>
+<p>주말 예약부터 동반자 혜택까지<br>강현식 지사장이 직접 안내합니다.</p></div>
 <figure class="person"><img src="{{asset('manager.png')}}" alt="멤버십 카드를 든 강현식 지사장" width="760" height="929"><figcaption>퍼시픽링스 코리아 수도권지사<strong>강현식 지사장</strong></figcaption></figure>
 <div class="mb"><div class="offer"><div><small>최대</small><b>100%</b></div><span><small>GREEN FEE BENEFIT</small>그린피 면제 · 평생 할인</span></div>
 <p class="fine">프리미엄 소멸형과 5년 반환형 올그린은 정산 그린피 100% 혜택,<br>라이프는 정산 그린피 50% 혜택이 적용됩니다.</p>
@@ -68,7 +34,7 @@
 {% endfor %}</div></section>
 
 <section class="section tint" id="company"><div class="wrap">
-{{heading('COMPANY','2009년부터 이어 온 글로벌 골프 네트워크','북미에서 출발해 한국, 일본, 태국으로 골프의 무대를 넓혀 왔습니다.')}}
+{{heading('COMPANY','북미에서 아시아로 넓어진 골프 네트워크')}}
 <ol class="years">{% for yr,milestone in years %}<li><b>{{yr}}</b><span>{{milestone}}</span></li>{% endfor %}</ol>
 <h3 class="center">3개국 · 8개 브랜드</h3>
 <div class="brands">{% for id,name,txt in brands %}<div><img loading="lazy" alt="" src="{{asset('brand-'+id+'-360.webp')}}"><strong>{{name}}</strong><small>{{txt}}</small></div>{% endfor %}</div>
@@ -97,7 +63,7 @@
 </article>
 {% endfor %}
 </div>
-<div class="selectHeadline"><img loading="lazy" alt="퍼시픽링스 멤버십 카드" src="{{asset('plk-card.svg')}}"><h3>나에게 맞는 멤버십</h3><p>이용 기간과 입회금 반환 조건으로 먼저 살펴보세요.</p></div>
+<div class="selectHeadline"><img loading="lazy" alt="퍼시픽링스 멤버십 카드" src="{{asset('plk-card.svg')}}" width="1000" height="630"><h3>나에게 맞는 멤버십</h3><p>이용 기간과 입회금 반환 조건으로 먼저 살펴보세요.</p></div>
 {% set lineup_photos={'LIFE':'course-tpc-scottsdale-370.webp','PREMIUM':'golf-global-1200.webp','REFUNDABLE':'course-le-golf-national-370.webp'} %}
 <div class="three categories">
 {% for code,title,a,b in lineup %}
@@ -113,6 +79,7 @@
 </div>
 <div class="wrap" id="products">
 {{heading('MEMBERSHIP','한눈에 보는 8가지 멤버십','관심 있는 상품의 입회비와 이용 조건을 살펴보세요.')}}
+<div class="joinRoute"><a class="textlink" {{dest('/membership/join')}} data-join>입회 절차와 준비사항 {{icon('arrow')}}</a></div>
 <div class="splitline filterrow"><div class="filters" aria-label="상품 분류">{% for cat in categories %}<button data-filter="{{loop.index0}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{cat}}<small>{{counts[loop.index0]}}</small></button>{% endfor %}</div><button class="textlink" data-open="compare">{{icon('book')}}상품 비교표</button></div>
 {% set card_photos={'life-30':'bg-tee.jpg','life-50':'bg-iron.jpg','premium-expire':'bg-dusk.jpg','premium-gold':'bg-warm.jpg','refund-5':'bg-hole.jpg','refund-30':'bg-driver.jpg','lotus-valley':'golf-global-1200.webp','wgl-699':'bg-macro.jpg'} %}
 <div class="productList" aria-live="polite">{% for p in products %}{% set option=p.options[0] %}
@@ -127,10 +94,9 @@
 </article>{% endfor %}</div>
 {% if inline_guides|default(false) %}{% include 'leaflet/inline.jinja' %}{% endif %}
 <div class="corp-banner"><div><h3>법인 멤버십을 찾으시나요?</h3><p>접대와 임직원 복지에 맞춰 기명·무기명 구성과 위임 조건을 안내합니다.</p></div>{{consult('법인 상담','btn primary','corp')}}</div>
-<p class="note">상품과 권역에 따라 이용 범위가 다릅니다. <a {{dest('/membership/product')}}>상품 안내 원문 {{icon('diag')}}</a></p>
 </div></section>
 <section class="section" id="golf"><div class="wrap">
-{{heading('GOLF COURSES','어디에서 라운드하고 싶으세요?','국내 280여 개, 해외 50여 개국 1,000여 개 제휴 골프장을 만나보세요.')}}
+{{heading('GOLF COURSES','어디에서 라운드하고 싶으세요?')}}
 <div class="two golf">{% for img,tag,name,desc,path,go in [('korea','KOREA','국내 골프장','280여 개 · 6개 권역','/golf/korea','국내 골프장 보기'),('global','GLOBAL','해외 골프장','50여 개국 · 1,000여 개','#finder','해외 골프장 찾기')] %}
 <a {{dest(path)}}><img alt="" src="{{asset('golf-'+img+'-1200.webp')}}" loading="lazy"><div><small class="tag">{{tag}}</small><h3>{{name}}</h3><p>{{desc}}</p><b>{{go}}{{icon('arrow')}}</b></div></a>{% endfor %}</div>
 <form id="finder" action="{{hq}}/golf/global" target="_blank" rel="noopener" method="get">
@@ -165,51 +131,24 @@
 <div class="actions center"><a class="textlink" {{dest(path)}}>{{'뉴스' if loop.first else '공지사항'}} 전체 보기 {{icon('arrow')}}</a></div></div>{% endfor %}
 <div class="news-group" data-news-list="2" hidden><div class="three news">{% for title,desc in [('PLK 정기 라운드','수도권 회원들과 함께하는 정기 라운드'),('PLK 부부모임 골프','부부 회원을 위한 동반 라운드'),('수도권지사배 골프대회','대회 참가 자격과 일정 안내')] %}<button data-contact="event" data-event="{{title}}"><small>{{title}}</small><h3>{{desc}}</h3><span>참가 일정 상담 {{icon('arrow')}}</span></button>{% endfor %}</div>
 <div class="actions center"><a class="textlink" {{dest('https://blog.naver.com/gssemgroup')}}>지사 블로그 {{icon('diag')}}</a></div></div>
-<div class="insta"><a {{dest('https://www.instagram.com/pacificlinks.korea_official/')}}>{{icon('insta')}} @pacificlinks.korea_official {{icon('diag')}}</a></div>
+<div class="insta"><a {{dest('https://www.instagram.com/pacificlinks_/')}}>{{icon('insta')}} @pacificlinks_ {{icon('diag')}}</a></div>
 </div></section>
 
 {% include 'gallery.jinja' %}
 <section class="section" id="faq"><div class="wrap">{{heading('FAQ','자주 묻는 질문')}}
 <div class="questions">{% for question,answer in faq %}<details {% if loop.index>4 %}class="extra" hidden{% endif %}><summary><b>Q</b>{{question}}{{icon('plus')}}</summary><div><p>{{answer}}</p><button class="listen textlink">{{icon('audio')}}<span>답변 듣기</span></button></div></details>{% endfor %}</div>
-<div class="actions center"><button class="btn outline" id="expand" aria-expanded="false"><span>질문 더 보기</span>{{icon('down')}}</button><a class="textlink" {{dest('/support/faq')}}>본사 고객센터 {{icon('arrow')}}</a></div>
+<div class="actions center"><button class="btn outline" id="expand" aria-expanded="false"><span>질문 더 보기</span>{{icon('down')}}</button></div>
 </div></section>
 
-<section id="contact" class="section contact"><div class="wrap">
-<p class="tag">PACIFICLINKS KOREA · 수도권지사</p><h2>나에게 맞는 멤버십, 직접 안내해 드립니다</h2>
-<div class="actions center">{{consult('상담 및 자료 요청','btn white')}}<a href="tel:01047342000" class="btn ghost">{{icon('phone')}}010-4734-2000</a><a {{dest('https://pf.kakao.com/_xbHxkQs/chat')}} class="btn kakao">{{icon('bubble')}}카카오톡 상담</a></div>
-</div></section>
-</main>
-<footer><div class="wrap"><div class="footlogo splitline"><a href="#top"><img src="{{asset('logo-white.svg')}}" alt="퍼시픽링스 코리아"></a><div><a {{dest('https://blog.naver.com/gssemgroup')}}>지사 블로그 {{icon('diag')}}</a><details class="family"><summary>패밀리 사이트 {{icon('up')}}</summary><div>{% for name,link in family %}<a {{dest(link)}}>{{name}} {{icon('diag')}}</a>{% endfor %}</div></details></div></div>
-<div class="footnav">{% for name,key,sub in menus %}<div><a href="#{{key}}">{{name}}</a>{% for txt,link in sub %}<a {{dest(link)}}>{{txt}}</a>{% endfor %}</div>{% endfor %}</div>
-<div class="footcontact"><b>수도권지사 강현식 지사장 <a href="tel:01047342000">010-4734-2000</a></b><span>본사 <a href="tel:15221642">1522-1642</a></span><span>예약 <a href="tel:15229980">1522-9980</a></span><span>여행 <a href="tel:15221621">1522-1621</a></span></div>
-<div class="business"><div><a {{dest('/privacy')}}><strong>개인정보처리방침</strong></a> &nbsp; <a {{dest('/membership/rule')}}>이용관리규정</a> &nbsp; <a {{dest('/')}}>본사 홈페이지 {{icon('diag')}}</a>
-<p>퍼시픽링스코리아 유한책임회사 &nbsp; 대표 장옥영 &nbsp; 사업자등록번호 481-88-03349<br>서울특별시 강남구 역삼로 235 위너스빌딩 &nbsp; 통신판매업 신고 제2024-서울강남-06189호</p>
-<small>© PACIFICLINKS KOREA &nbsp; · &nbsp; 수도권지사 홈페이지 검토용 시안</small></div>
-<div class="awards"><img alt="웹어워드 코리아" src="{{asset('award-webaward-46.webp')}}"><span>2018 웹어워드 코리아<br>서비스업 부문 최우수상</span><img alt="스타브랜드 대상" src="{{asset('award-starbrand-70.webp')}}"><span>2022 스타브랜드 대상<br>골프멤버십 2년 연속</span></div></div></div></footer>
-
-<aside class="float" aria-label="빠른 메뉴"><div class="floatCta"><span>퍼시픽링스 수도권지사</span><button data-contact="">상담 신청 {{icon('arrow')}}</button></div><div class="tools"><a href="#top" class="sq" aria-label="맨 위로">{{icon('up')}}</a><button data-open="alerts" aria-label="알림 모아보기">알림 보기 <b>3</b></button></div></aside>
-<div class="mobilebar"><button data-contact="">{{icon('book')}}자료 받기</button><a class="kakao" {{dest('https://pf.kakao.com/_xbHxkQs/chat')}}>{{icon('bubble')}}카톡 상담</a></div>
+{% endblock %}
+{% block dialogs %}
 <dialog id="detail" aria-labelledby="detailName"><div class="dialog-head"><b id="detailName"></b>{{close()}}</div><div class="dialog-inner" id="detailBody"></div></dialog>
 <dialog id="compare" aria-labelledby="ct"><div class="dialog-head"><b id="ct">멤버십 8개 상품 비교</b>{{close()}}</div><div class="dialog-inner">
-<p>금액은 만원 단위입니다. 상품명을 누르면 가입 구성별 조건을 확인할 수 있습니다.</p>
+<p>선택한 가입 구성으로 비교합니다. 상품명을 누르면 상세 조건을 볼 수 있습니다.</p>
 <div class="compareBy" aria-label="비교 항목">{% for key,txt in [('all','전체'),('5','입회비·회원가'),('6','연회비'),('2','기간'),('3','이용 횟수'),('7','혜택')] %}<button data-column="{{key}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{txt}}</button>{% endfor %}</div>
-<div class="tableWrap" tabindex="0" aria-label="상품별 조건 비교"><table><thead><tr><th>상품</th><th>기간</th><th>이용 횟수</th><th>대표 구성</th><th>입회비·회원가</th><th>연회비</th><th>주요 혜택</th></tr></thead><tbody>
-{% for p in products %}<tr><th><button class="textlink" data-detail="{{p.id}}">{{p.name}} {{icon('next')}}</button></th><td>{{p.term}}</td><td>{{p.rounds}}</td><td>{{p.options[0][0]}}</td><td>{{p.options[0][1]}}</td><td>{{p.options[0][2] or '미표기'}}</td><td>{{p.benefit}}</td></tr>{% endfor %}
+<div class="tableWrap" tabindex="0" aria-label="상품별 조건 비교"><table><thead><tr><th>상품</th><th>기간</th><th>이용 횟수</th><th>가입 구성</th><th>입회비·회원가</th><th>연회비</th><th>주요 혜택</th></tr></thead><tbody>
+{% for p in products %}<tr><th scope="row"><button class="textlink" data-detail="{{p.id}}">{{p.name}} {{icon('next')}}</button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>{% endfor %}
 </tbody></table></div>
-<p class="note">라이프는 개인, 지역별 상품은 전국 조건을 우선 표시합니다.</p>
+<p class="note">구성을 바꾸지 않은 상품은 첫 번째 옵션으로 표시합니다.</p>
 <div class="actions center">{{consult('상품 선택 상담')}}</div></div></dialog>
-<dialog id="alerts" aria-labelledby="altitle"><div class="dialog-head"><b id="altitle">멤버십 알림</b>{{close()}}</div><div class="dialog-inner">
-{% for pid,label,t in [('lotus-valley','로터스 밸리','태국에서 즐기는 골프와 5년간의 리조트 혜택'),('life-50','라이프 50','법인 프로모션과 개인·1+1 구성 알아보기'),('refund-30','5년 반환형 30','전국·영남권·호남권별 입회금 확인하기')] %}<button class="alertitem" data-detail="{{pid}}"><b>{{label}}</b><span>{{t}}</span>{{icon('next')}}</button>{% endfor %}</div></dialog>
-<dialog id="inquiry" aria-labelledby="it"><div class="dialog-head"><b id="it">지사장 상담 및 자료 요청</b>{{close()}}</div><div class="dialog-inner">
-<div class="adviser"><img src="{{asset('manager.png')}}" alt=""><div><small>퍼시픽링스 코리아 수도권지사</small><h3>강현식 지사장</h3><a class="textlink" href="tel:01047342000">010-4734-2000</a></div></div>
-<label>관심 상품<select id="interest"><option value="">상품 선택 상담</option>{% for p in products %}<option value="{{p.id}}">{{p.name}}</option>{% endfor %}<option value="corp">법인 상담</option><option value="golf">수도권 골프장</option><option value="event">지사 행사</option></select></label>
-<label id="pickLabel">가입 구성<select id="pick"></select></label>
-<label>상담 내용<textarea rows="3" id="message"></textarea></label>
-<button class="textlink" id="copy">{{icon('copy')}}내용 복사</button><span class="copyStatus" role="status"></span>
-<p class="explainer">복사한 내용은 카카오톡에 직접 붙여 넣어 전송할 수 있습니다.</p>
-<div class="contactButtons"><a class="btn primary" href="tel:01047342000">{{icon('phone')}}전화 상담</a><a class="btn kakao" {{dest('https://pf.kakao.com/_xbHxkQs/chat')}}>{{icon('bubble')}}카카오톡 열기</a></div></div></dialog>
-<script id="products-data" type="application/json">{{products|tojson}}</script>
-{% if portable %}<script type="application/octet-stream" id="movieData">{{asset('cf-1080.mp4')}}</script>{% endif %}
-<script>{{js|safe}}</script>
-<script>{% include 'gallery.js' %}</script>
-</body></html>
+{% endblock %}

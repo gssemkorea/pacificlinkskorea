@@ -1,23 +1,36 @@
 /* Same palette, typography, icon family and controls as the main page */
 .inlineGuides,.frameThumb{display:none}
-.showGuides .productList,.showGuides .filters{display:none}
-.showGuides .filterrow{align-items:center;margin:0 0 20px}
-.showGuides .filterrow .textlink{min-height:44px;padding:8px 18px;background:white;border:1px solid var(--line);border-radius:28px}
+.showGuides .productList,.showGuides .filterrow{display:none}
+#products.showGuides{padding-top:28px;margin-top:30px}
 #products.showGuides .head{margin-bottom:16px}
 .showGuides .inlineGuides{display:block}
-.guideGroups{
+.guideJump{
  position:sticky;top:var(--bar);z-index:10;margin-inline:-20px;
- display:flex;justify-content:center;background:white;border-block:1px solid var(--line);
- box-shadow:0 5px 15px #0734480c
+ background:white;box-shadow:0 5px 15px #07344812
 }
-@media(max-width:354px){.guideGroups{margin-inline:-16px}}
+@media(max-width:354px){.guideJump{margin-inline:-16px}}
+.guideGroups{display:flex;justify-content:center;box-shadow:inset 0 -1px var(--line)}
 .guideGroups button{
- position:relative;flex:1 1 auto;max-width:128px;min-height:50px;
+ position:relative;flex:1 1 auto;min-height:42px;
  color:var(--soft);font-size:clamp(14px,3.9vw,16px);font-weight:700
 }
 .guideGroups [aria-current]{color:var(--blue);font-weight:850}
 .guideGroups [aria-current]:after{content:"";position:absolute;inset:auto 8px -1px;height:3px;background:currentColor;border-radius:4px}
-.inlineGuide{scroll-margin-top:34px;padding:12px 0}
+.guideShortcuts{display:grid;grid-template-columns:minmax(0,1fr) auto auto 42px;align-items:center;color:var(--deep);font-size:14px;font-weight:700;padding:0 6px 0 10px}
+.guideShortcuts>a,.guideShortcuts>button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:46px;padding:0 9px}
+.guideShortcuts>a:last-child{font-size:19px;color:var(--blue)}
+.guideSelect{position:relative;display:block;margin:0;min-width:0}
+.guideSelect select{
+ appearance:none;min-height:40px;border:none;background:var(--tint);color:var(--blue);
+ border-radius:9px;padding:5px 20px 5px 8px;font-weight:750;font-size:16px;letter-spacing:-.05em
+}
+.guideSelect .ic{position:absolute;right:6px;top:50%;transform:translateY(-50%)}
+@media(max-width:379px){
+ .guideShortcuts{padding-inline:5px 0}
+ .guideShortcuts>a,.guideShortcuts>button{padding:0 6px}
+ .guideShortcuts>button .ic{display:none}
+}
+.inlineGuide{scroll-margin-top:70px;padding:12px 0}
 .inlineGuide+.inlineGuide{border-top:1px solid var(--line)}
 .inlinePick,.inlineActions,.inlineActions>*{display:flex;align-items:center}
 .inlinePick{margin-top:10px;gap:8px;font-size:15px;font-weight:650}
@@ -25,7 +38,7 @@
 .inlineSelect{position:relative;flex:1;min-width:0}
 .inlineSelect select{
  appearance:none;cursor:pointer;width:100%;min-height:44px;
- padding:7px 32px 7px 12px;border-radius:10px;border:1px solid var(--metal);
+ text-align:center;text-align-last:center;padding:7px 26px;border-radius:10px;border:1px solid var(--metal);
  font-size:16px;font-weight:700;background:var(--floor);color:white
 }
 .inlineSelect .ic{position:absolute;top:50%;right:10px;transform:translateY(-50%);color:var(--metal)}
@@ -36,7 +49,7 @@
 .inlineActions a:hover{text-decoration:underline}
 .inlineContact{width:46%;max-width:210px;border-radius:24px;background:var(--metal);color:var(--floor)}
 .inlineContact:hover{background:white}
-.inlineGuide :is(select,button,a){scroll-margin-block:60px 72px}
+.inlineGuide :is(select,button,a){scroll-margin-block:90px 72px}
 .inlineGuide :is(select,button,a):focus-visible{outline:2px solid white;outline-offset:3px}
 @container(max-width:580px){
  .inlineTable .clubCard{--row:9px;--badge:34px}
@@ -44,8 +57,8 @@
  .inlineTable .clubCard .guideCover{padding-bottom:4cqw}
  .inlineTable .clubCard .feeCell:first-child{padding-top:13cqw}
  .inlineTable .inlinePick{width:49cqw}
- .inlineSelect select{padding-inline:9px 26px}
- .inlineSelect .ic{right:7px}
+ .inlineSelect select{padding-inline:20px}
+ .inlineSelect .ic{right:5px;font-size:14px}
 }
 @container(max-width:390px){
  .inlinePick:has(select)>span{display:none}
@@ -54,8 +67,8 @@
 @container(max-width:325px){
  .inlineTable .inlinePick{width:52.5cqw;gap:5px}
  .inlineTable .clubCard .plkArt{width:34cqw}
- .inlineSelect select{padding-inline:6px 23px;letter-spacing:-.045em}
- .inlineSelect .ic{right:6px}
+ .inlineSelect select{padding-inline:17px;letter-spacing:-.045em}
+ .inlineSelect .ic{right:3px;font-size:13px}
  .inlineActions{gap:5px}
  .inlineActions>*{font-size:15px}
 }

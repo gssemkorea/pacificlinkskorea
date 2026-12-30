@@ -39,7 +39,7 @@ menus=[
 years=[('2009','퍼시픽링스 창립'),('2013','PGA 투어 TPC 코스와 제휴'),('2017','한국 법인 설립'),('2022','KLPGA 정규 대회 개최'),('2024','TEAM PLK 창단'),('2025','미국 AJGA와 파트너십 체결')]
 brands=[('plk','퍼시픽링스 코리아','한국 멤버십'),('plj','퍼시픽링스 재팬','일본 멤버십'),('plt','퍼시픽링스 타일랜드','태국 멤버십'),('tourlinks','투어링스','골프 여행'),('mall','PLK Mall','회원 전용 쇼핑'),('lounge','PLK Lounge','골프 스튜디오'),('wgl','WGL','영골퍼 커뮤니티'),('gmk','골프매거진코리아','골프 미디어')]
 highlights=[('klpga','KLPGA 정규 투어 개최'),('team-plk','강채연 프로 후원'),('ajga','AJGA 주니어 챔피언십')]
-benefits=[('flag','라이프 멤버십 그린피 50%','평생형으로 가입하면 매년 연회비를 내고 라운드마다 정산 그린피의 절반을 부담합니다.'),('globe','국내 280여 개, 해외 1,000여 개','수도권에서 제주까지, 해외 50여 개국에 걸친 제휴 코스를 하나의 멤버십으로 이용하세요.'),('concierge','전담 컨시어지','라운드 일정에 맞춰 이동과 숙박, 레스토랑 예약까지 한 번에 상담할 수 있습니다.'),('mobile','앱으로 예약과 이용 내역 확인','회원 전용 앱에서 원하는 일정으로 직접 예약하고 남은 이용 횟수를 확인하세요.')]
+benefits=[('flag','라운드 횟수에 맞춘 평생형','라이프 멤버십은 연 30회와 50회 중 선택할 수 있고, 해외 이용 횟수가 추가됩니다.'),('globe','한 장으로 국내외 코스 이용','가까운 주말 라운드부터 해외 골프 여행까지, 상품별 제휴 코스에서 이용하세요.'),('concierge','전담 컨시어지','라운드 일정에 맞춰 이동과 숙박, 레스토랑 예약까지 한 번에 상담할 수 있습니다.'),('mobile','회원 전용 앱','원하는 날짜에 직접 예약하고 남은 이용 횟수를 확인하세요.')]
 lineup=[('LIFE','라이프 평생형','개인부터 법인까지','연 30회 또는 50회'),('PREMIUM','프리미엄 소멸형','이용 기간에 맞춘 선택','4인 면제형 또는 골드'),('REFUNDABLE','5년 반환형','입회금 전액 또는 보증금 반환','연 30회, 50회, 60회')]
 courses=[('tpc-scottsdale','Arizona, USA','TPC Scottsdale','스타디움 코스의 갤러리석으로 유명한 16번 홀'),('tpc-sawgrass','Florida, USA','TPC Sawgrass','17번 홀 아일랜드 그린을 만나는 코스'),('le-golf-national','Paris, France','Le Golf National','파리 근교에서 만나는 챔피언십 코스'),('yas-links','Abu Dhabi, UAE','Yas Links Abu Dhabi','해안선을 따라 펼쳐지는 링크스 코스')]
 tours=[('masters','03','미국 · 조지아','마스터스 토너먼트','6박 8일'),('the-open','09','영국 · 머지사이드','디 오픈 챔피언십','7박 9일'),('us-womens-open','08','미국 · 캘리포니아','US여자오픈','7박 9일'),('evian','10','프랑스 · 에비앙','아문디 에비앙 챔피언십','8박 10일')]
@@ -68,7 +68,7 @@ for album in albums:
         path=(ROOT/'media'/file).resolve()
         if not alt or not path.is_relative_to(ROOT/'media') or not path.is_file():
             raise ValueError(f"갤러리 사진 경로 또는 설명을 확인하세요: {file}")
-env.globals.update(albums=albums, gallery_sample=not gallery['albums'])
+env.globals.update(albums=albums, gallery_sample=not gallery['albums'],local=lambda path:path.startswith('#'))
 def build():
     template=env.get_template('main.jinja')
     data={k:v for k,v in globals().items() if k in 'hq products categories counts menus years brands highlights benefits lineup courses tours life news faq family url src'.split()}

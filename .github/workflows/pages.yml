@@ -24,6 +24,11 @@ jobs:
           set -eu
           mkdir -p _site/proposal _site/output/pdf
           cp index.html _site/
+          cp -R membership concierge golf travel _site/
+          cp proposal/style.css proposal/selected-style.css proposal/branch.css _site/proposal/
+          for page in membership/join concierge golf/korea golf/featured travel/major; do
+            test -s "_site/$page/index.html"
+          done
           cp -R proposal/media _site/proposal/
           cp output/pdf/PLK-Membership.pdf output/pdf/PLK-Membership-25.pdf _site/output/pdf/
           test -s _site/proposal/media/cf-1080.mp4

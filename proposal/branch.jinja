@@ -1,0 +1,104 @@
+{% extends 'shell.jinja' %}
+{% block content %}
+{% set names={'join':'입회 절차','concierge':'서비스 안내','korea':'권역 안내','featured':'추천 코스','major':'대회 안내'} %}
+{% set photo=page.photo|default({'join':'bg-tee.jpg','concierge':'golf-global-1200.webp','featured':'bg-iron.jpg'}.get(key)) %}
+<section class="branchHero {{'scenic' if page.photo is defined else 'softHero'}}">
+  <img class="panorama" fetchpriority="high" src="{{asset(photo)}}" alt="">
+  <div class="wrap">
+    <nav class="crumb" aria-label="현재 위치"><a href="{{root}}">홈</a>{{icon('next')}}<a href="{{url('#'+page.group)}}">{{page.parent}}</a>{{icon('next')}}<strong>{{page.title}}</strong></nav>
+    {% if key=='join' %}<img src="{{asset('plk-card.svg')}}" class="joinPass" alt="">{% endif %}
+    <div class="branchTitle">
+      <p class="tag">{{page.en}}</p>
+      <h1>{{page.title}}</h1>
+      <p class="lead">{{page.intro}}</p>
+      <div class="actions"><a class="btn {{'white' if page.photo is defined else 'primary'}}" href="#prepare">{{page.action}}{{icon('down')}}</a>
+      {% if key=='concierge' %}<a class="btn outline" href="#cases">이용 사례</a>
+      {% else %}{{consult('상담 신청','btn '+('ghost' if page.photo is defined else 'outline'))}}{% endif %}</div>
+    </div>
+  </div>
+</section>
+<nav class="branchNav" aria-label="페이지 내 이동"><div class="wrap">
+  <a href="#overview" aria-current="location">{{'서비스' if key=='concierge' else names[key]}}</a>
+  {% if key=='concierge' %}<a href="#cases">이용 사례</a>{% endif %}
+  <a href="#prepare">{{'상품 선택' if key=='join' else '상담 준비'}}</a>
+  <a href="#answers">{{'FAQ' if key=='concierge' else '자주 묻는 질문'}}</a>
+  <a href="#contact">지사 상담</a>
+</div></nav>
+{% if key=='join' %}
+<section class="section" id="overview"><div class="wrap">
+{{heading('PROCESS','입회 절차','상담을 시작으로 회원카드를 받고 첫 라운드를 예약하기까지 다섯 단계로 진행됩니다.')}}
+<ol class="process">
+{% for title,desc in [('가입 상담','자주 가는 지역과 월 라운드 횟수, 동반 인원을 알려주세요.'),('상품과 계약 확인','가입 구성에 따른 이용 한도와 비용, 반환 조건을 확인합니다.'),('서류 제출과 납입','담당자와 구비서류를 확인한 뒤 공식 계약 절차에 따라 진행합니다.'),('회원카드 수령','입회 확인 후 등록한 주소로 발송되는 회원카드를 받습니다.'),('첫 라운드 예약','회원 전용 앱 또는 예약실에서 이용할 코스와 날짜를 정합니다.')] %}
+<li><b>0{{loop.index}}</b><h3>{{title}}</h3><p>{{desc}}</p></li>
+{% endfor %}
+</ol>
+</div></section>
+{% elif key=='concierge' %}
+<section class="section" id="overview"><div class="wrap">
+{{heading('CONCIERGE SERVICES','골프 여행에 필요한 다섯 가지 서비스','회원의 여행 일정과 이용 조건에 맞춰 필요한 항목을 조율합니다.')}}
+<div class="services">
+{% for glyph,title,desc in [('flag','골프','희망 코스와 티타임, 동반 인원'),('globe','항공','출발 공항과 도착 시각, 골프백 운송'),('pin','이동','공항과 숙소, 골프장 사이의 동선'),('concierge','숙박','객실 구성과 코스까지의 거리'),('gift','식사·관광','동반 가족의 취향과 자유 일정')] %}
+<article><i>{{icon(glyph)}}</i><h3>{{title}}</h3><p>{{desc}}</p></article>
+{% endfor %}
+</div></div></section>
+<section class="section tint" id="cases"><div class="wrap">
+{{heading('TRAVEL IDEAS','목적에 맞춘 이용 사례','상담을 위한 예시 일정입니다. 원하는 여행을 선택하면 아래에 필요한 항목이 표시됩니다.')}}
+<div class="caseGrid">
+{% for label,txt,photo,services in [('가족 여행','오전에는 라운드를 즐기고 오후에는 가족과 함께 관광과 식사를 계획합니다.','major-evian-1170.webp','골프,숙박,식사·관광'),('출장 중 라운드','업무가 끝나는 시각과 복귀 항공편에 맞춰 코스와 이동 수단을 조율합니다.','life-lounge-800.webp','골프,이동'),('동반 라운드','일행의 출발지와 도착 시간을 맞추고 같은 숙소에서 코스까지 함께 이동합니다.','golf-korea-1200.webp','골프,항공,이동,숙박')] %}
+<button class="choice" data-purpose="{{label}}" data-services="{{services}}" aria-pressed="false"><img src="{{asset(photo)}}" alt="" loading="lazy"><span class="choiceText"><b>{{label}}</b><span>{{txt}}</span><strong>이 일정으로 상담 준비 {{icon('arrow')}}</strong></span></button>
+{% endfor %}
+</div></div></section>
+{% elif key=='korea' %}
+{% set regions=[('수도권','서울·경기·인천','출발지와 주말 이용 빈도를 알려주시면 이동 시간과 성수기 한도를 함께 살펴봅니다.'),('강원·춘천권','춘천과 강원 지역','당일 왕복 여부와 숙박 계획에 맞춰 출발 시각과 희망 티타임을 확인합니다.'),('충청권','충청 지역','일행이 여러 지역에서 출발한다면 각 출발지와 합류하기 좋은 시간을 알려주세요.'),('영남권','영남 지역','전국형과 권역형의 이용 범위가 다를 수 있어 가입 구성과 희망 코스를 함께 확인합니다.'),('호남권','호남 지역','희망 골프장이 가입한 상품의 이용 권역에 포함되는지 먼저 확인합니다.'),('제주','제주 지역','항공편 도착 시각과 귀가 일정을 기준으로 공항 이동과 티타임을 조율합니다.')] %}
+<section class="section" id="overview"><div class="wrap">
+{{heading('6 REGIONS','전국 6개 권역의 제휴 골프장','희망 권역을 선택하면 라운드 전에 확인할 사항을 안내합니다.')}}
+<div class="regionGrid">
+{% include 'regions.jinja' %}
+<div class="regionBody"><div class="regionButtons" role="group" aria-label="희망 권역">
+{% for name,area,text in regions %}<button data-region="{{name}}" data-area="{{area}}" data-hint="{{text}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{name}}</button>{% endfor %}
+</div>
+<div class="regionInfo" aria-live="polite"><small>{{icon('pin')}} <span id="regionArea">{{regions[0][1]}}</span></small><h3 id="regionTitle">수도권 라운드</h3><p id="regionText">{{regions[0][2]}}</p></div>
+<div class="actions"><a href="#prepare" class="btn primary">선택 권역 상담 준비 {{icon('down')}}</a></div>
+</div></div>
+</div></section>
+{% else %}
+{% set isTour=key=='major' %}
+{% set features=[
+('스타디움 코스','16번 홀의 관중석이 인상적인 코스입니다. 대회 관람을 함께 계획한다면 일반 라운드가 가능한 날을 먼저 확인하세요.'),
+('플레이어스 스타디움 코스','물로 둘러싸인 17번 홀의 아일랜드 그린이 유명합니다. 티타임과 숙소에서의 이동 시간을 함께 확인하세요.'),
+('프랑스 파리 근교','파리 여행과 챔피언십 코스 라운드를 함께 계획하기 좋습니다. 시내 숙소에서 출발하는 시간을 알려주세요.'),
+('아부다비의 링크스','바다를 따라 이어지는 링크스 코스입니다. 현지 기온과 바람을 고려해 선호하는 시간대를 알려주세요.')] %}
+{% set majors=[
+('The Masters Tournament','오거스타에서 관람하는 일정입니다. 관람 희망일과 도착일을 나눠 장거리 이동 뒤 쉴 시간을 잡아보세요.'),
+('The Open Championship','영국의 링크스 골프를 경험하는 일정입니다. 해마다 달라지는 개최 코스와 인근 숙소를 함께 확인하세요.'),
+("U.S. Women's Open",'미국 여자 메이저 대회를 관람하고 주변 코스를 둘러보는 일정입니다. 희망하는 연도와 관람 일수를 정해 보세요.'),
+('The Amundi Evian Championship','에비앙에서 대회를 관람하고 호숫가에서 휴식을 즐기는 일정입니다. 동반자의 관광 계획도 함께 알려주세요.')] %}
+<section class="section" id="overview"><div class="wrap">
+{% if isTour %}{{heading('MAJOR CHAMPIONSHIPS','대회별 직관 투어','대회를 선택해 관람과 라운드 일정을 준비하세요. 여행 기간은 예시이며 개최지와 일정은 연도별로 달라집니다.')}}
+{% else %}{{heading('SELECTED COURSES','네 곳의 해외 명문 코스','코스를 선택해 특징과 라운드 전에 확인할 사항을 살펴보세요.')}}{% endif %}
+<div class="destinationGrid">
+{% for entry in (tours if isTour else courses) %}
+{% if isTour %}{% set code,num,area,name,txt=entry %}{% else %}{% set code,area,name,txt=entry %}{% endif %}
+{% set sub,info=(majors if isTour else features)[loop.index0] %}
+<a href="#{{code}}" class="destination" data-code="{{code}}" data-name="{{name}}" data-sub="{{sub}}" data-info="{{info}}">
+<div class="placePhoto"><img alt="" src="{{asset('major-'+code+'-1170.webp' if isTour else 'course-'+code+'-370.webp')}}">{% if isTour %}<span>{{txt}} 예시</span>{% endif %}</div>
+<div class="placeCopy"><small>{{area}}</small><h3>{{name}}</h3>{% if not isTour %}<p>{{txt}}</p>{% endif %}<strong>{{'관람 일정' if isTour else '코스 정보'}} {{icon('next')}}</strong></div></a>
+{% endfor %}
+</div>
+<article class="placeDetail" id="placeDetail" aria-live="polite" tabindex="-1">
+<img alt="" id="placeImg"><div><p class="tag" id="placeSub"></p><h3 id="placeName"></h3><p id="placeInfo"></p><div class="actions"><a href="#prepare" class="btn primary">선택한 {{'대회' if isTour else '코스'}} 상담 준비 {{icon('down')}}</a></div></div>
+</article>
+</div></section>
+{% endif %}
+{% include 'prepare.jinja' %}
+<section class="section" id="answers"><div class="wrap">
+{{heading('FAQ','자주 묻는 질문')}}
+<div class="questions">
+{% for q,answer in questions %}<details><summary><b>Q</b>{{q}}{{icon('plus')}}</summary><div><p>{{answer}}</p></div></details>{% endfor %}
+</div>
+<div class="actions center">
+{% if key=='join' %}<a class="textlink" {{dest('/membership/rule')}}>이용관리규정 {{icon('diag')}}</a>
+{% elif page.group=='golf' %}<a href="{{url('/golf/korea' if key=='featured' else '/golf/featured')}}" class="textlink">{{'국내 골프장' if key=='featured' else '추천 명문 코스'}} {{icon('arrow')}}</a>
+{% else %}<a href="{{url('/travel' if key=='concierge' else '/concierge')}}" class="textlink">{{'메이저 대회 직관 투어' if key=='concierge' else '컨시어지 서비스'}} {{icon('arrow')}}</a>{% endif %}
+</div></div></section>
+{% endblock %}
