@@ -9,7 +9,7 @@ def conditions(p, index):
     lines=[]
     def row(symbol,title,value,hint=''):
         lines.append((symbol,title,value,hint))
-    notes=['1인 기준 하루 1회, 18홀까지 이용할 수 있습니다. 같은 골프장은 월 2회까지 이용할 수 있습니다.',
+    notes=['1인당 하루 1회, 18홀까지 이용할 수 있습니다. 같은 골프장은 월 2회까지 이용할 수 있습니다.',
            '주중 2회를 주말 1회로 바꿀 수 있습니다. 남은 횟수는 이월되지 않으며 해외 이용 한도는 골프장마다 다릅니다.']
     if pid.startswith('life-'):
         high=pid=='life-50'
@@ -18,11 +18,11 @@ def conditions(p, index):
         row('date','이용 기간','평생',desc)
         row('flag','그린피','정산 그린피의 50% 부담')
         row('ball','이용 횟수',rounds+'  ·  월 '+str(w+e)+'회',f'해외 연 {extra}회 추가')
-        row('rounds','월 이용 기준',f'주중 {w}회  ·  주말 {e}회','국내외 합산' if option=='1+1' else '수도권 성수기에만 적용됩니다. 그 외에는 주중과 주말 구분이 없습니다.')
+        row('rounds','월 이용 한도',f'주중 {w}회  ·  주말 {e}회','국내외 합산' if option=='1+1' else '수도권 성수기에만 적용됩니다. 그 외에는 주중과 주말 구분이 없습니다.')
         how=['연 12회 이내, 월 1회','위임 불가','연 50회 중 해외 최대 10회'] if high else ['위임 불가','연 30회']
         row('user','이용 위임',how[index], '기명 2인으로도 지정할 수 있습니다.' if option=='1+1' else '')
         row('switch','양도·양수','총 2회','최초 입회일로부터 5년 이후 15년 이내')
-        if high: notes.append('1+1은 기명 2인 지정도 가능합니다. 법인은 정가 1억 7,900만원이며 프로모션 적용 여부는 상담 시 확인해 주세요.')
+        if high: notes.append('1+1은 기명 2인 지정도 가능합니다. 법인 정가는 1억 7,900만원이며 프로모션 적용 시 금액이 달라집니다.')
         notes.append('수도권은 서울·인천·경기·강원·충청을 포함합니다.')
     if pid=='premium-expire':
         region,term=option.split(' · ')[0].split()
@@ -76,7 +76,7 @@ def conditions(p, index):
         row('rounds','3월~10월','무제한 이용')
         row('pin','이용 시설','태국 로터스밸리CC','Grand Sappaya Hotel')
         row('user','이용 위임','제한 없음' if index else '위임 불가')
-        notes=['골프장은 하루 1회, 18홀 기준입니다.','카트비·캐디피·캐디팁, 중식과 석식, 샌딩 및 이동 비용은 별도입니다.']
+        notes=['골프장은 하루 1회, 18홀까지 이용할 수 있습니다.','카트비·캐디피·캐디팁, 중식과 석식, 샌딩 및 이동 비용은 별도입니다.']
     if pid=='wgl-699':
         amount='월 납부액' if index else '입회비'
         alt='50% 지원'
@@ -87,6 +87,6 @@ def conditions(p, index):
         row('wallet','납부 방법','월 59만원씩 12개월' if index else '일시 납부','총 708만원' if index else '총 699만원')
         row('users','커뮤니티','매월 이너서클 행사 참여')
         row('gift','추가 혜택','WGL BAGC NFT 지급','회원 전용 이벤트 및 맞춤 굿즈 제작')
-        notes=['1인 기준 하루 1회, 18홀까지 이용할 수 있습니다.','주말을 추가로 이용할 경우 주중 2회를 주말 1회로 변경할 수 있습니다.']
+        notes=['1인당 하루 1회, 18홀까지 이용할 수 있습니다.','주말을 추가로 이용할 경우 주중 2회를 주말 1회로 변경할 수 있습니다.']
     assert lines and (annual or alt)
     return dict(label=amount,rounds=rounds,term=term,lines=lines,notes=notes,alt=alt)

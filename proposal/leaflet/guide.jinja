@@ -24,14 +24,13 @@
   <div class="guideMain">
     <div class="miniPick"><label for="miniProduct">상품 선택</label><select id="miniProduct" name="product" aria-label="상품 선택">{% for p in products %}<option value="{{p.id}}">0{{loop.index}} &nbsp; {{p.name}}</option>{% endfor %}</select>
     <button data-open="compare">{{icon('rounds')}} 비교</button></div>
-    <div id="heroSlot" tabindex="-1"></div>
     <div class="planPick" id="planPick"></div>
-    <div id="sheetBody"></div>
+    <div id="heroSlot" tabindex="-1"><div id="sheetBody"></div></div>
+    <div id="planDetails"></div>
     <div class="guideEnd"><button class="textlink" id="prevProduct">{{icon('prev')}}<span></span></button><button class="textlink" id="nextProduct"><span></span>{{icon('next')}}</button></div>
   </div>
 </div>
 <div class="mobileAsk"><a class="btn outline" href="tel:01047342000">{{icon('phone')}}전화 상담</a><button class="btn primary" id="askMobile">이 상품 상담 신청 {{icon('arrow')}}</button></div>
 </dialog>
 <div id="paper"></div>
-<template id="paperHeader"><div class="pageBrand"><img width="200" height="28" src="{{asset('logo.svg')}}" alt="퍼시픽링스 코리아"><span>수도권지사 &nbsp; / &nbsp; 멤버십 상품 안내</span></div></template>
 <template id="plkArt"><svg class="plkArt" viewBox="0 0 1000 630" width="1000" height="630" aria-hidden="true"><use href="#plk-platinum"/></svg></template>

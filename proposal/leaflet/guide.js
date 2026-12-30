@@ -7,24 +7,42 @@ function saveRoute(hash){
 reader.addEventListener('close',()=>{if(!reader.open)saveRoute(returnHash)});
 at('guideSkip').onclick=()=>{at('heroSlot').focus();reader.scrollTop=0};
 const feeText=n=>(Number(n.replaceAll(',',''))*10000).toLocaleString('ko-KR')+'원';
-const feeCaption=(p,i)=>p.id==='wgl-699'&&i===1?' × 12개월':p.id==='life-50'&&i===2?' (프로모션)':'';
-function cover(p,i) {
-  const plan=p.conditions[i];
-  const title=p.name;
-  const [,n]=plan.rounds.match(/(\d+)(회)/)||[];
-  const headline=n?'<small>연</small> <b>'+n+'</b><small>회</small>':'<b>5</b><small>년</small>';
-  const phrase=({'life-30':'평생 이용 · 해외 5회 추가','life-50':'평생 이용 · 해외 10회 추가','premium-expire':plan.term+' · 4인 정산 그린피 면제','premium-gold':'국내 48회 · 해외 12회','refund-5':'만기 시 입회금 전액 반환','refund-30':'만기 시 보증금 1억원 반환','lotus-valley':'태국 골프 · 숙박 · 조식 포함','wgl-699':'3년 이용 · 그린피 50% 지원'})[p.id];
-  return '<div class="guideCover"><div class="coverCopy"><div class="coverTag">PLK &nbsp; / &nbsp; '+p.en+'</div><h2>'+title+'</h2><div class="coverLine"><span>'+headline+'</span><strong>'+phrase+'</strong></div></div>'+at('plkArt').innerHTML+'</div>';
+const clubSymbols={
+  life:'event_available',wallet:'account_balance_wallet',coins:'payments',date:'hourglass_top',flag:'golf_course',
+  ball:'sports_golf',rounds:'calendar_month',switch:'published_with_changes',users:'groups',
+  sheet:'manage_accounts',pin:'location_on',globe:'public',user:'person_check',gift:'redeem'
+};
+function clubIcon(key,label){
+  const specialised={'양도·양수':'handshake','입회금 구성':'savings','납부 방법':'credit_card','포함 혜택':'redeem'};
+  return '<i class="clubIcon" aria-hidden="true">'+(specialised[label]||clubSymbols[key])+'</i>';
 }
-function pair(p,i){
-  const opt=p.options[i],plan=p.conditions[i],annual=opt[2];
-  const block=(type, label, value, help)=>'<div class="feeCell"><div class="feeLabel">'+icon(type)+label+'</div><strong>'+value+'</strong><span>'+help+'</span></div>';
-  const extended=p.id==='wgl-699'&&i===1;
-  return '<div class="fees">'+block('wallet',plan.label+feeCaption(p,i),money(opt[1]),feeText(opt[1])+(extended?' · 총 708만원':''))+
-    (annual?block('coins','연회비',money(annual),feeText(annual)+(p.id==='refund-5'?' · 부가세 별도':'')):block(p.id==='lotus-valley'?'gift':'flag',p.id==='lotus-valley'?'포함 혜택':'그린피',plan.alt,p.id==='lotus-valley'?'그린피 포함':p.id==='premium-gold'?'국내 주중 기준':p.id==='premium-expire'?'정산 그린피 기준':'연간 20회'))+'</div>';
-}
-function specRows(p,i){
-  return '<dl class="guideSpecs">'+p.conditions[i].lines.map(([sym,title,v,hint])=>'<div class="specRow'+(sym==='switch'&&p.id==='refund-5'?' alternate':'')+'"><dt>'+icon(sym)+title+'</dt><dd><strong>'+v+'</strong>'+(hint?'<span>'+hint+'</span>':'')+'</dd></div>').join('')+'</dl>';
+function clubCard(p,i){
+  const [name,fee,annual]=p.options[i],plan=p.conditions[i];
+  const phrase={
+    'life-30':'평생 이용 · 해외 5회 추가','life-50':'평생 이용 · 해외 10회 추가',
+    'premium-expire':plan.term+' · 4인 정산 그린피 면제','premium-gold':'국내 48회 · 해외 12회',
+    'refund-5':'만기 시 입회금 전액 반환','refund-30':'만기 시 보증금 1억원 반환',
+    'lotus-valley':'골프 · 숙박 · 조식 포함','wgl-699':'3년 이용 · 그린피 50% 지원'
+  }[p.id];
+  const headline=p.id==='lotus-valley'?'태국 · 5년':(p.id==='refund-5'&&i?'올그린 ':'')+plan.rounds;
+  const choice=p.id==='life-50'&&i===2?'법인 · 프로모션':p.id==='refund-5'?'':p.id==='premium-expire'?name.split(' · ')[0]:name;
+  const image=$('.productPhoto',at('p-'+p.id)).src;
+  const amount=(key,label,n)=>'<div class="feeCell"><div class="feeLabel">'+clubIcon(key,label)+label+'</div>'+
+    '<div class="clubPrice"><span>'+feeText(n)+'</span><strong>'+money(n)+'</strong></div></div>';
+  const rows=plan.lines.map(([key,label,value,hint])=>{
+    const glyph=clubIcon(key==='date'&&p.id.startsWith('life-')?'life':key,label);
+    const title=label==='명의개서'?'명의 변경':label==='변경 선택'?'선택 사항':label;
+    return '<div class="specRow"><dt>'+glyph+title+'</dt><dd><strong>'+value+'</strong>'+
+      (hint?'<span>'+hint+'</span>':'')+'</dd></div>';
+  }).join('');
+  return '<div class="clubFrame"><article class="clubCard" data-club="'+p.id+'">'+
+    '<div class="guideCover"><img class="clubPhoto" alt="" src="'+image+'">'+
+    '<div class="clubCopy"><img class="clubBrand" src="'+$('.footlogo img').src+'" alt="퍼시픽링스 코리아">'+
+    '<h2>'+p.name+'</h2><div class="clubSummary"><b>'+headline+'</b><span>'+phrase+'</span></div></div>'+at('plkArt').innerHTML+'</div>'+
+    '<div class="fees">'+amount('wallet',plan.label,fee)+(annual?amount('coins','연회비',annual):'')+'</div>'+
+    '<dl class="guideSpecs">'+rows+'</dl>'+
+    '<div class="clubFoot"><b>수도권지사'+(choice?'　·　'+choice:'')+'</b><span>'+p.tax.replace('VAT','부가세')+'</span></div>'+
+    '</article></div>';
 }
 function otherPrices(p,i,paper){
   if(p.options.length===1)return '';
@@ -52,10 +70,8 @@ function finePrint(p,i){
   return '<div class="guideNotes"><h3>이용 전 확인 사항</h3><ul>'+p.conditions[i].notes.map(v=>'<li>'+v+'</li>').join('')+'</ul></div>';
 }
 function paperPage(p,i=0){
-  const date=p.date+' 기준 · '+p.tax;
-  return '<article class="sheet" data-product="'+p.id+'">'+at('paperHeader').innerHTML+cover(p,i)+
-  '<div class="paperChoice"><b>'+p.name+' &nbsp; / &nbsp; '+p.options[i][0]+'</b><span>'+date+'</span></div>'+
-  pair(p,i)+specRows(p,i)+otherPrices(p,i,true)+finePrint(p,i)+
+  return '<article class="sheet" data-product="'+p.id+'">'+clubCard(p,i)+
+  otherPrices(p,i,true)+finePrint(p,i)+
   '<div class="paperEnd"><b>퍼시픽링스 코리아 수도권지사 &nbsp; · &nbsp; 강현식 지사장</b><a href="tel:01047342000">'+icon('phone')+' 010-4734-2000</a></div></article>';
 }
 function renderPlan(p,i){
@@ -64,9 +80,9 @@ function renderPlan(p,i){
   const v=at('variant');
   if(v)v.selectedIndex=i;
   for(const tab of $$('#planPick [data-plan]'))tab.setAttribute('aria-pressed',String(+tab.dataset.plan===i));
-  at('heroSlot').innerHTML=cover(p,i);
-  at('sheetBody').innerHTML=pair(p,i)+specRows(p,i)+otherPrices(p,i,false)+finePrint(p,i)+
-    '<a class="sourceLink" href="https://www.pacificlinks.co.kr/membership/product#'+p.id+'" target="_blank" rel="noopener">본사 상품 안내에서 원문 보기 '+icon('diag')+'</a>';
+  at('sheetBody').innerHTML=clubCard(p,i);
+  at('planDetails').innerHTML=otherPrices(p,i,false)+finePrint(p,i)+
+    '<a class="sourceLink" href="https://www.pacificlinks.co.kr/membership/product#'+p.id+'" target="_blank" rel="noopener">상품 안내 원문 보기 '+icon('diag')+'</a>';
   at('paper').innerHTML=paperPage(p,i);
   at('planStatus').textContent=[p.name,p.options[i][0],money(p.options[i][1]),p.conditions[i].rounds].join(', ');
 }
@@ -84,7 +100,7 @@ function detail(id){
   const opts=p.options;
   let html=opts.length>3?'<select id="variant" name="variant" aria-label="가입 구성">'+opts.map(([name])=>'<option>'+name+'</option>').join('')+'</select>':
     opts.length===1?'<b>'+opts[0][3]+'</b>':'<div class="segments" role="group" aria-label="가입 구성">'+opts.map(([name],k)=>'<button data-plan="'+k+'">'+name+'</button>').join('')+'</div>';
-  at('planPick').innerHTML='<strong>가입 구성</strong>'+html+'<small>'+p.date+' 기준 · '+p.tax+'</small><span role="status" id="planStatus"></span>';
+  at('planPick').innerHTML='<strong>가입 구성</strong>'+html+'<small>'+p.tax+'</small><span role="status" id="planStatus"></span>';
   if(at('variant'))at('variant').onchange=e=>renderPlan(p,e.target.selectedIndex);
   renderPlan(p,storedPlans.get(id)??0);
   for(const [key,dir] of [['prevProduct',-1],['nextProduct',1]]){

@@ -7,29 +7,6 @@
  .sheet{color:var(--navy);display:flex;flex-direction:column;box-sizing:border-box;min-height:296mm;width:210mm;padding:10mm 12mm 9mm;break-inside:avoid;break-after:page}
  .sheet:last-child{break-after:auto}
  .sheet>*{flex-shrink:0}
- .pageBrand{justify-content:space-between;margin:0 0 18px;font-size:14px;line-height:1.35;font-weight:680;color:var(--deep)}
- .pageBrand img{width:186px}
- .guideCover{height:188px;border-radius:15px}
- .coverTag{font-size:11px}
- .coverCopy h2{font-size:37px;margin:8px 0}
- .coverLine b{font-size:45px}
- .coverLine small{font-size:19px}
- .coverLine strong{font-size:16px}
- .plkArt{width:29.5%;box-shadow:0 1px 0 #50697a,0 2px 0 #cad6df,0 7px 12px #00173170}
- .paperChoice{padding:17px 0 12px;font-size:17px;line-height:1.3}
- .paperChoice span,.morePrices h3 small{font-size:13px}
- .fees{padding:16px 0;border-radius:12px}
- .feeCell{padding:0 8%}
- .feeCell strong{font-size:29px;margin:3px 0 1px}
- .feeLabel{font-size:15px}
- .feeLabel .ic,.specRow .ic{width:20px;height:20px}
- .feeCell span{font-size:14px}
- .guideSpecs{margin:18px 0 0}
- .specRow{grid-template-columns:147px 1fr;line-height:1.4}
- .specRow dt{font-size:15.5px;gap:10px;padding:12px 0 12px 16px}
- .specRow dd{gap:2px 14px;padding:12px 0 12px 20px}
- .specRow dd strong{font-size:16.5px}
- .specRow dd span{font-size:14px}
  .morePrices{margin-top:18px}
  .morePrices h3{font-size:16px;margin-bottom:9px}
  .rateTable{border-radius:10px;line-height:1.4}
@@ -37,7 +14,6 @@
  .rate{grid-template-columns:19% 21% 1fr}
  .rate small{font-size:13.5px}
  .sheet[data-product="premium-expire"] .rateRow>*{padding:4px 10px}
- .sheet[data-product="premium-expire"] .specRow dd,.sheet[data-product="premium-expire"] .specRow dt{padding-block:10px}
  .guideNotes{font-size:13.5px;line-height:1.55;margin:18px 0;color:#344a5e}
  .guideNotes h3{margin-bottom:5px;font-size:15px}
  .guideNotes ul{padding-left:15px}
@@ -47,14 +23,6 @@
  .paperEnd .ic{font-size:15px;vertical-align:-.12em}
 }
 @media print{
- .sheet[data-product="refund-5"] .specRow dt,.sheet[data-product="refund-5"] .specRow dd,
- .sheet[data-product="life-50"] .specRow dt,.sheet[data-product="life-50"] .specRow dd{padding-block:9px}
  .sheet:is([data-product="refund-5"],[data-product="life-50"],[data-product="premium-expire"],[data-product="refund-30"]) .guideNotes{margin-block:13px}
- .sheet[data-product="premium-expire"] .guideCover{height:162px}
- .sheet[data-product="premium-expire"] .plkArt{width:25%}
- .sheet[data-product="premium-expire"] .specRow dt,.sheet[data-product="premium-expire"] .specRow dd{padding-block:8px}
- .sheet[data-product="premium-expire"] .morePrices,.sheet[data-product="premium-expire"] .guideSpecs{margin-top:13px}
- .sheet[data-product="premium-expire"] .fees{padding-block:12px}
- .sheet[data-product="premium-gold"] .specRow dt,.sheet[data-product="premium-gold"] .specRow dd{padding-block:17px}
- .sheet[data-product="lotus-valley"] .specRow dt,.sheet[data-product="lotus-valley"] .specRow dd{padding-block:15px}
+ .sheet[data-product="premium-expire"] .morePrices{margin-top:13px}
 }

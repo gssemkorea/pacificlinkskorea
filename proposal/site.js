@@ -164,8 +164,8 @@ function detail(id){
   at('detailBody').innerHTML='<div class="detailTag">'+p.term+' 이용 · '+p.rounds+' · '+p.benefit+'</div>'+
     '<label>가입 구성<select id="variant">'+options+'</select></label><div id="amount" class="detailPrice" aria-live="polite"></div>'+
     '<ul class="specs">'+p.points.map(t=>'<li>'+icon('check')+t+'</li>').join('')+'</ul><p class="detailDesc">'+p.desc+'</p>'+
-    '<p class="note">'+p.date+' 기준 · '+p.tax+'</p><div class="actions center"><button class="btn primary" id="fromProduct">이 상품 상담 '+icon('arrow')+'</button>'+
-    '<a class="textlink" href="https://www.pacificlinks.co.kr/membership/product#'+p.id+'" target="_blank" rel="noopener">본사 상세 조건 '+icon('diag')+'</a></div>';
+    '<p class="note">'+p.tax+'</p><div class="actions center"><button class="btn primary" id="fromProduct">이 상품 상담 '+icon('arrow')+'</button>'+
+    '<a class="textlink" href="https://www.pacificlinks.co.kr/membership/product#'+p.id+'" target="_blank" rel="noopener">상품 상세 조건 '+icon('diag')+'</a></div>';
   const v=at('variant');
   function updateOption(){
     const [label,a,b,c]=p.options[v.selectedIndex],monthly=id==='wgl-699'&&v.selectedIndex===1;
@@ -181,7 +181,7 @@ function writeMessage(){
   const name=interest.selectedOptions[0].text;
   const caption=interest.value==='event'&&eventName?eventName:name;
   const v=pick.selectedOptions[0]?' ('+pick.selectedOptions[0].text+')':'';
-  msg.value='안녕하세요, 강현식 지사장님. '+caption+v+(interest.value==='event'?' 참가 일정과 신청 방법이 궁금합니다.':interest.value==='golf'?'드립니다. 이용할 수 있는 코스와 예약 조건을 안내해 주세요.':' 관련 상담과 자료를 요청드립니다.');
+  msg.value='안녕하세요, 강현식 지사장님. '+caption+v+(interest.value==='event'?' 참가 일정과 신청 방법이 궁금합니다.':interest.value==='golf'?'의 이용 가능 코스와 예약 조건을 알고 싶습니다.':' 관련 상담과 자료를 요청드립니다.');
   $('.copyStatus').textContent='';
 }
 function loadOptions(index=0){
@@ -269,3 +269,89 @@ function hashProduct(){
  const el=at(location.hash.slice(1));if(el){chooseGroup('0');el.scrollIntoView()}
 }
 hashProduct();addEventListener('hashchange',hashProduct);
+
+// The hero already follows scroll position. Each subsequent element enters only once.
+function initSectionMotion(){
+  if(reduced.matches || !('IntersectionObserver' in window))return;
+  // Keep filter controls stationary for clicks immediately after a section jump.
+  const singles=[
+    'main .head','#company h3','#filmMedia','#film .splitline','.selectHeadline',
+    '.corp-banner','#finder','#featured','.tourlinks','.gallery-head > div:first-child',
+    '#membership .actions.center','#golf .actions.center','#travel .actions.center'
+  ];
+  const groups=[
+    '.manager','.years','.brands','.snaps','.benefits','.categories','.productList',
+    '.golf','.tiles','.lifefoot','.news','#galleryWall','.questions','#contact .wrap'
+  ];
+  const candidates=$$(singles.join(',')).map(el=>[el,0]);
+  for(const group of $$(groups.join(','))){
+    [...group.children].forEach((el,i)=>candidates.push([el,(i%4)*120]));
+  }
+  // Read positions before changing any styles. Controls revealed by a filter or
+  // "more" button should respond immediately, as should all initially visible items.
+  const belowFold=el=>el.getClientRects().length && el.getBoundingClientRect().top>=innerHeight;
+  const pending=candidates.filter(([el])=>belowFold(el));
+  const stats=$$('.stats .stat-value').filter(belowFold);
+  function finish(el){
+    el.classList.remove('entry-running','entry-pending');
+    el.style.removeProperty('--entry-delay');
+  }
+  const entrances=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      if(!isIntersecting)continue;
+      entrances.unobserve(target);
+      if(reduced.matches || target.matches(':focus-within,:target')){
+        finish(target);
+        continue;
+      }
+      target.classList.replace('entry-pending','entry-running');
+    }
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  for(const [el,delay] of pending){
+    if(delay)el.style.setProperty('--entry-delay',delay+'ms');
+    el.classList.add('entry-pending');
+    entrances.observe(el);
+  }
+  function onEntryEnd(event){
+    if(event.animationName==='section-entry')finish(event.target);
+  }
+  document.addEventListener('animationend',onEntryEnd);
+  document.addEventListener('animationcancel',onEntryEnd);
+
+  function countUp(el){
+    const text=el.textContent.trim();
+    const value=Number(text.replaceAll(',',''));
+    const decimals=text.split('.')[1]?.length||0;
+    const format=new Intl.NumberFormat('en-US',{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
+    const digits=document.createElement('span');
+    digits.setAttribute('aria-hidden','true');
+    el.append(digits);
+    el.classList.add('counting');
+    const start=performance.now();
+    function step(now){
+      const progress=clamp((now-start)/1500);
+      if(progress>=1 || reduced.matches){
+        digits.remove();
+        el.classList.remove('counting');
+        return;
+      }
+      digits.textContent=format.format(value*(1-(1-progress)**3));
+      requestAnimationFrame(step);
+    }
+    step(start);
+  }
+  const counts=new IntersectionObserver(entries=>{
+    for(const {target,intersectionRatio} of entries){
+      if(intersectionRatio<.6)continue;
+      counts.unobserve(target);
+      if(!reduced.matches)countUp(target);
+    }
+  },{threshold:.6});
+  stats.forEach(el=>counts.observe(el));
+  reduced.addEventListener('change',()=>{
+    entrances.disconnect();
+    counts.disconnect();
+    pending.forEach(([el])=>finish(el));
+  },{once:true});
+}
+initSectionMotion();

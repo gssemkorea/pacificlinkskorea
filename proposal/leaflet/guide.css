@@ -4,7 +4,7 @@
 #detail::backdrop{background:#fff}
 #detail .ic,.sheet .ic{stroke-width:1.75}
 .readerHead{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--line)}
-.readerHead .wrap,.readerTools,.readerLayout,.sideTitle,.guideNav button,.guideManager,.guideEnd,.feeLabel,.segments,.planPick,.coverLine,.paperChoice,.paperEnd,.pageBrand,.specRow dt,.specRow dd,.morePrices h3{display:flex;align-items:center}
+.readerHead .wrap,.readerTools,.readerLayout,.sideTitle,.guideNav button,.guideManager,.guideEnd,.segments,.planPick,.paperEnd,.specRow dt,.specRow dd,.morePrices h3{display:flex;align-items:center}
 .readerHead .wrap{height:var(--headH);gap:23px}
 .readerHead img{width:194px}
 #guideTitle{border-left:1px solid #d6dfe7;padding-left:23px;font-size:18px;line-height:1.12;letter-spacing:-.035em}
@@ -35,18 +35,6 @@
 .sideGuide .btn{width:100%;font-size:16px;box-shadow:none}
 .guideMain{min-width:0;flex:1}
 #paper,.miniPick,.mobileAsk{display:none}
-.guideCover{height:242px;border-radius:var(--r);isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;color:white;background:var(--deep)}
-.guideCover:before{content:'';position:absolute;inset:0;z-index:-1;background:var(--linksPhoto) 50% 52% / cover no-repeat}
-.coverCopy{padding:0 5%;z-index:1}
-.coverTag{font-size:13px;font-weight:700;line-height:1.4;letter-spacing:.16em;color:#b4ddff}
-.coverCopy h2{font-size:clamp(36px,3.9vw,49px);margin:10px 0 13px;font-weight:810;letter-spacing:-.044em;line-height:1.16}
-.coverLine{gap:20px}
-.coverLine>span{display:flex;align-items:baseline;gap:3px;color:#fff;line-height:1.05;white-space:nowrap}
-@media screen{.coverLine>span{line-height:1.48}}
-.coverLine b{font-size:56px;letter-spacing:-.045em;font-weight:770}
-.coverLine small{font-size:24px;font-weight:700}
-.coverLine strong{font-size:19px;line-height:1.2;font-weight:610;border-left:1px solid #ffffff69;padding-left:20px}
-.plkArt{position:absolute;right:8%;width:28.6%;max-width:263px;transform:rotate(-9deg);border-radius:5.1% / 8.1%;box-shadow:0 2px 0 #2e465a,0 3px 0 #9fb6c9,0 14px 24px #00173170,0 5px 9px #00152e52}
 .planPick{padding:21px 0;gap:16px}
 .planPick>strong{font-size:16px}
 .planPick>b{color:var(--deep)}
@@ -54,24 +42,9 @@
 .segments button{padding:9px 22px;border-radius:50px;color:#485c70;font-weight:670;font-size:15px;line-height:1.45}
 .segments button:hover{color:var(--blue)}
 .segments [aria-pressed=true],.segments [aria-pressed=true]:hover{background:var(--blue);color:white;box-shadow:0 2px 6px #00387624}
-.planPick small,.paperChoice span,.morePrices h3 small{font-weight:520;margin-left:auto;color:var(--soft);font-size:14px;letter-spacing:-.012em}
+.planPick small,.morePrices h3 small{font-weight:520;margin-left:auto;color:var(--soft);font-size:14px;letter-spacing:-.012em}
 .planPick select{max-width:232px;cursor:pointer;min-height:44px;padding:8px 15px;border-color:#a1b7c9;font-weight:670;color:var(--blue)}
 #planStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.fees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:24px 0;background:var(--tint);border:1px solid #d9e8f5;border-radius:16px}
-.feeCell{display:grid;justify-items:start;line-height:1.4;padding:0 8%}
-.feeCell+.feeCell{border-left:1px solid #d3e2f0}
-.feeLabel{gap:8px;color:var(--blue);font-size:17px;font-weight:730}
-.feeLabel .ic,.specRow .ic{height:23px;width:23px;color:var(--blue)}
-.feeCell strong{font-size:35px;font-weight:795;line-height:1.25;letter-spacing:-.038em;margin:7px 0 3px;font-variant-numeric:tabular-nums}
-@media screen{.feeCell strong{line-height:1.4;margin:4px 0 1px}}
-.feeCell span{color:#52677c;font-size:15px;font-variant-numeric:tabular-nums}
-.guideSpecs{margin:23px 0 0;border-top:2px solid var(--deep)}
-.specRow{display:grid;grid-template-columns:177px 1fr;line-height:1.5;border-bottom:1px solid var(--line)}
-.specRow dt{gap:13px;font-size:17px;font-weight:690;padding:16px 0 16px 24px;color:var(--deep);background:var(--tint)}
-.specRow dd{margin:0;flex-wrap:wrap;gap:3px 19px;padding:16px 20px 16px 30px}
-.specRow dd strong{font-size:19px;letter-spacing:-.024em;white-space:pre-wrap}
-.specRow dd span{color:#495e71;font-size:16px}
-.specRow.alternate dd strong{color:var(--blue)}
 .morePrices,.guideNotes{margin-top:32px}
 .morePrices h3,.guideNotes h3{margin-bottom:13px;font-size:19px}
 .rateTable{border:1px solid #d7e4ee;border-radius:14px;overflow:hidden}
@@ -97,22 +70,12 @@
  #detail{--space:24px;--headH:65px}
  .guideNav button{min-height:41px}
  .guideManager{margin:15px 0 12px;padding-top:12px}
- .guideCover{height:212px}
- .plkArt{max-width:238px}
- .fees{padding:18px 0}
  .planPick{padding:16px 0}
- .guideSpecs{margin-top:17px}
- .specRow dt,.specRow dd{padding-block:13px}
 }
 @media screen and (max-width:1100px){
  .sideGuide{flex-basis:209px}
  .readerLayout{gap:26px}
  .guideNav button{font-size:15px;gap:10px}
- .guideCover{height:215px}
- .coverLine strong{font-size:17px}
- .specRow{grid-template-columns:154px 1fr}
- .specRow dt{padding-left:18px;gap:10px}
- .specRow dd{padding-left:22px}
 }
 @media screen and (max-width:940px),screen and (max-height:650px){
  #detail{--space:0px;--headH:63px}
@@ -140,34 +103,12 @@
  #exitGuide{height:33px;width:33px;font-size:17px}
  .miniPick{padding:11px 0}
  .miniPick select{max-width:246px;font-size:16px;min-height:43px;border-radius:10px}
- .guideCover{border-radius:15px;height:clamp(168px,39vw,218px)}
- .guideCover:before{background-position:30% 52%}
- .coverCopy{padding:0 0 0 5.4%}
- .coverCopy h2{font-size:clamp(27px,6.6vw,34px);margin:6px 0}
- .coverTag{font-size:10px;letter-spacing:.11em}
- .coverLine{align-items:start;flex-flow:column;gap:9px}
- .coverLine strong{border:0;font-size:14px;padding:0;font-weight:600}
- .coverLine b{font-size:39px}
- .coverLine small{font-size:17px}
- .plkArt{width:32%;right:6%;max-width:173px}
  .planPick{gap:9px;flex-wrap:wrap;padding:16px 0 12px;justify-content:space-between}
  .planPick strong,.planPick>b{font-size:15px}
  .planPick small{flex-basis:100%;font-size:13px;text-align:right}
  .planPick select{max-width:210px}
  .segments{padding:3px}
  .segments button{font-size:14px;padding:9px 15px}
- .fees{padding:16px 0;border-radius:13px}
- .feeCell{padding:0 12px;align-content:start}
- .feeLabel{font-size:15px;gap:5px}
- .feeLabel .ic,.specRow .ic{width:19px;height:19px}
- .feeCell strong{font-size:clamp(20px,5.65vw,28px);margin:6px 0 2px;letter-spacing:-.045em}
- .feeCell span{font-size:13px;line-height:1.4}
- .guideSpecs{margin-top:16px}
- .specRow{grid-template-columns:114px 1fr}
- .specRow dt{font-size:15px;gap:7px;padding:14px 0 14px 10px}
- .specRow dd{flex-direction:column;align-items:flex-start;padding:13px 0 13px 14px;gap:2px;justify-content:center}
- .specRow dd strong{font-size:17px}
- .specRow dd span{font-size:15px;line-height:1.52}
  .morePrices,.guideNotes{margin-top:25px}
  .morePrices h3{font-size:17px}
  .rate{grid-template-columns:40% 1fr;gap:4px}
@@ -184,26 +125,14 @@
  .readerHead img{width:118px}
  .readerTools{gap:10px}
  .readerTools .textlink{font-size:13px}
- .specRow{grid-template-columns:102px 1fr}
- .specRow dt{padding-left:7px;gap:5px;font-size:14px}
- .specRow dd{padding-left:10px}
- .specRow dd strong{font-size:16px}
- .specRow dd span{font-size:14px}
  .segments button{padding-inline:10px}
- .feeCell{padding:0 8px}
- .feeCell strong{font-size:18px}
- .feeCell span{font-size:12px}
- .feeLabel{font-size:14px}
  .rateRow .rate{font-size:13px}
  .mobileAsk{padding-inline:13px}
- .coverCopy h2{font-size:24px}
- .coverLine strong{font-size:13px}
- .plkArt{right:5%;width:30%}
  .planPick select{max-width:196px}
 }
 
 #detail{scroll-padding:calc(var(--headH) + 14px) 0 97px}
-.readerHead img,.pageBrand img,.plkArt{height:auto}
+.readerHead img,.plkArt{height:auto}
 #heroSlot:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:var(--r)}
 #detail .rate:focus-visible,#detail .guideNav button:focus-visible{outline-offset:-3px}
 #detail [aria-current=true]:focus-visible,#detail .segments [aria-pressed=true]:focus-visible{outline:2px solid white;outline-offset:-4px}

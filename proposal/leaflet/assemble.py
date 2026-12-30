@@ -25,7 +25,7 @@ if(items.find(p=>p.id===routeId)?.options[Number(routeOption)-1])storedPlans.set
 if(items.some(p=>p.id===routeId))detail(routeId);
 else if(!routeId && document.body.dataset.entry==='guide')detail('refund-5');
 """
-    css=home.read('style.css')+'\n'+get('guide.css')+'\n'+get('paper.css')
+    css=home.read('style.css')+'\n'+get('guide.css')+'\n'+get('paper.css')+'\n'+get('club.css')
     card=home.read('media/plk-card.svg').split('</title>',1)[1].split('</svg>')[0]
     emblem='<symbol id="plk-platinum" viewBox="0 0 1000 630" xmlns:xlink="http://www.w3.org/1999/xlink">'+card+'</symbol>'
     svg=home.read('icons.svg').replace('</defs>',get('symbols.svg')+emblem+'</defs>')
@@ -36,7 +36,7 @@ else if(!routeId && document.body.dataset.entry==='guide')detail('refund-5');
         portable=variant=='portable'
         prefix='proposal/media/' if variant=='site' else 'media/'
         asset=home.src if portable else lambda name:prefix+name
-        data.update(asset=asset,portable=portable,style=css+'\n:root{--linksPhoto:url("'+asset('plk-cover-srgb.jpg')+'")}')
+        data.update(asset=asset,portable=portable,style=css.replace('@symbols-url',asset('club-symbols.ttf')))
         # Only a deliberately prepared stylesheet can enter the public site.
         selected=home.ROOT/'selected-style.css'
         if variant=='site' and selected.is_file():
