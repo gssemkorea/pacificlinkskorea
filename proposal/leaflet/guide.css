@@ -1,4 +1,75 @@
 /* Same palette, typography, icon family and controls as the main page */
+.inlineGuides,.frameThumb{display:none}
+.showGuides .productList,.showGuides .filters{display:none}
+.showGuides .filterrow{align-items:center;margin:0 0 20px}
+.showGuides .filterrow .textlink{min-height:44px;padding:8px 18px;background:white;border:1px solid var(--line);border-radius:28px}
+#products.showGuides .head{margin-bottom:16px}
+.showGuides .inlineGuides{display:block}
+.guideGroups{
+ position:sticky;top:var(--bar);z-index:10;margin-inline:-20px;
+ display:flex;justify-content:center;background:white;border-block:1px solid var(--line);
+ box-shadow:0 5px 15px #0734480c
+}
+@media(max-width:354px){.guideGroups{margin-inline:-16px}}
+.guideGroups button{
+ position:relative;flex:1 1 auto;max-width:128px;min-height:50px;
+ color:var(--soft);font-size:clamp(14px,3.9vw,16px);font-weight:700
+}
+.guideGroups [aria-current]{color:var(--blue);font-weight:850}
+.guideGroups [aria-current]:after{content:"";position:absolute;inset:auto 8px -1px;height:3px;background:currentColor;border-radius:4px}
+.inlineGuide{scroll-margin-top:34px;padding:12px 0}
+.inlineGuide+.inlineGuide{border-top:1px solid var(--line)}
+.inlinePick,.inlineActions,.inlineActions>*{display:flex;align-items:center}
+.inlinePick{margin-top:10px;gap:8px;font-size:15px;font-weight:650}
+.inlinePick>span{white-space:nowrap;color:var(--metal)}
+.inlineSelect{position:relative;flex:1;min-width:0}
+.inlineSelect select{
+ appearance:none;cursor:pointer;width:100%;min-height:44px;
+ padding:7px 32px 7px 12px;border-radius:10px;border:1px solid var(--metal);
+ font-size:16px;font-weight:700;background:var(--floor);color:white
+}
+.inlineSelect .ic{position:absolute;top:50%;right:10px;transform:translateY(-50%);color:var(--metal)}
+.inlineTable .clubFoot{flex-direction:row;padding:10px 0;font-size:14px;gap:3px 8px}
+.inlineActions{gap:10px;justify-content:space-between;padding-bottom:max(16px,3cqw)}
+.inlineActions>*{min-height:44px;justify-content:center;gap:5px;font-size:16px;font-weight:750}
+.inlineActions a{font-size:15px;color:white;font-weight:600}
+.inlineActions a:hover{text-decoration:underline}
+.inlineContact{width:46%;max-width:210px;border-radius:24px;background:var(--metal);color:var(--floor)}
+.inlineContact:hover{background:white}
+.inlineGuide :is(select,button,a){scroll-margin-block:60px 72px}
+.inlineGuide :is(select,button,a):focus-visible{outline:2px solid white;outline-offset:3px}
+@container(max-width:580px){
+ .inlineTable .clubCard{--row:9px;--badge:34px}
+ .inlineTable .clubCard .specRow dt,.inlineTable .clubCard .feeLabel{gap:5px}
+ .inlineTable .clubCard .guideCover{padding-bottom:4cqw}
+ .inlineTable .clubCard .feeCell:first-child{padding-top:13cqw}
+ .inlineTable .inlinePick{width:49cqw}
+ .inlineSelect select{padding-inline:9px 26px}
+ .inlineSelect .ic{right:7px}
+}
+@container(max-width:390px){
+ .inlinePick:has(select)>span{display:none}
+ .clubCard:is([data-club^="life-"],[data-club="refund-30"]) .inlinePick>span{display:inline}
+}
+@container(max-width:325px){
+ .inlineTable .inlinePick{width:52.5cqw;gap:5px}
+ .inlineTable .clubCard .plkArt{width:34cqw}
+ .inlineSelect select{padding-inline:6px 23px;letter-spacing:-.045em}
+ .inlineSelect .ic{right:6px}
+ .inlineActions{gap:5px}
+ .inlineActions>*{font-size:15px}
+}
+/* Only the phone simulator needs to replace a desktop scrollbar with an overlay. */
+@media screen and (max-width:767px) and (forced-colors:none){
+ html.phonePreview{scrollbar-width:none}
+ html.phonePreview::-webkit-scrollbar{display:none}
+ .phonePreview .frameThumb{
+  display:block;position:fixed;z-index:60;top:0;right:2px;width:4px;pointer-events:none;
+  background:#102738a6;border-radius:4px;box-shadow:0 0 0 1px #ffffff65;
+  opacity:0;transition:opacity .22s
+ }
+ .phonePreview .frameThumb.scrolling{opacity:1;transition:none}
+}
 .product .point .ic{height:18px;width:18px;margin-top:2px;stroke-width:1.8}
 #detail{background:white;border:0;border-radius:0;width:100%;height:100dvh;max-height:100dvh;margin:0;color:var(--navy);overflow:auto;--headH:74px;--space:36px}
 #detail::backdrop{background:#fff}
@@ -44,7 +115,7 @@
 .segments [aria-pressed=true],.segments [aria-pressed=true]:hover{background:var(--blue);color:white;box-shadow:0 2px 6px #00387624}
 .planPick small,.morePrices h3 small{font-weight:520;margin-left:auto;color:var(--soft);font-size:14px;letter-spacing:-.012em}
 .planPick select{max-width:232px;cursor:pointer;min-height:44px;padding:8px 15px;border-color:#a1b7c9;font-weight:670;color:var(--blue)}
-#planStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#planStatus,.inlineStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .morePrices,.guideNotes{margin-top:32px}
 .morePrices h3,.guideNotes h3{margin-bottom:13px;font-size:19px}
 .rateTable{border:1px solid #d7e4ee;border-radius:14px;overflow:hidden}

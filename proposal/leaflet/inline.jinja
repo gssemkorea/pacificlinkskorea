@@ -1,0 +1,28 @@
+<div class="inlineGuides">
+  <nav class="guideGroups" aria-label="상품군 바로가기">
+    {% for label in ['라이프','프리미엄','반환형','로터스','WGL'] %}
+    <button type="button" data-category="{{loop.index}}" aria-label="{{categories[loop.index]}}">{{label}}</button>
+    {% endfor %}
+  </nav>
+  {% for p in products %}
+  <section class="inlineGuide" id="guide-{{p.id}}" data-group="{{p.category}}" aria-label="{{p.name}}">
+    <div class="inlineTable"></div>
+    <span class="inlineStatus" role="status"></span>
+    <div class="inlinePick">
+      {% if p.id!='premium-expire' %}<span>가입 구성</span>{% endif %}
+      {% if p.options|length>1 %}
+      <div class="inlineSelect">
+        <select aria-label="{{p.name}} 가입 구성">
+          {% for opt in p.options %}<option value="{{loop.index0}}">{{opt[0]}}</option>{% endfor %}
+        </select>
+        {{icon('down')}}
+      </div>
+      {% else %}<strong>{{p.options[0][0]}}</strong>{% endif %}
+    </div>
+    <div class="inlineActions">
+      <a aria-label="{{p.name}} 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" {{dest('/membership/product#'+p.id)}}>상품 안내 원문 {{icon('diag')}}</a>
+      <button type="button" class="inlineContact" aria-label="{{p.name}} 상담 신청">상담 신청 {{icon('arrow')}}</button>
+    </div>
+  </section>
+  {% endfor %}
+</div>

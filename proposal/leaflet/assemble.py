@@ -30,7 +30,7 @@ else if(!routeId && document.body.dataset.entry==='guide')detail('refund-5');
     emblem='<symbol id="plk-platinum" viewBox="0 0 1000 630" xmlns:xlink="http://www.w3.org/1999/xlink">'+card+'</symbol>'
     svg=home.read('icons.svg').replace('</defs>',get('symbols.svg')+emblem+'</defs>')
     data={k:getattr(home,k) for k in 'hq products categories counts menus years brands highlights benefits lineup courses tours life news faq family url src'.split()}
-    data.update(countries=json.loads(home.read('countries.json')),js=js,icons=svg)
+    data.update(countries=json.loads(home.read('countries.json')),js=js,icons=svg,inline_guides=True)
     # Serve the same design from the repository root, the local guide and the portable HTML.
     for variant in ('site', 'guide', 'portable'):
         portable=variant=='portable'

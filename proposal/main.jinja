@@ -125,6 +125,7 @@
 {% if option[2] %}<small class="caption">{{p.tax}}</small>{% endif %}
 <div class="productBtns"><button data-detail="{{p.id}}" class="textlink">상세 조건 {{icon('arrow')}}</button><button class="btn outline xs" data-contact="{{p.id}}">이 상품 상담</button></div>
 </article>{% endfor %}</div>
+{% if inline_guides|default(false) %}{% include 'leaflet/inline.jinja' %}{% endif %}
 <div class="corp-banner"><div><h3>법인 멤버십을 찾으시나요?</h3><p>접대와 임직원 복지에 맞춰 기명·무기명 구성과 위임 조건을 안내합니다.</p></div>{{consult('법인 상담','btn primary','corp')}}</div>
 <p class="note">상품과 권역에 따라 이용 범위가 다릅니다. <a {{dest('/membership/product')}}>상품 안내 원문 {{icon('diag')}}</a></p>
 </div></section>

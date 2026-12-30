@@ -148,6 +148,16 @@ function chooseGroup(number){
   $$('.product').forEach(card=>card.hidden=number!=='0'&&card.dataset.group!==number);
   queue();
 }
+function visitProducts(group,id){
+  const list=$('.inlineGuides');
+  if(list && list.offsetWidth){
+    const target=id?at('guide-'+id):$('.inlineGuide[data-group="'+group+'"]',list);
+    (target||at('products')).scrollIntoView();
+    return;
+  }
+  chooseGroup(group);
+  (id?at('p-'+id):at('products')).scrollIntoView();
+}
 function setCompare(col){
   selectBtn('[data-column]',document.querySelector('[data-column="'+col+'"]'));
   document.querySelectorAll('.tableWrap tr').forEach(row=>Array.from(row.cells).forEach((c,n)=>{
@@ -214,7 +224,7 @@ document.addEventListener('click',e=>{
   else if(d.column)setCompare(d.column);
   else if(d.detail)detail(d.detail);
   else if(d.filter)chooseGroup(d.filter);
-  else if(d.category){chooseGroup(d.category);at('products').scrollIntoView()}
+  else if(d.category)visitProducts(d.category);
   else if(d.news){
      selectBtn('[data-news]',b);
      $$('[data-news-list]').forEach(n=>n.hidden=n.dataset.newsList!==d.news);
@@ -266,7 +276,7 @@ $$('.listen').forEach(button=>{
 addEventListener('pagehide',stopRead);
 function hashProduct(){
  if(!location.hash.startsWith('#p-'))return;
- const el=at(location.hash.slice(1));if(el){chooseGroup('0');el.scrollIntoView()}
+ const el=at(location.hash.slice(1));if(el)visitProducts('0',el.id.slice(2));
 }
 hashProduct();addEventListener('hashchange',hashProduct);
 
