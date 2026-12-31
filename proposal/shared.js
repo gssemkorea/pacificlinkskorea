@@ -100,7 +100,7 @@ if(location.hash==='#install')addEventListener('DOMContentLoaded',()=>openBox('i
 // Collapse the long sitemap on small screens, keeping contacts and policies visible.
 const footerMenu=$('footer .siteMap');
 if(footerMenu){
-  const compactFooter=matchMedia('(max-width:767px)');
+  const compactFooter=matchMedia('(max-width:1023px)');
   const sizeFooter=()=>{footerMenu.open=!compactFooter.matches};
   sizeFooter();
   compactFooter.addEventListener('change',sizeFooter);

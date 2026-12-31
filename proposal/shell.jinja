@@ -68,18 +68,14 @@
 <footer><div class="wrap">
   <div class="footlogo">
     <a href="{{root|default('') or '#top'}}"><img src="{{asset('logo-white.svg')}}" alt="퍼시픽링스 코리아"></a>
-    <div class="footSocial">
-      <a {{dest(social_urls.instagram)}}>{{icon('insta')}} @pacificlinks_ {{icon('diag')}}</a>
-      <a {{dest(social_urls.blog)}}>지사 블로그 {{icon('diag')}}</a>
+    <div class="footcontact">
+      {% for glyph,label,number in [('flag','골프장 예약','1522-9980'),('globe','골프 여행','1522-1621')] %}
+      <a href="tel:{{number|replace('-','')}}">{{icon(glyph)}}<span>{{label}}</span><b>{{number}}</b></a>
+      {% endfor %}
     </div>
     <details class="family"><summary>패밀리 사이트 {{icon('up')}}</summary>
       <div>{% for name,link in family %}<a {{dest(link)}}>{{name}} {{icon('diag')}}</a>{% endfor %}</div>
     </details>
-  </div>
-  <div class="footcontact">
-    {% for glyph,label,number in [('phone','수도권지사 강현식 지사장','010-4734-2000'),('flag','골프장 예약','1522-9980'),('globe','골프 여행','1522-1621')] %}
-    <a href="tel:{{number|replace('-','')}}">{{icon(glyph)}}<span>{{label}}</span><b>{{number}}</b></a>
-    {% endfor %}
   </div>
   <details class="siteMap" open>
     <summary>전체 메뉴 {{icon('down')}}</summary>

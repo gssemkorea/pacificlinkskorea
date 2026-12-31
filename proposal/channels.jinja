@@ -9,7 +9,8 @@
     {% for key,title,description,action,photo,overlay in [
       ('youtube','유튜브','강현식 지사장의 골프 멤버십 영상을 만나보세요.','채널 바로가기','golf-global-1200.webp','manager.png'),
       ('blog','네이버 블로그','상품별 혜택과 입회 전 알아둘 내용을 자세히 읽어보세요.','블로그 바로가기','bg-iron.jpg','plk-card.svg'),
-      ('instagram','인스타그램','회원과 함께한 라운드와 지사 행사를 사진과 릴스로 만나보세요.','@pacificlinks_','gallery/ac-group.jpg','')
+      ('instagram','인스타그램','회원과 함께한 라운드와 지사 행사를 사진과 릴스로 만나보세요.','@pacificlinks_','gallery/ac-group.jpg',''),
+      ('band','네이버 밴드','퍼시픽링스(PLK) 밴드에서 멤버들과 골프 이야기를 나눠보세요.','밴드 초대장 보기','gallery/ac-three.jpg','')
     ] %}
       <a {{dest(social_urls[key])}} class="channelCard {{key}}" aria-label="{{title}} 바로가기 (새 창)">
         <div class="channelCover">
@@ -19,7 +20,9 @@
         <div class="channelCopy">
           <span class="channelMark" aria-hidden="true">
             {% if key=='youtube' %}<svg viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="6" fill="white"/><path d="M13 11l9 5-9 5z" fill="#e91021"/></svg>
-            {% elif key=='blog' %}N{% else %}{{icon('insta')}}{% endif %}
+            {% elif key=='blog' %}N
+            {% elif key=='band' %}<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M8 4v15a8.5 8.5 0 1 0 8.5-8.5H12" style="stroke-width:5"/><circle cx="16.5" cy="19" r="2" fill="currentColor" stroke="none"/></svg>
+            {% else %}{{icon('insta')}}{% endif %}
           </span>
           <h3>{{title}}</h3>
           <p>{{description}}</p>

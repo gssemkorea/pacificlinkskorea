@@ -1,17 +1,18 @@
 #channels{background:linear-gradient(160deg,#f1fbff,var(--tint))}
-.channelCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.channelCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .channelCard{display:flex;flex-direction:column;background:white;border-radius:var(--r);overflow:hidden;box-shadow:0 12px 36px #02384f12;isolation:isolate}
 .channelCover{position:relative;overflow:hidden;aspect-ratio:2/1;isolation:isolate;background:var(--navy)}
 .channelScene{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;transition:transform .45s;z-index:-1}
 .channelArt{position:absolute;bottom:-24%;height:120%;right:13%}
 .channelCard.blog .channelArt{width:50%;height:auto;bottom:20%;right:11%;transform:rotate(-8deg);filter:drop-shadow(0 8px 15px #00233866)}
 .channelCover:after{position:absolute;inset:0;content:"";background:linear-gradient(35deg,#011f38b0,transparent 65%);pointer-events:none}
-.channelCopy{padding:0 25px 24px;display:flex;flex-direction:column;flex:1}
+.channelCopy{padding:0 20px 22px;display:flex;flex-direction:column;flex:1}
 .channelMark{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:16px;margin:-27px 0 16px;color:white;box-shadow:0 0 0 4px white;z-index:2}
 .channelMark svg{width:64%;height:64%;stroke-width:2}
 .youtube .channelMark{background:#e91021}
 .blog .channelMark{background:#03b95a;font:1000 28px/1 Arial,sans-serif}
 .instagram .channelMark{background:linear-gradient(40deg,#ffb134,#ef275a 42%,#843cca)}
+.band .channelMark{background:#21b54b}
 .channelCard h3{font-size:24px;letter-spacing:-.035em}
 .channelCard p{font-size:16px;color:var(--soft);line-height:1.65;margin:8px 0 25px;flex:1}
 .channelAction{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:15px;border-top:1px solid #deebef;font-size:16px;font-weight:750;color:var(--blue)}
@@ -20,11 +21,14 @@
 @media(prefers-reduced-motion:no-preference){
   .channelCard:is(:hover,:focus-visible) .channelScene{transform:scale(1.055)}
 }
-@media(max-width:950px){
+@media(max-width:1140px){
   .channelCards{gap:14px}
   .channelCopy{padding:0 17px 17px}
   .channelCard h3{font-size:21px}
   .channelCard p{font-size:15px}
+}
+@media(min-width:768px) and (max-width:1023px){
+  .channelCards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:767px){
   #channels{padding-block:44px}

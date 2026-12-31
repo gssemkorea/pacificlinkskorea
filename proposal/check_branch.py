@@ -14,16 +14,20 @@ def load(url):
     assert not errors, errors
     assert '본사' not in p.content() and 'pacificlinks.korea_official' not in p.content()
     if not p.locator('main.productPage').count():
-        assert p.locator('a[href="https://www.instagram.com/pacificlinks_/"]').count() == (2 if url==base else 1)
+        assert p.locator('a[href="https://www.instagram.com/pacificlinks_/"]').count() == (1 if url==base else 0)
         blogs=p.locator('a[href*="blog.naver.com"]')
-        assert blogs.count()==(5 if url==base else 3)
+        assert blogs.count()==(4 if url==base else 2)
         assert all(link.get_attribute('href')=='https://blog.naver.com/tourtalk1' for link in blogs.all())
+        assert p.locator('footer a[href^="tel:"]').evaluate_all('aa=>aa.map(a=>a.href)')==['tel:15229980','tel:15221621']
+        assert p.locator('footer a[href$="#channels"]').count()==1
     assert not p.locator('a[href="https://www.pacificlinks.co.kr/app"]').count()
 
 def layout(w):
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'), (w,p.url)
     if p.locator('.branchNav').count():
         assert p.eval_on_selector('.branchNav .wrap','e=>e.scrollWidth<=e.clientWidth'),(w,p.url)
+    if p.locator('footer .siteMap').count():
+        p.wait_for_function("wide=>document.querySelector('footer .siteMap').open===wide",arg=w>=1024)
     clipped = p.evaluate("""() => [...document.querySelectorAll('h1,h2,h3,.branchNav a,.btn,.placeCopy,footer a,.regionMap button,.services article,.prepAside,.prepBody,.fields label')].filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+2).map(e=>e.innerText.slice(0,25))""")
     assert not clipped,(p.url,w,clipped)
 
@@ -201,17 +205,20 @@ def check_root():
     check_namecard()
     check_app()
     cards=p.locator('#gallery ~ #channels a.channelCard')
-    assert cards.count()==3 and p.locator('#channels + #faq').count()==1
+    assert cards.count()==4 and p.locator('#channels + #faq').count()==1
     assert not p.locator('#news a[href*="instagram.com"]').count()
     assert cards.evaluate_all('cards=>cards.every(a=>a.target==="_blank" && a.relList.contains("noopener"))')
     assert cards.evaluate_all('cards=>cards.map(a=>a.href)')==[
         'https://www.youtube.com/channel/UCqyw5Z_krTmpOXZLzKQATOQ',
         'https://blog.naver.com/tourtalk1',
-        'https://www.instagram.com/pacificlinks_/'
+        'https://www.instagram.com/pacificlinks_/',
+        'https://band.us/n/afaabb4egdT3g'
     ]
     assert p.locator('.stats>div').count()==3
     assert '1,280' in p.inner_text('#stats')
-    assert p.locator('footer .footcontact a[href^="tel:"]').count()==3
+    p.locator('footer .copyright').scroll_into_view_if_needed()
+    p.wait_for_function("""()=>[...document.querySelectorAll('.tools,.mobileTop,.floatCta,.mobilebar')].every(el=>
+        !el.checkVisibility({visibilityProperty:true}))""")
     assert p.is_visible('.footnav')!=mobile
     if mobile:
         p.click('.siteMap summary')

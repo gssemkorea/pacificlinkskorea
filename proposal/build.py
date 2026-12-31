@@ -16,6 +16,7 @@ social_urls={
     'youtube':'https://www.youtube.com/channel/UCqyw5Z_krTmpOXZLzKQATOQ',
     'blog':'https://blog.naver.com/tourtalk1',
     'instagram':'https://www.instagram.com/pacificlinks_/',
+    'band':'https://band.us/n/afaabb4egdT3g',
 }
 # Reusable tokens and source data for the branch edition
 categories=['전체','라이프 (평생형)','프리미엄 소멸형','5년 반환형','해외 리조트 멤버십','WGL 멤버십']

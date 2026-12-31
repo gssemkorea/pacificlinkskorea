@@ -369,11 +369,10 @@ body.watchingFilm .float,body.watchingFilm .mobilebar{display:none}
  .mobilebar{grid-template-columns:1.13fr 1fr 1fr;color:var(--blue)}
  .mobilebar>*{font-size:clamp(14px,3.9vw,16px);gap:5px}
  .mobilebar .callBranch{background:var(--blue);color:white}
- .showTools:not(.inGuides,.watchingFilm,.readingGallery) .mobileTop{
+ .showTools:not(.ending,.inGuides,.watchingFilm,.readingGallery) .mobileTop{
   display:flex;position:fixed;z-index:14;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));
   width:44px;height:44px;background:white;color:var(--blue);border:1px solid var(--line);box-shadow:0 4px 18px #0b375028
  }
- .ending.showTools .mobileTop{bottom:20px}
  .firstCopy h1 span{display:block}
  .firstCopy{gap:12px}
 }
@@ -419,23 +418,23 @@ body.watchingFilm .float,body.watchingFilm .mobilebar{display:none}
 @media(max-width:405px){.productActions .btn{width:100%}}
 
 /* Branch footer */
-footer{--divider:#ffffff26;background:var(--navy);padding:44px 0 32px;color:#ccdfe8;font-size:14px}
+.ending .tools{display:none}
+footer{--divider:#ffffff26;background:var(--navy);padding:28px 0 32px;color:#ccdfe8;font-size:14px}
 footer a:hover{color:white;text-decoration:underline;text-underline-offset:4px}
 footer :focus-visible{outline:2px solid var(--ice);outline-offset:3px}
-.footlogo,.footSocial,.footSocial a,.awards,.awards>div,.business,.legal>div{display:flex;align-items:center}
-.footlogo{gap:32px}
+.awards,.awards>div,.business,.legal>div{display:flex;align-items:center}
+.footlogo{display:grid;grid-template-columns:1fr 1.7fr 1fr;align-items:center;padding-bottom:28px;border-bottom:1px solid var(--divider)}
+.footlogo>a{justify-self:start}
 .footlogo img{width:194px}
-.footSocial{gap:24px;margin-left:auto}
-.footSocial a{gap:7px;min-height:40px}
-.footSocial .ic:last-child{font-size:12px;opacity:.85}
+.family{justify-self:end}
 .family>summary{border:1px solid #ffffff54;min-width:184px;padding:10px 16px;justify-content:space-between;border-radius:10px}
 .family>div{width:max(100%,182px);top:auto;bottom:110%;max-height:50dvh;overflow:auto}
 .family.dropDown>div{bottom:auto;top:110%}
 .family>div a:hover{color:var(--navy)}
 .family[open] summary .ic,.siteMap[open] summary .ic{transform:rotate(180deg)}
-.footcontact{display:grid;grid-template-columns:1.25fr 1fr 1fr;border-block:1px solid var(--divider);margin-top:27px;padding:24px 0}
-.footcontact a{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 15px;line-height:1.4}
-.footcontact a+a{border-left:1px solid var(--divider);padding-left:clamp(28px,5vw,80px)}
+.footcontact{display:grid;grid-template-columns:1fr 1fr}
+.footcontact a{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:2px 15px;line-height:1.4;min-height:44px}
+.footcontact a+a{border-left:1px solid var(--divider)}
 .footcontact .ic{grid-row:span 2;font-size:24px;color:var(--ice)}
 .footcontact b{font-size:clamp(20px,1.7vw,24px);font-variant-numeric:tabular-nums;color:white;letter-spacing:.01em}
 .siteMap{border-bottom:1px solid var(--divider)}
@@ -454,31 +453,27 @@ footer :focus-visible{outline:2px solid var(--ice);outline-offset:3px}
 @media(max-width:1100px){
  .awards{display:grid;gap:12px}
  .footnav{gap:14px}
- footer{padding-bottom:62px}
+}
+@media(max-width:1023px){
+ .footlogo{grid-template-columns:1fr auto;gap:12px;padding-bottom:0}
+ .footcontact{grid-column:1/-1;grid-row:2;border-top:1px solid var(--divider);padding:20px 0}
+ .siteMap summary{display:flex;justify-content:space-between;align-items:center;min-height:54px}
+ .footnav{grid-template-columns:repeat(3,1fr);gap:24px}
+ .footnav a{display:flex;align-items:center;min-height:40px}
 }
 @media(max-width:920px){
  .business{display:grid}
  .awards{display:flex}
- .footnav{grid-template-columns:repeat(3,1fr);gap:24px}
- .footlogo{gap:16px}
- .footSocial{gap:16px}
 }
 @media(max-width:767px){
- footer{padding:28px 0 max(62px,env(safe-area-inset-bottom))}
- .footlogo{display:grid;grid-template-columns:1fr auto;gap:12px}
+ footer{padding-bottom:max(32px,env(safe-area-inset-bottom))}
  .footlogo img{width:min(39vw,180px)}
  .family>summary{font-size:13px;min-width:0;min-height:42px;padding:7px 12px}
- .footSocial{grid-row:2;grid-column:1/-1;margin:0;gap:24px;font-size:14px}
- .footcontact{margin-top:12px;padding:20px 0;grid-template-columns:1fr 1fr;row-gap:18px}
- .footcontact a:first-child{grid-column:1/-1}
- .footcontact a{gap:2px 10px}
- .footcontact a+a{border:0;padding:0}
- .footcontact a+a .ic{font-size:16px}
- .footcontact b{font-size:22px}
- .footcontact a+a b{font-size:clamp(16px,4.6vw,20px)}
- .siteMap summary{display:flex;justify-content:space-between;align-items:center;min-height:54px}
+ .footcontact a{justify-content:start;gap:2px 10px}
+ .footcontact a+a{border:0}
+ .footcontact .ic{font-size:16px}
+ .footcontact b{font-size:clamp(16px,4.6vw,20px)}
  .footnav{grid-template-columns:1fr 1fr;padding:4px 0 20px;gap:15px}
- .footnav a{display:flex;align-items:center;min-height:40px}
  .footnav a:first-child{margin:0}
  .business{gap:20px;padding-top:20px}
  .legal>div a{padding-block:5px}
@@ -487,8 +482,8 @@ footer :focus-visible{outline:2px solid var(--ice);outline-offset:3px}
  .awards>div{gap:6px}
 }
 @media(max-width:370px){
- .footcontact a+a .ic{display:none}
- .footcontact a+a{grid-template-columns:1fr}
+ .footcontact .ic{display:none}
+ .footcontact a{grid-template-columns:1fr}
  .awards{display:grid}
 }
 
@@ -1247,19 +1242,20 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
   #galleryViewer p{margin:0;font-size:12px}
   #galleryViewer h3{font-size:17px}
 }#channels{background:linear-gradient(160deg,#f1fbff,var(--tint))}
-.channelCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.channelCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .channelCard{display:flex;flex-direction:column;background:white;border-radius:var(--r);overflow:hidden;box-shadow:0 12px 36px #02384f12;isolation:isolate}
 .channelCover{position:relative;overflow:hidden;aspect-ratio:2/1;isolation:isolate;background:var(--navy)}
 .channelScene{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;transition:transform .45s;z-index:-1}
 .channelArt{position:absolute;bottom:-24%;height:120%;right:13%}
 .channelCard.blog .channelArt{width:50%;height:auto;bottom:20%;right:11%;transform:rotate(-8deg);filter:drop-shadow(0 8px 15px #00233866)}
 .channelCover:after{position:absolute;inset:0;content:"";background:linear-gradient(35deg,#011f38b0,transparent 65%);pointer-events:none}
-.channelCopy{padding:0 25px 24px;display:flex;flex-direction:column;flex:1}
+.channelCopy{padding:0 20px 22px;display:flex;flex-direction:column;flex:1}
 .channelMark{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:16px;margin:-27px 0 16px;color:white;box-shadow:0 0 0 4px white;z-index:2}
 .channelMark svg{width:64%;height:64%;stroke-width:2}
 .youtube .channelMark{background:#e91021}
 .blog .channelMark{background:#03b95a;font:1000 28px/1 Arial,sans-serif}
 .instagram .channelMark{background:linear-gradient(40deg,#ffb134,#ef275a 42%,#843cca)}
+.band .channelMark{background:#21b54b}
 .channelCard h3{font-size:24px;letter-spacing:-.035em}
 .channelCard p{font-size:16px;color:var(--soft);line-height:1.65;margin:8px 0 25px;flex:1}
 .channelAction{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:15px;border-top:1px solid #deebef;font-size:16px;font-weight:750;color:var(--blue)}
@@ -1268,11 +1264,14 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 @media(prefers-reduced-motion:no-preference){
   .channelCard:is(:hover,:focus-visible) .channelScene{transform:scale(1.055)}
 }
-@media(max-width:950px){
+@media(max-width:1140px){
   .channelCards{gap:14px}
   .channelCopy{padding:0 17px 17px}
   .channelCard h3{font-size:21px}
   .channelCard p{font-size:15px}
+}
+@media(min-width:768px) and (max-width:1023px){
+  .channelCards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:767px){
   #channels{padding-block:44px}
@@ -1810,7 +1809,8 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 <img class="channelArt" src="proposal/media/plk-card.svg" alt="" loading="lazy" decoding="async">        </div>
         <div class="channelCopy">
           <span class="channelMark" aria-hidden="true">
-N          </span>
+N
+          </span>
           <h3>네이버 블로그</h3>
           <p>상품별 혜택과 입회 전 알아둘 내용을 자세히 읽어보세요.</p>
           <span class="channelAction">블로그 바로가기<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></span>
@@ -1826,6 +1826,19 @@ N          </span>
           <h3>인스타그램</h3>
           <p>회원과 함께한 라운드와 지사 행사를 사진과 릴스로 만나보세요.</p>
           <span class="channelAction">@pacificlinks_<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></span>
+        </div>
+      </a>
+      <a href="https://band.us/n/afaabb4egdT3g" target="_blank" rel="noopener" class="channelCard band" aria-label="네이버 밴드 바로가기 (새 창)">
+        <div class="channelCover">
+          <img class="channelScene" src="proposal/media/gallery/ac-three.jpg" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="channelCopy">
+          <span class="channelMark" aria-hidden="true">
+<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M8 4v15a8.5 8.5 0 1 0 8.5-8.5H12" style="stroke-width:5"/><circle cx="16.5" cy="19" r="2" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <h3>네이버 밴드</h3>
+          <p>퍼시픽링스(PLK) 밴드에서 멤버들과 골프 이야기를 나눠보세요.</p>
+          <span class="channelAction">밴드 초대장 보기<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></span>
         </div>
       </a>
     </div>
@@ -1858,18 +1871,13 @@ N          </span>
 <footer><div class="wrap">
   <div class="footlogo">
     <a href="#top"><img src="proposal/media/logo-white.svg" alt="퍼시픽링스 코리아"></a>
-    <div class="footSocial">
-      <a href="https://www.instagram.com/pacificlinks_/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-insta"></use></svg> @pacificlinks_ <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
-      <a href="https://blog.naver.com/tourtalk1" target="_blank" rel="noopener">지사 블로그 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+    <div class="footcontact">
+      <a href="tel:15229980"><svg class="ic" aria-hidden="true"><use href="#ic-flag"></use></svg><span>골프장 예약</span><b>1522-9980</b></a>
+      <a href="tel:15221621"><svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg><span>골프 여행</span><b>1522-1621</b></a>
     </div>
     <details class="family"><summary>패밀리 사이트 <svg class="ic" aria-hidden="true"><use href="#ic-up"></use></svg></summary>
       <div><a href="https://www.pacificlinks.co.kr" target="_blank" rel="noopener">퍼시픽링스 코리아 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://tourlinks.co.kr/" target="_blank" rel="noopener">투어링스 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener">PLK Mall <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.plklounge.com/" target="_blank" rel="noopener">PLK Lounge <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://golfmagazinekorea.com/" target="_blank" rel="noopener">골프매거진코리아 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinksthailand.com/" target="_blank" rel="noopener">퍼시픽링스 태국 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
     </details>
-  </div>
-  <div class="footcontact">
-    <a href="tel:01047342000"><svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg><span>수도권지사 강현식 지사장</span><b>010-4734-2000</b></a>
-    <a href="tel:15229980"><svg class="ic" aria-hidden="true"><use href="#ic-flag"></use></svg><span>골프장 예약</span><b>1522-9980</b></a>
-    <a href="tel:15221621"><svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg><span>골프 여행</span><b>1522-1621</b></a>
   </div>
   <details class="siteMap" open>
     <summary>전체 메뉴 <svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary>
@@ -2098,7 +2106,7 @@ if(location.hash==='#install')addEventListener('DOMContentLoaded',()=>openBox('i
 // Collapse the long sitemap on small screens, keeping contacts and policies visible.
 const footerMenu=$('footer .siteMap');
 if(footerMenu){
-  const compactFooter=matchMedia('(max-width:767px)');
+  const compactFooter=matchMedia('(max-width:1023px)');
   const sizeFooter=()=>{footerMenu.open=!compactFooter.matches};
   sizeFooter();
   compactFooter.addEventListener('change',sizeFooter);
