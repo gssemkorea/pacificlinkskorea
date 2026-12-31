@@ -84,51 +84,12 @@
  .phonePreview .frameThumb.scrolling{opacity:1;transition:none}
 }
 .product .point .ic{height:18px;width:18px;margin-top:2px;stroke-width:1.8}
-#detail{background:white;border:0;border-radius:0;width:100%;height:100dvh;max-height:100dvh;margin:0;color:var(--navy);overflow:auto;--headH:74px;--space:36px}
-#detail::backdrop{background:#fff}
-#detail .ic,.sheet .ic{stroke-width:1.75}
-.readerHead{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--line)}
-.readerHead .wrap,.readerTools,.readerLayout,.sideTitle,.guideNav button,.guideManager,.guideEnd,.segments,.planPick,.paperEnd,.specRow dt,.specRow dd,.morePrices h3{display:flex;align-items:center}
-.readerHead .wrap{height:var(--headH);gap:23px}
-.readerHead img{width:194px}
-#guideTitle{border-left:1px solid #d6dfe7;padding-left:23px;font-size:18px;line-height:1.12;letter-spacing:-.035em}
-.readerTools{margin-left:auto;gap:25px}
-.readerTools .textlink{font-size:15px;color:var(--deep);font-weight:680;gap:8px}
-.readerTools .textlink:hover,.guideEnd .textlink:hover{color:var(--blue);text-decoration:underline}
-#exitGuide{background:var(--ice);border-radius:50%}
-#exitGuide:hover{background:#daeaf9}
-.readerLayout{align-items:flex-start;gap:clamp(32px,4vw,64px);padding:var(--space) 0 60px}
-.sideGuide{flex:0 0 235px;position:sticky;top:calc(var(--headH) + var(--space));max-height:calc(100dvh - var(--headH) - var(--space) - 8px);overflow:auto;scrollbar-width:thin;padding:2px 4px 14px}
-.sideTitle{justify-content:space-between;font-size:22px;font-weight:790;letter-spacing:-.04em;padding:2px 6px 13px;border-bottom:2px solid var(--navy)}
-.sideTitle small{font-size:15px;letter-spacing:0;color:var(--blue)}
-.guideNav{display:grid;gap:2px;margin:12px 0}
-.guideNav button{font-size:16px;font-weight:650;gap:15px;padding:0 14px;border-radius:12px;min-height:47px;letter-spacing:-.024em;text-align:left}
-.guideNav button span{font-size:13px;font-weight:600;color:#677b90;font-variant-numeric:tabular-nums}
-.guideNav button:hover,.sideCompare:hover,button.rate:hover{background:var(--tint);color:var(--blue)}
-.guideNav button[aria-current=true]{background:var(--blue);color:white;font-weight:740}
-.guideNav button[aria-current=true] span{color:#daedff}
-.guideNav button .ic{margin-left:auto;display:none;width:17px}
-.guideNav button[aria-current=true] .ic{display:inline-block}
-.sideCompare{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:650;border:1px solid #cfdfea;color:var(--deep);border-radius:12px;width:100%;padding:11px}
-.guideManager{border-top:1px solid var(--line);margin:24px 0 16px;padding-top:19px;gap:14px;line-height:1.47}
-.guideManager img{width:63px;height:63px;object-fit:cover;object-position:50% 12%;border-radius:50%;background:var(--ice)}
-.guideManager div{display:grid}
-.guideManager small{color:var(--soft);font-size:13px}
-.guideManager b{font-size:17px}
-.guideManager a{color:var(--blue);font-size:16px;font-weight:730;font-variant-numeric:tabular-nums}
-.sideGuide .btn{width:100%;font-size:16px;box-shadow:none}
-.guideMain{min-width:0;flex:1}
-#paper,.miniPick,.mobileAsk{display:none}
-.planPick{padding:21px 0;gap:16px}
-.planPick>strong{font-size:16px}
-.planPick>b{color:var(--deep)}
-.segments{border-radius:100px;background:var(--ice);padding:4px}
-.segments button{padding:9px 22px;border-radius:50px;color:#485c70;font-weight:670;font-size:15px;line-height:1.45}
-.segments button:hover{color:var(--blue)}
-.segments [aria-pressed=true],.segments [aria-pressed=true]:hover{background:var(--blue);color:white;box-shadow:0 2px 6px #00387624}
-.planPick small,.morePrices h3 small{font-weight:520;margin-left:auto;color:var(--soft);font-size:14px;letter-spacing:-.012em}
-.planPick select{max-width:232px;cursor:pointer;min-height:44px;padding:8px 15px;border-color:#a1b7c9;font-weight:670;color:var(--blue)}
+/* Shared print tables and the optional price comparison inside the card. */
+#paper{display:none}
+.paperEnd,.morePrices h3{display:flex;align-items:center}
+.rate,.specRow,.amount{font-variant-numeric:tabular-nums}
 #planStatus,.inlineStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.morePrices h3 small{font-size:14px;margin-left:auto;font-weight:520}
 .morePrices,.guideNotes{margin-top:32px}
 .morePrices h3,.guideNotes h3{margin-bottom:13px;font-size:19px}
 .rateTable{border:1px solid #d7e4ee;border-radius:14px;overflow:hidden}
@@ -149,84 +110,125 @@
 .guideNotes li::marker{color:var(--sky)}
 .sourceLink{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:650;color:var(--blue);margin:14px 0}
 .sourceLink:hover{text-decoration:underline}
-.guideEnd{justify-content:space-between;margin-top:20px;border-top:1px solid var(--line);padding-top:28px}
-@media screen and (max-height:835px) and (min-width:941px){
- #detail{--space:24px;--headH:65px}
- .guideNav button{min-height:41px}
- .guideManager{margin:15px 0 12px;padding-top:12px}
- .planPick{padding:16px 0}
-}
-@media screen and (max-width:1100px){
- .sideGuide{flex-basis:209px}
- .readerLayout{gap:26px}
- .guideNav button{font-size:15px;gap:10px}
-}
-@media screen and (max-width:940px),screen and (max-height:650px){
- #detail{--space:0px;--headH:63px}
- .sideGuide{display:none}
- .mobileAsk{position:sticky;bottom:0;display:flex;align-items:center;justify-content:center;gap:10px;z-index:3;background:#fff;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:0 -6px 21px #0b2d5108}
- .mobileAsk .btn{font-size:16px;min-height:48px}
- .miniPick{display:flex;align-items:center;gap:15px;padding:13px 0}
- .miniPick select{cursor:pointer;min-height:45px;border-color:#c8d9e7;padding:8px 12px;font-weight:700;max-width:270px;flex:1}
- .miniPick button{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:15px;font-weight:670;color:var(--blue)}
- .readerLayout{padding-bottom:28px}
- .guideEnd{font-size:15px}
- .readerHead img{width:160px}
- .readerTools{gap:16px}
- .readerHead .wrap{gap:14px}
- #guideTitle{padding-left:14px;font-size:16px}
- .wideText{display:none}
-}
-@media screen and (max-width:700px){
- #detail{--headH:56px}
- #detail .wrap{width:calc(100% - 36px)}
- #guideTitle,.readerTools .textlink .ic,.miniPick label{display:none}
- .readerHead img{width:141px}
- .readerTools{gap:15px}
- .readerTools .textlink{font-size:14px}
- #exitGuide{height:33px;width:33px;font-size:17px}
- .miniPick{padding:11px 0}
- .miniPick select{max-width:246px;font-size:16px;min-height:43px;border-radius:10px}
- .planPick{gap:9px;flex-wrap:wrap;padding:16px 0 12px;justify-content:space-between}
- .planPick strong,.planPick>b{font-size:15px}
- .planPick small{flex-basis:100%;font-size:13px;text-align:right}
- .planPick select{max-width:210px}
- .segments{padding:3px}
- .segments button{font-size:14px;padding:9px 15px}
- .morePrices,.guideNotes{margin-top:25px}
- .morePrices h3{font-size:17px}
+
+@media(max-width:700px){
  .rate{grid-template-columns:40% 1fr;gap:4px}
  .rate,.rateRow>span{font-size:15px;padding:12px 10px}
  .rate small{grid-column:span 2;font-size:14px}
  .rateRow>span,.rateRow .rate{padding:11px 3px;font-size:14px}
- .guideNotes{font-size:14px}
- .mobileAsk .btn{padding:10px 6px;font-size:15px}
- .mobileAsk .btn.primary{flex:1;box-shadow:none}
- .mobileAsk .btn.outline{width:36%}
 }
-@media screen and (max-width:385px){
- #detail .wrap{width:calc(100% - 28px)}
- .readerHead img{width:118px}
- .readerTools{gap:10px}
- .readerTools .textlink{font-size:13px}
- .segments button{padding-inline:10px}
- .rateRow .rate{font-size:13px}
- .mobileAsk{padding-inline:13px}
- .planPick select{max-width:196px}
+#detail{padding:0;margin:auto;width:min(710px,94vw);max-width:none;max-height:94dvh;background:transparent;border:0;border-radius:var(--r);box-shadow:0 24px 80px #02122266;overflow:hidden}
+#detail::backdrop{background:#021826a6;backdrop-filter:blur(4px)}
+#detail .clubCard{display:flex;flex-direction:column;max-height:94dvh;padding:0;--pad:5cqw;--row:clamp(8px,1.8cqw,13px);--badge:clamp(35px,5.8cqw,44px)}
+#detail .clubCard:before{z-index:6}
+#detail .clubCard:after{width:65cqw;height:min(84%,110cqw);background-size:110cqw 110cqw;mask-size:110cqw 110cqw}
+#detail .cardScroll{padding-inline:var(--pad);overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#ffffff66 transparent;overscroll-behavior:contain;scroll-padding-top:78px;outline-offset:-12px}
+#detail .cardTools{position:absolute;top:0;inset-inline:0;z-index:5;display:flex;align-items:center;gap:8px;padding:clamp(15px,3.1cqw,22px) var(--pad) 10px;pointer-events:none}
+#detail .scrolledCard .cardTools{background:linear-gradient(var(--base) 87%,transparent)}
+#detail .clubBrand{width:clamp(110px,23cqw,164px);height:auto;margin:0 auto 0 0}
+#detail .cardTools .sq{pointer-events:auto;border:1px solid #ffffff69;background:#081e29a8;color:#fff;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;backdrop-filter:blur(7px);font-size:18px}
+#detail .cardTools .sq:hover{background:var(--metal);color:var(--floor)}
+#backToChoice{pointer-events:auto;display:flex;gap:8px;align-items:center;min-width:0;margin-right:auto;font-size:17px;font-weight:730;min-height:40px}
+#backToChoice span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#backToChoice .ic{flex:none;color:var(--metal)}
+#detail .cardTools:has(#backToChoice:not([hidden])) .clubBrand{display:none}
+#detail #exitGuide{background:#081e29d9}
+#detail #exitGuide:hover{background:white;color:var(--floor)}
+#detail .guideCover{padding:clamp(72px,10.6cqw,80px) 0 3.6cqw}
+#detail .clubCopy{width:56cqw}
+#detail .cardSelector{display:flex;align-items:center;gap:10px;position:relative;width:fit-content;max-width:100%;cursor:pointer}
+#detail .cardSelector h2{font-size:clamp(25px,6cqw,43px);max-width:none}
+#detail .cardSelector>.ic{border-radius:50%;font-size:25px;padding:4px;border:1px solid #ffffff8c;color:white;flex:none}
+#detail .cardSelector:is(:hover,:has([aria-expanded=true]),:has(:focus-visible))>.ic{color:var(--floor);background:var(--metal);border-color:var(--metal)}
+#detail .cardSelector:has(:focus-visible)>.ic{box-shadow:0 0 0 3px var(--floor),0 0 0 5px var(--metal)}
+#detail .cardSelector:has([aria-expanded=true])>.ic{transform:rotate(180deg)}
+#detail .inlineSelect:has([aria-expanded=true])>.ic{transform:translateY(-50%) rotate(180deg)}
+#detail .inlineSelect:has(:focus-visible) select{box-shadow:0 0 0 3px var(--metal)}
+#detail .cardSelector select{position:absolute;inset:0;height:100%;width:100%;min-height:0;opacity:0;cursor:pointer;font-size:17px}
+#detail :is(a,button,summary):focus-visible{outline:2px solid white;outline-offset:3px}
+#detail button.cardTrigger{position:absolute;inset:0;width:100%;height:100%;z-index:1;border:0;background:none;outline:none}
+#detail select[aria-hidden=true]{pointer-events:none}
+#cardOptions{
+ position:absolute;left:var(--pad);z-index:7;width:min(325px,90cqw);padding:8px;
+ display:grid;grid-template-columns:1fr;gap:4px;overflow:auto;overscroll-behavior:contain;
+ background:linear-gradient(135deg,var(--base),var(--floor));color:white;
+ border:1px solid var(--border);border-radius:18px;box-shadow:0 14px 40px #0007,0 2px 8px #0003;
+ scrollbar-width:thin;scrollbar-color:var(--border) transparent
 }
-
-#detail{scroll-padding:calc(var(--headH) + 14px) 0 97px}
-.readerHead img,.plkArt{height:auto}
-#heroSlot:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:var(--r)}
-#detail .rate:focus-visible,#detail .guideNav button:focus-visible{outline-offset:-3px}
-#detail [aria-current=true]:focus-visible,#detail .segments [aria-pressed=true]:focus-visible{outline:2px solid white;outline-offset:-4px}
-#detail .rate,.specRow,.amount,.sheet .rate{font-variant-numeric:tabular-nums}
-#detail .miniPick button,#detail .readerTools .textlink{min-height:44px}
-#detail .miniPick button:hover,.guideManager a:hover{text-decoration:underline}
-#detail .readerTools .sq{position:relative}
-#detail .readerTools .sq:after{content:'';position:absolute;inset:-5px 0 -5px -5px}
-@media screen and (max-width:700px){#detail .readerTools{gap:10px}#detail .readerTools .textlink{min-width:40px}}
-@media (prefers-reduced-motion:reduce){#detail *{transition:none}}
-
-.readerHead:focus-visible{outline:1px solid var(--line);outline-offset:-1px}
-.readerHead:focus-within{border-bottom-color:#c4daf0}
+#cardOptions[hidden]{display:none}
+#cardOptions.paired{grid-template-columns:repeat(2,1fr);width:min(464px,90cqw)}
+#cardOptions [role=option]{
+ display:flex;align-items:center;justify-content:space-between;gap:5px;
+ min-height:48px;padding:9px 14px;font-size:17px;font-weight:650;line-height:1.4;
+ cursor:pointer;border-radius:11px;letter-spacing:-.025em;word-break:keep-all
+}
+#cardOptions [role=option]:is(:hover,.active){background:#ffffff1c}
+#cardOptions [role=option][aria-selected=true]{color:var(--floor);background:linear-gradient(115deg,#fff4d9,var(--metal));font-weight:800}
+#cardOptions .ic{flex:none;font-size:19px}
+@container(max-width:460px){
+ #cardOptions.paired{grid-template-columns:1fr}
+}
+@media(forced-colors:active){
+ #detail button.cardTrigger:focus-visible,#cardOptions .active{outline:2px solid Highlight}
+}
+#detail .clubSummary{margin-block:7px 15px}
+#detail .inlinePick{width:max-content;max-width:100%;gap:13px;font-size:17px}
+#detail .inlineSelect{flex:auto;min-width:0}
+#detail .inlineSelect select{width:auto;min-width:145px;max-width:100%;padding-inline:30px;font-size:17px}
+#detail .clubFoot{padding:16px 0;font-size:15px;flex-direction:row}
+#detail .cardExtras{margin-bottom:14px;color:#f4f7fc}
+#detail .cardExtras summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;font-size:16px;font-weight:650;min-height:44px;border-top:1px solid var(--border)}
+#detail .cardExtras summary::-webkit-details-marker{display:none}
+#detail .cardExtras[open] summary .ic{transform:rotate(180deg)}
+#detail .cardExtras h3{margin:0 0 10px;color:var(--metal);display:flex;align-items:center}
+#detail .cardExtras :is(.morePrices,.guideNotes){color:white;margin:12px 0 18px}
+#detail .cardExtras .rateTable{border-color:var(--border)}
+#detail .cardExtras .rate{color:white;background:transparent;font-variant-numeric:tabular-nums}
+#detail .cardExtras .rate small{color:inherit}
+#detail .cardExtras .rate:is(:hover,.chosen){color:var(--floor);background:var(--metal)}
+#detail .cardExtras .rateRow+.rateRow,#detail .cardExtras .rateTable>.rate+.rate{border-color:var(--border)}
+#detail .cardExtras .rateLabels{color:white;background:#ffffff1f}
+#detail .inlineActions{flex:none;position:relative;z-index:3;padding:14px var(--pad) max(23px,3.6cqw);border-top:1px solid var(--border);background:var(--floor);gap:12px}
+#detail .moreBelow .inlineActions:before{content:"";position:absolute;inset:auto 0 100%;height:21px;background:linear-gradient(transparent,var(--floor));pointer-events:none}
+#detail .inlineActions>*{font-size:17px;min-height:48px;line-height:1.3;white-space:nowrap}
+#detail :is(#guideSource,#guidePage){margin-right:auto;font-size:15px;color:white}
+.inlineGuide .inlineActions a[data-product-link]{color:var(--metal);font-weight:750}
+.inlineGuide .inlineContact{width:39%}
+@container(max-width:355px){
+ .inlineGuide .inlineActions a{font-size:14px}
+ .inlineGuide .inlineActions a[data-product-link] .ic{display:none}
+}
+#detail .inlineActions .cardAlt{color:var(--metal);border:1px solid var(--metal);border-radius:28px;font-weight:720;min-width:125px;padding-inline:15px;text-decoration:none}
+#detail .cardAlt:hover{background:#ffffff14}
+#detail .inlineContact{width:30%;font-weight:800}
+#detail .rate:focus-visible{outline-offset:-3px}
+@container(max-width:580px){
+ #detail .clubCard{--pad:4.8cqw;--row:10px;--badge:34px}
+ #detail .cardTools{gap:6px}
+ #detail .cardTools .sq{width:36px;height:36px;font-size:16px}
+ #backToChoice{font-size:15px}
+ #detail .clubCard[data-club="premium-expire"] .inlinePick{width:57cqw}
+ #detail .clubCard[data-club="premium-expire"] .inlinePick>span{display:none}
+ #detail .guideCover{padding-top:62px;--photo-height:100%}
+ #detail .clubCopy{width:75cqw}
+ #detail .cardSelector h2{font-size:7.1cqw}
+ #detail .cardSelector>.ic{font-size:21px}
+ #detail .clubSummary{margin-block:6px 10px}
+ #detail .inlinePick{width:51cqw;gap:6px;font-size:15px}
+ #detail .inlineSelect select{width:100%;min-width:0;font-size:16px;padding-inline:17px;letter-spacing:-.045em}
+ #detail .inlineActions{gap:8px;flex-wrap:wrap;padding:10px var(--pad) 17px}
+ #detail .inlineActions>*{font-size:15px;min-height:44px}
+ #detail .inlineActions .cardAlt{min-width:0;padding-inline:12px}
+ #detail :is(#guideSource,#guidePage){font-size:14px}
+ #detail .clubFoot{font-size:14px}
+}
+@container(max-width:435px){
+ #detail .inlineActions .cardAlt,#detail .inlineActions .inlineContact{flex:1}
+ #detail :is(#guideSource,#guidePage){font-size:13px}
+ #detail .inlineActions .ic{display:none}
+ #detail .inlineActions .cardAlt{padding-inline:7px}
+}
+@container(max-width:355px){
+ #detail .inlineActions :is(#guideSource,#guidePage){width:100%;min-height:26px}
+ #detail .inlineActions{gap:4px 8px}
+}

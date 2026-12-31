@@ -173,6 +173,11 @@ body.watchingFilm .float,body.watchingFilm .mobilebar{display:none}
 .product .outline{background:transparent;color:var(--accent);border-color:currentColor}
 .product .outline:hover{background:var(--accent);color:var(--surface);border-color:var(--accent)}
 .product button:focus-visible{outline-color:var(--accent)}
+.product .quickView{font:inherit;letter-spacing:inherit;text-align:inherit}
+.product .quickView:after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.product .quickView:focus-visible:after{outline:3px solid var(--accent);outline-offset:-4px}
+.productBtns>*{position:relative;z-index:1;min-height:42px}
+.productBtns a:hover{text-decoration:underline;text-underline-offset:4px}
 .product:hover{border-color:var(--accent);box-shadow:0 12px 28px #102b4624}
 @media(min-width:580px){
  .product .amount{background:var(--price);box-shadow:inset 0 0 0 1px var(--edge);color:var(--title)}
@@ -325,6 +330,24 @@ body.watchingFilm .float,body.watchingFilm .mobilebar{display:none}
   footer .footlogo>div{flex-wrap:wrap;gap:14px}
   footer .footlogo .family{flex-basis:100%}
 }
+#install{width:min(94%,610px);max-height:90dvh}
+#install h3{font-size:24px;letter-spacing:-.04em;margin:7px 0}
+#install p:not(.tag){color:var(--soft);line-height:1.65}
+.storeGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 16px}
+.storeGrid a{border-radius:18px;border:1px solid var(--line);background:#f3fbff;display:grid;gap:12px;justify-items:center;padding:20px 12px 12px}
+.storeGrid a:hover{border-color:var(--blue)}
+.storeGrid b{font-size:19px}
+.storeGrid img{width:152px;height:auto;border-radius:8px;image-rendering:pixelated}
+.storeGrid span{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:720;font-size:16px;line-height:1.3;background:var(--blue);color:white;border-radius:40px;width:100%;min-height:47px}
+.qrHelp{font-size:15px;text-align:center}
+@media(max-width:620px){
+ .storeGrid{grid-template-columns:1fr;gap:12px;margin-bottom:0}
+ .storeGrid img,.qrHelp{display:none}
+ .storeGrid a{display:flex;align-items:center;justify-content:space-between;padding:14px}
+ .storeGrid b{font-size:16px}
+ .storeGrid span{width:54%;font-size:14px}
+ #install h3{font-size:21px}
+}
 
 /* Same palette, typography, icon family and controls as the main page */
 .inlineGuides,.frameThumb{display:none}
@@ -412,51 +435,12 @@ body.watchingFilm .float,body.watchingFilm .mobilebar{display:none}
  .phonePreview .frameThumb.scrolling{opacity:1;transition:none}
 }
 .product .point .ic{height:18px;width:18px;margin-top:2px;stroke-width:1.8}
-#detail{background:white;border:0;border-radius:0;width:100%;height:100dvh;max-height:100dvh;margin:0;color:var(--navy);overflow:auto;--headH:74px;--space:36px}
-#detail::backdrop{background:#fff}
-#detail .ic,.sheet .ic{stroke-width:1.75}
-.readerHead{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--line)}
-.readerHead .wrap,.readerTools,.readerLayout,.sideTitle,.guideNav button,.guideManager,.guideEnd,.segments,.planPick,.paperEnd,.specRow dt,.specRow dd,.morePrices h3{display:flex;align-items:center}
-.readerHead .wrap{height:var(--headH);gap:23px}
-.readerHead img{width:194px}
-#guideTitle{border-left:1px solid #d6dfe7;padding-left:23px;font-size:18px;line-height:1.12;letter-spacing:-.035em}
-.readerTools{margin-left:auto;gap:25px}
-.readerTools .textlink{font-size:15px;color:var(--deep);font-weight:680;gap:8px}
-.readerTools .textlink:hover,.guideEnd .textlink:hover{color:var(--blue);text-decoration:underline}
-#exitGuide{background:var(--ice);border-radius:50%}
-#exitGuide:hover{background:#daeaf9}
-.readerLayout{align-items:flex-start;gap:clamp(32px,4vw,64px);padding:var(--space) 0 60px}
-.sideGuide{flex:0 0 235px;position:sticky;top:calc(var(--headH) + var(--space));max-height:calc(100dvh - var(--headH) - var(--space) - 8px);overflow:auto;scrollbar-width:thin;padding:2px 4px 14px}
-.sideTitle{justify-content:space-between;font-size:22px;font-weight:790;letter-spacing:-.04em;padding:2px 6px 13px;border-bottom:2px solid var(--navy)}
-.sideTitle small{font-size:15px;letter-spacing:0;color:var(--blue)}
-.guideNav{display:grid;gap:2px;margin:12px 0}
-.guideNav button{font-size:16px;font-weight:650;gap:15px;padding:0 14px;border-radius:12px;min-height:47px;letter-spacing:-.024em;text-align:left}
-.guideNav button span{font-size:13px;font-weight:600;color:#677b90;font-variant-numeric:tabular-nums}
-.guideNav button:hover,.sideCompare:hover,button.rate:hover{background:var(--tint);color:var(--blue)}
-.guideNav button[aria-current=true]{background:var(--blue);color:white;font-weight:740}
-.guideNav button[aria-current=true] span{color:#daedff}
-.guideNav button .ic{margin-left:auto;display:none;width:17px}
-.guideNav button[aria-current=true] .ic{display:inline-block}
-.sideCompare{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:650;border:1px solid #cfdfea;color:var(--deep);border-radius:12px;width:100%;padding:11px}
-.guideManager{border-top:1px solid var(--line);margin:24px 0 16px;padding-top:19px;gap:14px;line-height:1.47}
-.guideManager img{width:63px;height:63px;object-fit:cover;object-position:50% 12%;border-radius:50%;background:var(--ice)}
-.guideManager div{display:grid}
-.guideManager small{color:var(--soft);font-size:13px}
-.guideManager b{font-size:17px}
-.guideManager a{color:var(--blue);font-size:16px;font-weight:730;font-variant-numeric:tabular-nums}
-.sideGuide .btn{width:100%;font-size:16px;box-shadow:none}
-.guideMain{min-width:0;flex:1}
-#paper,.miniPick,.mobileAsk{display:none}
-.planPick{padding:21px 0;gap:16px}
-.planPick>strong{font-size:16px}
-.planPick>b{color:var(--deep)}
-.segments{border-radius:100px;background:var(--ice);padding:4px}
-.segments button{padding:9px 22px;border-radius:50px;color:#485c70;font-weight:670;font-size:15px;line-height:1.45}
-.segments button:hover{color:var(--blue)}
-.segments [aria-pressed=true],.segments [aria-pressed=true]:hover{background:var(--blue);color:white;box-shadow:0 2px 6px #00387624}
-.planPick small,.morePrices h3 small{font-weight:520;margin-left:auto;color:var(--soft);font-size:14px;letter-spacing:-.012em}
-.planPick select{max-width:232px;cursor:pointer;min-height:44px;padding:8px 15px;border-color:#a1b7c9;font-weight:670;color:var(--blue)}
+/* Shared print tables and the optional price comparison inside the card. */
+#paper{display:none}
+.paperEnd,.morePrices h3{display:flex;align-items:center}
+.rate,.specRow,.amount{font-variant-numeric:tabular-nums}
 #planStatus,.inlineStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.morePrices h3 small{font-size:14px;margin-left:auto;font-weight:520}
 .morePrices,.guideNotes{margin-top:32px}
 .morePrices h3,.guideNotes h3{margin-bottom:13px;font-size:19px}
 .rateTable{border:1px solid #d7e4ee;border-radius:14px;overflow:hidden}
@@ -477,94 +461,135 @@ body.watchingFilm .float,body.watchingFilm .mobilebar{display:none}
 .guideNotes li::marker{color:var(--sky)}
 .sourceLink{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:650;color:var(--blue);margin:14px 0}
 .sourceLink:hover{text-decoration:underline}
-.guideEnd{justify-content:space-between;margin-top:20px;border-top:1px solid var(--line);padding-top:28px}
-@media screen and (max-height:835px) and (min-width:941px){
- #detail{--space:24px;--headH:65px}
- .guideNav button{min-height:41px}
- .guideManager{margin:15px 0 12px;padding-top:12px}
- .planPick{padding:16px 0}
-}
-@media screen and (max-width:1100px){
- .sideGuide{flex-basis:209px}
- .readerLayout{gap:26px}
- .guideNav button{font-size:15px;gap:10px}
-}
-@media screen and (max-width:940px),screen and (max-height:650px){
- #detail{--space:0px;--headH:63px}
- .sideGuide{display:none}
- .mobileAsk{position:sticky;bottom:0;display:flex;align-items:center;justify-content:center;gap:10px;z-index:3;background:#fff;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:0 -6px 21px #0b2d5108}
- .mobileAsk .btn{font-size:16px;min-height:48px}
- .miniPick{display:flex;align-items:center;gap:15px;padding:13px 0}
- .miniPick select{cursor:pointer;min-height:45px;border-color:#c8d9e7;padding:8px 12px;font-weight:700;max-width:270px;flex:1}
- .miniPick button{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:15px;font-weight:670;color:var(--blue)}
- .readerLayout{padding-bottom:28px}
- .guideEnd{font-size:15px}
- .readerHead img{width:160px}
- .readerTools{gap:16px}
- .readerHead .wrap{gap:14px}
- #guideTitle{padding-left:14px;font-size:16px}
- .wideText{display:none}
-}
-@media screen and (max-width:700px){
- #detail{--headH:56px}
- #detail .wrap{width:calc(100% - 36px)}
- #guideTitle,.readerTools .textlink .ic,.miniPick label{display:none}
- .readerHead img{width:141px}
- .readerTools{gap:15px}
- .readerTools .textlink{font-size:14px}
- #exitGuide{height:33px;width:33px;font-size:17px}
- .miniPick{padding:11px 0}
- .miniPick select{max-width:246px;font-size:16px;min-height:43px;border-radius:10px}
- .planPick{gap:9px;flex-wrap:wrap;padding:16px 0 12px;justify-content:space-between}
- .planPick strong,.planPick>b{font-size:15px}
- .planPick small{flex-basis:100%;font-size:13px;text-align:right}
- .planPick select{max-width:210px}
- .segments{padding:3px}
- .segments button{font-size:14px;padding:9px 15px}
- .morePrices,.guideNotes{margin-top:25px}
- .morePrices h3{font-size:17px}
+
+@media(max-width:700px){
  .rate{grid-template-columns:40% 1fr;gap:4px}
  .rate,.rateRow>span{font-size:15px;padding:12px 10px}
  .rate small{grid-column:span 2;font-size:14px}
  .rateRow>span,.rateRow .rate{padding:11px 3px;font-size:14px}
- .guideNotes{font-size:14px}
- .mobileAsk .btn{padding:10px 6px;font-size:15px}
- .mobileAsk .btn.primary{flex:1;box-shadow:none}
- .mobileAsk .btn.outline{width:36%}
 }
-@media screen and (max-width:385px){
- #detail .wrap{width:calc(100% - 28px)}
- .readerHead img{width:118px}
- .readerTools{gap:10px}
- .readerTools .textlink{font-size:13px}
- .segments button{padding-inline:10px}
- .rateRow .rate{font-size:13px}
- .mobileAsk{padding-inline:13px}
- .planPick select{max-width:196px}
+#detail{padding:0;margin:auto;width:min(710px,94vw);max-width:none;max-height:94dvh;background:transparent;border:0;border-radius:var(--r);box-shadow:0 24px 80px #02122266;overflow:hidden}
+#detail::backdrop{background:#021826a6;backdrop-filter:blur(4px)}
+#detail .clubCard{display:flex;flex-direction:column;max-height:94dvh;padding:0;--pad:5cqw;--row:clamp(8px,1.8cqw,13px);--badge:clamp(35px,5.8cqw,44px)}
+#detail .clubCard:before{z-index:6}
+#detail .clubCard:after{width:65cqw;height:min(84%,110cqw);background-size:110cqw 110cqw;mask-size:110cqw 110cqw}
+#detail .cardScroll{padding-inline:var(--pad);overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#ffffff66 transparent;overscroll-behavior:contain;scroll-padding-top:78px;outline-offset:-12px}
+#detail .cardTools{position:absolute;top:0;inset-inline:0;z-index:5;display:flex;align-items:center;gap:8px;padding:clamp(15px,3.1cqw,22px) var(--pad) 10px;pointer-events:none}
+#detail .scrolledCard .cardTools{background:linear-gradient(var(--base) 87%,transparent)}
+#detail .clubBrand{width:clamp(110px,23cqw,164px);height:auto;margin:0 auto 0 0}
+#detail .cardTools .sq{pointer-events:auto;border:1px solid #ffffff69;background:#081e29a8;color:#fff;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;backdrop-filter:blur(7px);font-size:18px}
+#detail .cardTools .sq:hover{background:var(--metal);color:var(--floor)}
+#backToChoice{pointer-events:auto;display:flex;gap:8px;align-items:center;min-width:0;margin-right:auto;font-size:17px;font-weight:730;min-height:40px}
+#backToChoice span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#backToChoice .ic{flex:none;color:var(--metal)}
+#detail .cardTools:has(#backToChoice:not([hidden])) .clubBrand{display:none}
+#detail #exitGuide{background:#081e29d9}
+#detail #exitGuide:hover{background:white;color:var(--floor)}
+#detail .guideCover{padding:clamp(72px,10.6cqw,80px) 0 3.6cqw}
+#detail .clubCopy{width:56cqw}
+#detail .cardSelector{display:flex;align-items:center;gap:10px;position:relative;width:fit-content;max-width:100%;cursor:pointer}
+#detail .cardSelector h2{font-size:clamp(25px,6cqw,43px);max-width:none}
+#detail .cardSelector>.ic{border-radius:50%;font-size:25px;padding:4px;border:1px solid #ffffff8c;color:white;flex:none}
+#detail .cardSelector:is(:hover,:has([aria-expanded=true]),:has(:focus-visible))>.ic{color:var(--floor);background:var(--metal);border-color:var(--metal)}
+#detail .cardSelector:has(:focus-visible)>.ic{box-shadow:0 0 0 3px var(--floor),0 0 0 5px var(--metal)}
+#detail .cardSelector:has([aria-expanded=true])>.ic{transform:rotate(180deg)}
+#detail .inlineSelect:has([aria-expanded=true])>.ic{transform:translateY(-50%) rotate(180deg)}
+#detail .inlineSelect:has(:focus-visible) select{box-shadow:0 0 0 3px var(--metal)}
+#detail .cardSelector select{position:absolute;inset:0;height:100%;width:100%;min-height:0;opacity:0;cursor:pointer;font-size:17px}
+#detail :is(a,button,summary):focus-visible{outline:2px solid white;outline-offset:3px}
+#detail button.cardTrigger{position:absolute;inset:0;width:100%;height:100%;z-index:1;border:0;background:none;outline:none}
+#detail select[aria-hidden=true]{pointer-events:none}
+#cardOptions{
+ position:absolute;left:var(--pad);z-index:7;width:min(325px,90cqw);padding:8px;
+ display:grid;grid-template-columns:1fr;gap:4px;overflow:auto;overscroll-behavior:contain;
+ background:linear-gradient(135deg,var(--base),var(--floor));color:white;
+ border:1px solid var(--border);border-radius:18px;box-shadow:0 14px 40px #0007,0 2px 8px #0003;
+ scrollbar-width:thin;scrollbar-color:var(--border) transparent
 }
-
-#detail{scroll-padding:calc(var(--headH) + 14px) 0 97px}
-.readerHead img,.plkArt{height:auto}
-#heroSlot:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:var(--r)}
-#detail .rate:focus-visible,#detail .guideNav button:focus-visible{outline-offset:-3px}
-#detail [aria-current=true]:focus-visible,#detail .segments [aria-pressed=true]:focus-visible{outline:2px solid white;outline-offset:-4px}
-#detail .rate,.specRow,.amount,.sheet .rate{font-variant-numeric:tabular-nums}
-#detail .miniPick button,#detail .readerTools .textlink{min-height:44px}
-#detail .miniPick button:hover,.guideManager a:hover{text-decoration:underline}
-#detail .readerTools .sq{position:relative}
-#detail .readerTools .sq:after{content:'';position:absolute;inset:-5px 0 -5px -5px}
-@media screen and (max-width:700px){#detail .readerTools{gap:10px}#detail .readerTools .textlink{min-width:40px}}
-@media (prefers-reduced-motion:reduce){#detail *{transition:none}}
-
-.readerHead:focus-visible{outline:1px solid var(--line);outline-offset:-1px}
-.readerHead:focus-within{border-bottom-color:#c4daf0}
+#cardOptions[hidden]{display:none}
+#cardOptions.paired{grid-template-columns:repeat(2,1fr);width:min(464px,90cqw)}
+#cardOptions [role=option]{
+ display:flex;align-items:center;justify-content:space-between;gap:5px;
+ min-height:48px;padding:9px 14px;font-size:17px;font-weight:650;line-height:1.4;
+ cursor:pointer;border-radius:11px;letter-spacing:-.025em;word-break:keep-all
+}
+#cardOptions [role=option]:is(:hover,.active){background:#ffffff1c}
+#cardOptions [role=option][aria-selected=true]{color:var(--floor);background:linear-gradient(115deg,#fff4d9,var(--metal));font-weight:800}
+#cardOptions .ic{flex:none;font-size:19px}
+@container(max-width:460px){
+ #cardOptions.paired{grid-template-columns:1fr}
+}
+@media(forced-colors:active){
+ #detail button.cardTrigger:focus-visible,#cardOptions .active{outline:2px solid Highlight}
+}
+#detail .clubSummary{margin-block:7px 15px}
+#detail .inlinePick{width:max-content;max-width:100%;gap:13px;font-size:17px}
+#detail .inlineSelect{flex:auto;min-width:0}
+#detail .inlineSelect select{width:auto;min-width:145px;max-width:100%;padding-inline:30px;font-size:17px}
+#detail .clubFoot{padding:16px 0;font-size:15px;flex-direction:row}
+#detail .cardExtras{margin-bottom:14px;color:#f4f7fc}
+#detail .cardExtras summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;font-size:16px;font-weight:650;min-height:44px;border-top:1px solid var(--border)}
+#detail .cardExtras summary::-webkit-details-marker{display:none}
+#detail .cardExtras[open] summary .ic{transform:rotate(180deg)}
+#detail .cardExtras h3{margin:0 0 10px;color:var(--metal);display:flex;align-items:center}
+#detail .cardExtras :is(.morePrices,.guideNotes){color:white;margin:12px 0 18px}
+#detail .cardExtras .rateTable{border-color:var(--border)}
+#detail .cardExtras .rate{color:white;background:transparent;font-variant-numeric:tabular-nums}
+#detail .cardExtras .rate small{color:inherit}
+#detail .cardExtras .rate:is(:hover,.chosen){color:var(--floor);background:var(--metal)}
+#detail .cardExtras .rateRow+.rateRow,#detail .cardExtras .rateTable>.rate+.rate{border-color:var(--border)}
+#detail .cardExtras .rateLabels{color:white;background:#ffffff1f}
+#detail .inlineActions{flex:none;position:relative;z-index:3;padding:14px var(--pad) max(23px,3.6cqw);border-top:1px solid var(--border);background:var(--floor);gap:12px}
+#detail .moreBelow .inlineActions:before{content:"";position:absolute;inset:auto 0 100%;height:21px;background:linear-gradient(transparent,var(--floor));pointer-events:none}
+#detail .inlineActions>*{font-size:17px;min-height:48px;line-height:1.3;white-space:nowrap}
+#detail :is(#guideSource,#guidePage){margin-right:auto;font-size:15px;color:white}
+.inlineGuide .inlineActions a[data-product-link]{color:var(--metal);font-weight:750}
+.inlineGuide .inlineContact{width:39%}
+@container(max-width:355px){
+ .inlineGuide .inlineActions a{font-size:14px}
+ .inlineGuide .inlineActions a[data-product-link] .ic{display:none}
+}
+#detail .inlineActions .cardAlt{color:var(--metal);border:1px solid var(--metal);border-radius:28px;font-weight:720;min-width:125px;padding-inline:15px;text-decoration:none}
+#detail .cardAlt:hover{background:#ffffff14}
+#detail .inlineContact{width:30%;font-weight:800}
+#detail .rate:focus-visible{outline-offset:-3px}
+@container(max-width:580px){
+ #detail .clubCard{--pad:4.8cqw;--row:10px;--badge:34px}
+ #detail .cardTools{gap:6px}
+ #detail .cardTools .sq{width:36px;height:36px;font-size:16px}
+ #backToChoice{font-size:15px}
+ #detail .clubCard[data-club="premium-expire"] .inlinePick{width:57cqw}
+ #detail .clubCard[data-club="premium-expire"] .inlinePick>span{display:none}
+ #detail .guideCover{padding-top:62px;--photo-height:100%}
+ #detail .clubCopy{width:75cqw}
+ #detail .cardSelector h2{font-size:7.1cqw}
+ #detail .cardSelector>.ic{font-size:21px}
+ #detail .clubSummary{margin-block:6px 10px}
+ #detail .inlinePick{width:51cqw;gap:6px;font-size:15px}
+ #detail .inlineSelect select{width:100%;min-width:0;font-size:16px;padding-inline:17px;letter-spacing:-.045em}
+ #detail .inlineActions{gap:8px;flex-wrap:wrap;padding:10px var(--pad) 17px}
+ #detail .inlineActions>*{font-size:15px;min-height:44px}
+ #detail .inlineActions .cardAlt{min-width:0;padding-inline:12px}
+ #detail :is(#guideSource,#guidePage){font-size:14px}
+ #detail .clubFoot{font-size:14px}
+}
+@container(max-width:435px){
+ #detail .inlineActions .cardAlt,#detail .inlineActions .inlineContact{flex:1}
+ #detail :is(#guideSource,#guidePage){font-size:13px}
+ #detail .inlineActions .ic{display:none}
+ #detail .inlineActions .cardAlt{padding-inline:7px}
+}
+@container(max-width:355px){
+ #detail .inlineActions :is(#guideSource,#guidePage){width:100%;min-height:26px}
+ #detail .inlineActions{gap:4px 8px}
+}
 
 @page{size:A4 portrait;margin:0}
 @media print{
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- html:has(#detail[open]),body:has(#detail[open]){height:auto!important;overflow:visible!important;background:white!important;position:static!important;margin:0;padding:0}
- body:has(#detail[open])>*:not(#paper):not(svg),#detail[open],dialog::backdrop{display:none!important}
- body:has(#detail[open]) #paper{display:block}
+ html:has(#detail[open],.productPage),body:has(#detail[open],.productPage){height:auto!important;overflow:visible!important;background:white!important;position:static!important;margin:0;padding:0}
+ body:has(#detail[open],.productPage)>*:not(#paper):not(svg),#detail[open],dialog::backdrop{display:none!important}
+ body:has(#detail[open],.productPage) #paper{display:block}
  .sheet{color:var(--navy);display:flex;flex-direction:column;box-sizing:border-box;min-height:296mm;width:210mm;padding:10mm 12mm 9mm;break-inside:avoid;break-after:page}
  .sheet:last-child{break-after:auto}
  .sheet>*{flex-shrink:0}
@@ -1108,14 +1133,14 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 
 <a class="skip" href="#main">본문 바로가기</a>
 <div class="notice" id="notice"><div class="wrap"><button data-detail="lotus-valley"><b>NOTICE</b><span>로터스 밸리 5년 멤버십 · 그린피와 숙박, 조식 혜택</span><svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button><button class="sq" id="closeNotice" aria-label="상단 알림 닫기"><svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg></button></div></div>
-<div class="utility"><div class="wrap"><a href="#faq">고객센터</a><a href="https://www.pacificlinks.co.kr/app" target="_blank" rel="noopener">앱 다운로드</a><details class="language"><summary><svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg> 한국어 <svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary><div><a href="https://www.pacificlinks.co.kr/en/" target="_blank" rel="noopener" lang="en">English<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/ja/" target="_blank" rel="noopener" lang="ja">日本語<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/zh/" target="_blank" rel="noopener" lang="zh">简体中文<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/th/" target="_blank" rel="noopener" lang="th">ไทย<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></details></div></div>
+<div class="utility"><div class="wrap"><a href="#faq">고객센터</a><a href="#install" data-open="install" aria-haspopup="dialog">앱 다운로드</a><details class="language"><summary><svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg> 한국어 <svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary><div><a href="https://www.pacificlinks.co.kr/en/" target="_blank" rel="noopener" lang="en">English<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/ja/" target="_blank" rel="noopener" lang="ja">日本語<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/zh/" target="_blank" rel="noopener" lang="zh">简体中文<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/th/" target="_blank" rel="noopener" lang="th">ไทย<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></details></div></div>
 <header id="header"><div class="wrap nav">
 <a class="logo" href="#top" aria-label="퍼시픽링스 수도권지사 홈"><img src="proposal/media/logo.svg" alt="PACIFICLINKS KOREA"><span>수도권지사</span></a>
-<nav aria-label="주요 메뉴" class="desktop"><div><a href="#membership">멤버십</a><div class="dropdown"><a href="#membership">멤버십 혜택</a><a href="#products">8개 상품 안내</a><a href="membership/join/">입회 방법</a><a href="https://www.pacificlinks.co.kr/membership/rule" target="_blank" rel="noopener">이용관리규정<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="#contact">지사 상담</a></div></div><div><a href="#golf">골프장</a><div class="dropdown"><a href="#finder">해외 골프장 찾기</a><a href="golf/korea/">국내 골프장</a><a href="golf/featured/">추천 명문 코스</a></div></div><div><a href="#travel">골프 여행</a><div class="dropdown"><a href="travel/major/">메이저 대회 투어</a><a href="https://tourlinks.co.kr/overseas/index/4250" target="_blank" rel="noopener">해외 골프 여행<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://tourlinks.co.kr/overseas/index/4261" target="_blank" rel="noopener">국내 골프 여행<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="concierge/">컨시어지</a><a href="concierge/#cases">이용 사례</a></div></div><div><a href="#life">PLK 라이프</a><div class="dropdown"><a href="https://www.pacificlinks.co.kr/life/lounge" target="_blank" rel="noopener">PLK Lounge<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener">PLK Mall<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/life/junior-cup" target="_blank" rel="noopener">Junior PLK CUP<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/media/sponsorship" target="_blank" rel="noopener">대회·스폰서십<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/app" target="_blank" rel="noopener">앱 다운로드<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></div><div><a href="#news">소식</a><div class="dropdown"><a href="#news">뉴스와 공지</a><a href="#gallery">지사 갤러리</a><a href="https://www.pacificlinks.co.kr/media/newsletter" target="_blank" rel="noopener">뉴스레터<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://blog.naver.com/gssemgroup" target="_blank" rel="noopener">지사 블로그<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="#faq">자주 묻는 질문</a></div></div><div><a href="#company">회사소개</a><div class="dropdown"><a href="#manager">수도권지사장 소개</a><a href="#company">퍼시픽링스 코리아</a><a href="#film">브랜드 필름</a><a href="https://www.pacificlinks.co.kr/company/business" target="_blank" rel="noopener">사업 영역<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/company/networks" target="_blank" rel="noopener">국내외 네트워크<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></div></nav>
+<nav aria-label="주요 메뉴" class="desktop"><div><a href="#membership">멤버십</a><div class="dropdown"><a href="#membership">멤버십 혜택</a><a href="#products">8개 상품 안내</a><a href="membership/join/">입회 방법</a><a href="https://www.pacificlinks.co.kr/membership/rule" target="_blank" rel="noopener">이용관리규정<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="#contact">지사 상담</a></div></div><div><a href="#golf">골프장</a><div class="dropdown"><a href="#finder">해외 골프장 찾기</a><a href="golf/korea/">국내 골프장</a><a href="golf/featured/">추천 명문 코스</a></div></div><div><a href="#travel">골프 여행</a><div class="dropdown"><a href="travel/major/">메이저 대회 투어</a><a href="https://tourlinks.co.kr/overseas/index/4250" target="_blank" rel="noopener">해외 골프 여행<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://tourlinks.co.kr/overseas/index/4261" target="_blank" rel="noopener">국내 골프 여행<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="concierge/">컨시어지</a><a href="concierge/#cases">이용 사례</a></div></div><div><a href="#life">PLK 라이프</a><div class="dropdown"><a href="life/lounge/">PLK Lounge</a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener">PLK Mall<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="life/sports/#junior">Junior PLK CUP</a><a href="life/sports/#team">대회·스폰서십</a><a href="#install" data-open="install" aria-haspopup="dialog">앱 다운로드</a></div></div><div><a href="#news">소식</a><div class="dropdown"><a href="news/">뉴스와 공지</a><a href="#gallery">지사 갤러리</a><a href="news/#letters">뉴스레터</a><a href="https://blog.naver.com/gssemgroup" target="_blank" rel="noopener">지사 블로그<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="#faq">자주 묻는 질문</a></div></div><div><a href="#company">회사소개</a><div class="dropdown"><a href="#manager">수도권지사장 소개</a><a href="company/">퍼시픽링스 코리아</a><a href="#film">브랜드 필름</a><a href="company/#business">사업 영역</a><a href="company/#networks">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></div></nav>
 <div class="navcta"><a class="telephone" href="tel:01047342000"><svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg>010-4734-2000</a><button class="btn primary sm" data-contact="">상담 신청</button><button class="sq mobile" data-open="menu" aria-label="전체 메뉴" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#ic-menu"></use></svg></button></div>
 </div></header>
 <dialog id="menu" aria-labelledby="menutitle"><div class="dialog-head"><b id="menutitle">수도권지사</b><button class="sq" data-dismiss aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg></button></div><div class="dialog-inner">
-<nav><div><a class="mobile-title" href="#membership">멤버십 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="#membership">멤버십 혜택</a><a href="#products">8개 상품 안내</a><a href="membership/join/">입회 방법</a><a href="https://www.pacificlinks.co.kr/membership/rule" target="_blank" rel="noopener">이용관리규정</a><a href="#contact">지사 상담</a></div></div><div><a class="mobile-title" href="#golf">골프장 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="#finder">해외 골프장 찾기</a><a href="golf/korea/">국내 골프장</a><a href="golf/featured/">추천 명문 코스</a></div></div><div><a class="mobile-title" href="#travel">골프 여행 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="travel/major/">메이저 대회 투어</a><a href="https://tourlinks.co.kr/overseas/index/4250" target="_blank" rel="noopener">해외 골프 여행</a><a href="https://tourlinks.co.kr/overseas/index/4261" target="_blank" rel="noopener">국내 골프 여행</a><a href="concierge/">컨시어지</a><a href="concierge/#cases">이용 사례</a></div></div><div><a class="mobile-title" href="#life">PLK 라이프 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="https://www.pacificlinks.co.kr/life/lounge" target="_blank" rel="noopener">PLK Lounge</a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener">PLK Mall</a><a href="https://www.pacificlinks.co.kr/life/junior-cup" target="_blank" rel="noopener">Junior PLK CUP</a><a href="https://www.pacificlinks.co.kr/media/sponsorship" target="_blank" rel="noopener">대회·스폰서십</a><a href="https://www.pacificlinks.co.kr/app" target="_blank" rel="noopener">앱 다운로드</a></div></div><div><a class="mobile-title" href="#news">소식 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="#news">뉴스와 공지</a><a href="#gallery">지사 갤러리</a><a href="https://www.pacificlinks.co.kr/media/newsletter" target="_blank" rel="noopener">뉴스레터</a><a href="https://blog.naver.com/gssemgroup" target="_blank" rel="noopener">지사 블로그</a><a href="#faq">자주 묻는 질문</a></div></div><div><a class="mobile-title" href="#company">회사소개 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="#manager">수도권지사장 소개</a><a href="#company">퍼시픽링스 코리아</a><a href="#film">브랜드 필름</a><a href="https://www.pacificlinks.co.kr/company/business" target="_blank" rel="noopener">사업 영역</a><a href="https://www.pacificlinks.co.kr/company/networks" target="_blank" rel="noopener">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용</a></div></div></nav>
+<nav><div><a class="mobile-title" href="#membership">멤버십 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="#membership">멤버십 혜택</a><a href="#products">8개 상품 안내</a><a href="membership/join/">입회 방법</a><a href="https://www.pacificlinks.co.kr/membership/rule" target="_blank" rel="noopener">이용관리규정</a><a href="#contact">지사 상담</a></div></div><div><a class="mobile-title" href="#golf">골프장 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="#finder">해외 골프장 찾기</a><a href="golf/korea/">국내 골프장</a><a href="golf/featured/">추천 명문 코스</a></div></div><div><a class="mobile-title" href="#travel">골프 여행 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="travel/major/">메이저 대회 투어</a><a href="https://tourlinks.co.kr/overseas/index/4250" target="_blank" rel="noopener">해외 골프 여행</a><a href="https://tourlinks.co.kr/overseas/index/4261" target="_blank" rel="noopener">국내 골프 여행</a><a href="concierge/">컨시어지</a><a href="concierge/#cases">이용 사례</a></div></div><div><a class="mobile-title" href="#life">PLK 라이프 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="life/lounge/">PLK Lounge</a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener">PLK Mall</a><a href="life/sports/#junior">Junior PLK CUP</a><a href="life/sports/#team">대회·스폰서십</a><a href="#install" data-open="install" aria-haspopup="dialog">앱 다운로드</a></div></div><div><a class="mobile-title" href="#news">소식 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="news/">뉴스와 공지</a><a href="#gallery">지사 갤러리</a><a href="news/#letters">뉴스레터</a><a href="https://blog.naver.com/gssemgroup" target="_blank" rel="noopener">지사 블로그</a><a href="#faq">자주 묻는 질문</a></div></div><div><a class="mobile-title" href="#company">회사소개 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><div class="mini-nav"><a href="#manager">수도권지사장 소개</a><a href="company/">퍼시픽링스 코리아</a><a href="#film">브랜드 필름</a><a href="company/#business">사업 영역</a><a href="company/#networks">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용</a></div></div></nav>
 <a href="#manager" class="mobile-title">강현식 지사장 소개 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
 <a class="mobile-title" href="tel:01047342000">010-4734-2000 <svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg></a>
 <div class="mobile-title"><details class="language"><summary><svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg> 한국어 <svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary><div><a href="https://www.pacificlinks.co.kr/en/" target="_blank" rel="noopener" lang="en">English<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/ja/" target="_blank" rel="noopener" lang="ja">日本語<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/zh/" target="_blank" rel="noopener" lang="zh">简体中文<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/th/" target="_blank" rel="noopener" lang="th">ไทย<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></details><button data-open="alerts" class="textlink">알림 보기</button></div></div></dialog>
@@ -1160,7 +1185,7 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 <ol class="years"><li><b>2009</b><span>퍼시픽링스 창립</span></li><li><b>2013</b><span>PGA 투어 TPC 코스와 제휴</span></li><li><b>2017</b><span>한국 법인 설립</span></li><li><b>2022</b><span>KLPGA 정규 대회 개최</span></li><li><b>2024</b><span>TEAM PLK 창단</span></li><li><b>2025</b><span>미국 AJGA와 파트너십 체결</span></li></ol>
 <h3 class="center">3개국 · 8개 브랜드</h3>
 <div class="brands"><div><img loading="lazy" alt="" src="proposal/media/brand-plk-360.webp"><strong>퍼시픽링스 코리아</strong><small>한국 멤버십</small></div><div><img loading="lazy" alt="" src="proposal/media/brand-plj-360.webp"><strong>퍼시픽링스 재팬</strong><small>일본 멤버십</small></div><div><img loading="lazy" alt="" src="proposal/media/brand-plt-360.webp"><strong>퍼시픽링스 타일랜드</strong><small>태국 멤버십</small></div><div><img loading="lazy" alt="" src="proposal/media/brand-tourlinks-360.webp"><strong>투어링스</strong><small>골프 여행</small></div><div><img loading="lazy" alt="" src="proposal/media/brand-mall-360.webp"><strong>PLK Mall</strong><small>회원 전용 쇼핑</small></div><div><img loading="lazy" alt="" src="proposal/media/brand-lounge-360.webp"><strong>PLK Lounge</strong><small>골프 스튜디오</small></div><div><img loading="lazy" alt="" src="proposal/media/brand-wgl-360.webp"><strong>WGL</strong><small>영골퍼 커뮤니티</small></div><div><img loading="lazy" alt="" src="proposal/media/brand-gmk-360.webp"><strong>골프매거진코리아</strong><small>골프 미디어</small></div></div>
-<div class="actions center"><a class="textlink" href="https://www.pacificlinks.co.kr/company" target="_blank" rel="noopener">회사 소개 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div>
+<div class="actions center"><a class="textlink" href="company/">회사 소개 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div>
 </div></section>
 
 <section id="film" class="section"><div class="wrap">
@@ -1171,7 +1196,7 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 </div>
 <p id="filmError" role="alert" hidden>영상을 재생할 수 없습니다. 다시 재생하거나 아래 유튜브 링크를 이용해 주세요.</p>
 <div class="splitline"><span>퍼시픽링스 코리아 전속 모델 이병헌</span><a href="https://www.youtube.com/watch?v=5j4Z3RH6RPM" target="_blank" rel="noopener" class="textlink">유튜브에서 보기 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
-<div class="three snaps"><a href="https://www.pacificlinks.co.kr/media/sponsorship" target="_blank" rel="noopener"><img loading="lazy" src="proposal/media/highlight-klpga-600.webp" alt="">KLPGA 정규 투어 개최 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></a><a href="https://www.pacificlinks.co.kr/media/sponsorship" target="_blank" rel="noopener"><img loading="lazy" src="proposal/media/highlight-team-plk-600.webp" alt="">강채연 프로 후원 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></a><a href="https://www.pacificlinks.co.kr/life/junior-cup" target="_blank" rel="noopener"><img loading="lazy" src="proposal/media/highlight-ajga-600.webp" alt="">AJGA 주니어 챔피언십 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></a></div>
+<div class="three snaps"><a href="life/sports/#championship"><img loading="lazy" src="proposal/media/highlight-klpga-600.webp" alt="">KLPGA 정규 투어 개최 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></a><a href="life/sports/#team"><img loading="lazy" src="proposal/media/highlight-team-plk-600.webp" alt="">강채연 프로 후원 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></a><a href="life/sports/#junior"><img loading="lazy" src="proposal/media/highlight-ajga-600.webp" alt="">AJGA 주니어 챔피언십 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></a></div>
 </div></section>
 
 <section class="section tint" id="membership"><div class="wrap">
@@ -1223,60 +1248,76 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 <div class="splitline filterrow"><div class="filters" aria-label="상품 분류"><button data-filter="0" aria-pressed="true">전체<small>8</small></button><button data-filter="1" aria-pressed="false">라이프 (평생형)<small>2</small></button><button data-filter="2" aria-pressed="false">프리미엄 소멸형<small>2</small></button><button data-filter="3" aria-pressed="false">5년 반환형<small>2</small></button><button data-filter="4" aria-pressed="false">해외 리조트 멤버십<small>1</small></button><button data-filter="5" aria-pressed="false">WGL 멤버십<small>1</small></button></div><button class="textlink" data-open="compare"><svg class="ic" aria-hidden="true"><use href="#ic-book"></use></svg>상품 비교표</button></div>
 <div class="productList" aria-live="polite"><article class="product" data-group="1" id="p-life-30">
 <img class="productPhoto" src="proposal/media/bg-tee.jpg" alt="" loading="lazy" decoding="async">
-<div class="tag">LIFE 30</div><h3>라이프 30</h3><p class="period">평생 이용 &nbsp;·&nbsp; 연 30회</p>
+<div class="tag">LIFE 30</div><h3><button class="quickView" data-detail="life-30" aria-label="라이프 30 미리 보기" aria-haspopup="dialog">라이프 30</button></h3><p class="period">평생 이용 &nbsp;·&nbsp; 연 30회</p>
 <div class="amount"><span>입회비 · 개인</span>
 <strong>2,900만원</strong><small>연회비 60만원</small></div>
 <strong class="point"><svg class="ic" aria-hidden="true"><use href="#ic-flag"></use></svg>정산 그린피 50%</strong><p class="point"><svg class="ic" aria-hidden="true"><use href="#ic-date"></use></svg>해외 연 5회 추가</p>
-<small class="caption">VAT 포함</small><div class="productBtns"><button data-detail="life-30" class="textlink">상품 안내서 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button><button class="btn outline xs" data-contact="life-30">이 상품 상담</button></div>
+<small class="caption">VAT 포함</small><div class="productBtns">
+<a href="membership/product/?plan=life-30/1" data-product-link="life-30" aria-label="라이프 30 상세 보기" class="textlink">상세 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
+<button class="btn outline xs" data-contact="life-30">이 상품 상담</button></div>
 </article><article class="product" data-group="1" id="p-life-50">
 <img class="productPhoto" src="proposal/media/bg-iron.jpg" alt="" loading="lazy" decoding="async">
-<div class="tag">LIFE 50</div><h3>라이프 50</h3><p class="period">평생 이용 &nbsp;·&nbsp; 연 50회</p>
+<div class="tag">LIFE 50</div><h3><button class="quickView" data-detail="life-50" aria-label="라이프 50 미리 보기" aria-haspopup="dialog">라이프 50</button></h3><p class="period">평생 이용 &nbsp;·&nbsp; 연 50회</p>
 <div class="amount"><span>입회비 · 개인</span>
 <strong>4,500만원</strong><small>연회비 78만원</small></div>
 <strong class="point"><svg class="ic" aria-hidden="true"><use href="#ic-flag"></use></svg>정산 그린피 50%</strong><p class="point"><svg class="ic" aria-hidden="true"><use href="#ic-date"></use></svg>해외 연 10회 추가</p>
-<small class="caption">VAT 포함</small><div class="productBtns"><button data-detail="life-50" class="textlink">상품 안내서 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button><button class="btn outline xs" data-contact="life-50">이 상품 상담</button></div>
+<small class="caption">VAT 포함</small><div class="productBtns">
+<a href="membership/product/?plan=life-50/1" data-product-link="life-50" aria-label="라이프 50 상세 보기" class="textlink">상세 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
+<button class="btn outline xs" data-contact="life-50">이 상품 상담</button></div>
 </article><article class="product" data-group="2" id="p-premium-expire">
 <img class="productPhoto" src="proposal/media/bg-dusk.jpg" alt="" loading="lazy" decoding="async">
-<div class="tag">PREMIUM</div><h3>프리미엄 소멸형</h3><p class="period">2·3·5년 이용 &nbsp;·&nbsp; 연 30회·50회</p>
+<div class="tag">PREMIUM</div><h3><button class="quickView" data-detail="premium-expire" aria-label="프리미엄 소멸형 미리 보기" aria-haspopup="dialog">프리미엄 소멸형</button></h3><p class="period">2·3·5년 이용 &nbsp;·&nbsp; 연 30회·50회</p>
 <div class="amount"><span>입회비 · 전국 2년 · 30회</span>
 <strong>5,300만원</strong><small>VAT 별도</small></div>
 <strong class="point"><svg class="ic" aria-hidden="true"><use href="#ic-flag"></use></svg>4인 정산 그린피 면제</strong><p class="point"><svg class="ic" aria-hidden="true"><use href="#ic-date"></use></svg>전국형과 권역형 중 선택</p>
-<div class="productBtns"><button data-detail="premium-expire" class="textlink">상품 안내서 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button><button class="btn outline xs" data-contact="premium-expire">이 상품 상담</button></div>
+<div class="productBtns">
+<a href="membership/product/?plan=premium-expire/1" data-product-link="premium-expire" aria-label="프리미엄 소멸형 상세 보기" class="textlink">상세 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
+<button class="btn outline xs" data-contact="premium-expire">이 상품 상담</button></div>
 </article><article class="product" data-group="2" id="p-premium-gold">
 <img class="productPhoto" src="proposal/media/bg-warm.jpg" alt="" loading="lazy" decoding="async">
-<div class="tag">PREMIUM GOLD</div><h3>프리미엄 골드</h3><p class="period">8년 이용 &nbsp;·&nbsp; 연 60회</p>
+<div class="tag">PREMIUM GOLD</div><h3><button class="quickView" data-detail="premium-gold" aria-label="프리미엄 골드 미리 보기" aria-haspopup="dialog">프리미엄 골드</button></h3><p class="period">8년 이용 &nbsp;·&nbsp; 연 60회</p>
 <div class="amount"><span>입회비 · 1+3</span>
 <strong>1억 9,900만원</strong><small>VAT 포함</small></div>
 <strong class="point"><svg class="ic" aria-hidden="true"><use href="#ic-flag"></use></svg>국내 주중 8만원 · 해외 $60</strong><p class="point"><svg class="ic" aria-hidden="true"><use href="#ic-date"></use></svg>국내 48회 · 해외 12회</p>
-<div class="productBtns"><button data-detail="premium-gold" class="textlink">상품 안내서 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button><button class="btn outline xs" data-contact="premium-gold">이 상품 상담</button></div>
+<div class="productBtns">
+<a href="membership/product/?plan=premium-gold/1" data-product-link="premium-gold" aria-label="프리미엄 골드 상세 보기" class="textlink">상세 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
+<button class="btn outline xs" data-contact="premium-gold">이 상품 상담</button></div>
 </article><article class="product" data-group="3" id="p-refund-5">
 <img class="productPhoto" src="proposal/media/bg-hole.jpg" alt="" loading="lazy" decoding="async">
-<div class="tag">REFUNDABLE</div><h3>5년 반환형</h3><p class="period">5년 이용 &nbsp;·&nbsp; 연 50회·60회</p>
+<div class="tag">REFUNDABLE</div><h3><button class="quickView" data-detail="refund-5" aria-label="5년 반환형 미리 보기" aria-haspopup="dialog">5년 반환형</button></h3><p class="period">5년 이용 &nbsp;·&nbsp; 연 50회·60회</p>
 <div class="amount"><span>총 입회금 · 50회</span>
 <strong>3억원</strong><small>연회비 400만원</small></div>
 <strong class="point"><svg class="ic" aria-hidden="true"><use href="#ic-coins"></use></svg>입회금 전액 반환</strong><p class="point"><svg class="ic" aria-hidden="true"><use href="#ic-date"></use></svg>국내외 통합 월 5회 또는 6회</p>
-<small class="caption">연회비 VAT 별도</small><div class="productBtns"><button data-detail="refund-5" class="textlink">상품 안내서 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button><button class="btn outline xs" data-contact="refund-5">이 상품 상담</button></div>
+<small class="caption">연회비 VAT 별도</small><div class="productBtns">
+<a href="membership/product/?plan=refund-5/1" data-product-link="refund-5" aria-label="5년 반환형 상세 보기" class="textlink">상세 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
+<button class="btn outline xs" data-contact="refund-5">이 상품 상담</button></div>
 </article><article class="product" data-group="3" id="p-refund-30">
 <img class="productPhoto" src="proposal/media/bg-driver.jpg" alt="" loading="lazy" decoding="async">
-<div class="tag">REFUNDABLE 30</div><h3>5년 반환형 30</h3><p class="period">5년 이용 &nbsp;·&nbsp; 연 30회</p>
+<div class="tag">REFUNDABLE 30</div><h3><button class="quickView" data-detail="refund-30" aria-label="5년 반환형 30 미리 보기" aria-haspopup="dialog">5년 반환형 30</button></h3><p class="period">5년 이용 &nbsp;·&nbsp; 연 30회</p>
 <div class="amount"><span>총 입회금 · 전국</span>
 <strong>1억 6,000만원</strong><small>연회비 330만원</small></div>
 <strong class="point"><svg class="ic" aria-hidden="true"><use href="#ic-coins"></use></svg>보증금 1억원 반환</strong><p class="point"><svg class="ic" aria-hidden="true"><use href="#ic-date"></use></svg>기명 그린피 무료 · 무기명 50%</p>
-<small class="caption">VAT 포함</small><div class="productBtns"><button data-detail="refund-30" class="textlink">상품 안내서 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button><button class="btn outline xs" data-contact="refund-30">이 상품 상담</button></div>
+<small class="caption">VAT 포함</small><div class="productBtns">
+<a href="membership/product/?plan=refund-30/1" data-product-link="refund-30" aria-label="5년 반환형 30 상세 보기" class="textlink">상세 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
+<button class="btn outline xs" data-contact="refund-30">이 상품 상담</button></div>
 </article><article class="product" data-group="4" id="p-lotus-valley">
 <img class="productPhoto" src="proposal/media/golf-global-1200.webp" alt="" loading="lazy" decoding="async">
-<div class="tag">LOTUS VALLEY</div><h3>로터스 밸리</h3><p class="period">5년 이용 &nbsp;·&nbsp; 태국 리조트</p>
+<div class="tag">LOTUS VALLEY</div><h3><button class="quickView" data-detail="lotus-valley" aria-label="로터스 밸리 미리 보기" aria-haspopup="dialog">로터스 밸리</button></h3><p class="period">5년 이용 &nbsp;·&nbsp; 태국 리조트</p>
 <div class="amount"><span>회원가 · S · 2인</span>
 <strong>699만원</strong><small>VAT 포함</small></div>
 <strong class="point"><svg class="ic" aria-hidden="true"><use href="#ic-flag"></use></svg>그린피·숙박·조식 포함</strong><p class="point"><svg class="ic" aria-hidden="true"><use href="#ic-pin"></use></svg>태국 로터스밸리CC</p>
-<div class="productBtns"><button data-detail="lotus-valley" class="textlink">상품 안내서 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button><button class="btn outline xs" data-contact="lotus-valley">이 상품 상담</button></div>
+<div class="productBtns">
+<a href="membership/product/?plan=lotus-valley/1" data-product-link="lotus-valley" aria-label="로터스 밸리 상세 보기" class="textlink">상세 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
+<button class="btn outline xs" data-contact="lotus-valley">이 상품 상담</button></div>
 </article><article class="product" data-group="5" id="p-wgl-699">
 <img class="productPhoto" src="proposal/media/bg-macro.jpg" alt="" loading="lazy" decoding="async">
-<div class="tag">WGL</div><h3>WGL 699</h3><p class="period">3년 이용 &nbsp;·&nbsp; 연 20회</p>
+<div class="tag">WGL</div><h3><button class="quickView" data-detail="wgl-699" aria-label="WGL 699 미리 보기" aria-haspopup="dialog">WGL 699</button></h3><p class="period">3년 이용 &nbsp;·&nbsp; 연 20회</p>
 <div class="amount"><span>입회비 · 일시 납부</span>
 <strong>699만원</strong><small>VAT 포함</small></div>
 <strong class="point"><svg class="ic" aria-hidden="true"><use href="#ic-flag"></use></svg>그린피 50% 지원</strong><p class="point"><svg class="ic" aria-hidden="true"><use href="#ic-date"></use></svg>주말 연 최대 8회</p>
-<div class="productBtns"><button data-detail="wgl-699" class="textlink">상품 안내서 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button><button class="btn outline xs" data-contact="wgl-699">이 상품 상담</button></div>
+<div class="productBtns">
+<a href="membership/product/?plan=wgl-699/1" data-product-link="wgl-699" aria-label="WGL 699 상세 보기" class="textlink">상세 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
+<button class="btn outline xs" data-contact="wgl-699">이 상품 상담</button></div>
 </article></div>
 <div class="inlineGuides">
   <nav class="guideJump" aria-label="상품 바로가기">
@@ -1308,7 +1349,8 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
       </div>
     </div>
     <div class="inlineActions">
-      <a aria-label="라이프 30 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" href="https://www.pacificlinks.co.kr/membership/product#life-30" target="_blank" rel="noopener">상품 안내 원문 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+      <a aria-label="라이프 30 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" href="https://www.pacificlinks.co.kr/membership/product#life-30" target="_blank" rel="noopener">원문 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+      <a href="membership/product/?plan=life-30/1" data-product-link="life-30" aria-label="라이프 30 상세 보기">상세 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
       <button type="button" class="inlineContact" aria-label="라이프 30 상담 신청">상담 신청 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button>
     </div>
   </section>
@@ -1323,7 +1365,8 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
       </div>
     </div>
     <div class="inlineActions">
-      <a aria-label="라이프 50 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" href="https://www.pacificlinks.co.kr/membership/product#life-50" target="_blank" rel="noopener">상품 안내 원문 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+      <a aria-label="라이프 50 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" href="https://www.pacificlinks.co.kr/membership/product#life-50" target="_blank" rel="noopener">원문 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+      <a href="membership/product/?plan=life-50/1" data-product-link="life-50" aria-label="라이프 50 상세 보기">상세 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
       <button type="button" class="inlineContact" aria-label="라이프 50 상담 신청">상담 신청 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button>
     </div>
   </section>
@@ -1338,7 +1381,8 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
       </div>
     </div>
     <div class="inlineActions">
-      <a aria-label="프리미엄 소멸형 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" href="https://www.pacificlinks.co.kr/membership/product#premium-expire" target="_blank" rel="noopener">상품 안내 원문 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+      <a aria-label="프리미엄 소멸형 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" href="https://www.pacificlinks.co.kr/membership/product#premium-expire" target="_blank" rel="noopener">원문 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+      <a href="membership/product/?plan=premium-expire/1" data-product-link="premium-expire" aria-label="프리미엄 소멸형 상세 보기">상세 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
       <button type="button" class="inlineContact" aria-label="프리미엄 소멸형 상담 신청">상담 신청 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button>
     </div>
   </section>
@@ -1348,7 +1392,8 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
     <div class="inlinePick">
 <span>가입 구성</span><strong>1+3</strong>    </div>
     <div class="inlineActions">
-      <a aria-label="프리미엄 골드 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" href="https://www.pacificlinks.co.kr/membership/product#premium-gold" target="_blank" rel="noopener">상품 안내 원문 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+      <a aria-label="프리미엄 골드 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" href="https://www.pacificlinks.co.kr/membership/product#premium-gold" target="_blank" rel="noopener">원문 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+      <a href="membership/product/?plan=premium-gold/1" data-product-link="premium-gold" aria-label="프리미엄 골드 상세 보기">상세 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
       <button type="button" class="inlineContact" aria-label="프리미엄 골드 상담 신청">상담 신청 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button>
     </div>
   </section>
@@ -1363,7 +1408,8 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
       </div>
     </div>
     <div class="inlineActions">
-      <a aria-label="5년 반환형 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" href="https://www.pacificlinks.co.kr/membership/product#refund-5" target="_blank" rel="noopener">상품 안내 원문 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+      <a aria-label="5년 반환형 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" href="https://www.pacificlinks.co.kr/membership/product#refund-5" target="_blank" rel="noopener">원문 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+      <a href="membership/product/?plan=refund-5/1" data-product-link="refund-5" aria-label="5년 반환형 상세 보기">상세 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
       <button type="button" class="inlineContact" aria-label="5년 반환형 상담 신청">상담 신청 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button>
     </div>
   </section>
@@ -1378,7 +1424,8 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
       </div>
     </div>
     <div class="inlineActions">
-      <a aria-label="5년 반환형 30 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" href="https://www.pacificlinks.co.kr/membership/product#refund-30" target="_blank" rel="noopener">상품 안내 원문 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+      <a aria-label="5년 반환형 30 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" href="https://www.pacificlinks.co.kr/membership/product#refund-30" target="_blank" rel="noopener">원문 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+      <a href="membership/product/?plan=refund-30/1" data-product-link="refund-30" aria-label="5년 반환형 30 상세 보기">상세 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
       <button type="button" class="inlineContact" aria-label="5년 반환형 30 상담 신청">상담 신청 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button>
     </div>
   </section>
@@ -1393,7 +1440,8 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
       </div>
     </div>
     <div class="inlineActions">
-      <a aria-label="로터스 밸리 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" href="https://www.pacificlinks.co.kr/membership/product#lotus-valley" target="_blank" rel="noopener">상품 안내 원문 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+      <a aria-label="로터스 밸리 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" href="https://www.pacificlinks.co.kr/membership/product#lotus-valley" target="_blank" rel="noopener">원문 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+      <a href="membership/product/?plan=lotus-valley/1" data-product-link="lotus-valley" aria-label="로터스 밸리 상세 보기">상세 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
       <button type="button" class="inlineContact" aria-label="로터스 밸리 상담 신청">상담 신청 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button>
     </div>
   </section>
@@ -1408,7 +1456,8 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
       </div>
     </div>
     <div class="inlineActions">
-      <a aria-label="WGL 699 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" href="https://www.pacificlinks.co.kr/membership/product#wgl-699" target="_blank" rel="noopener">상품 안내 원문 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+      <a aria-label="WGL 699 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" href="https://www.pacificlinks.co.kr/membership/product#wgl-699" target="_blank" rel="noopener">원문 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+      <a href="membership/product/?plan=wgl-699/1" data-product-link="wgl-699" aria-label="WGL 699 상세 보기">상세 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
       <button type="button" class="inlineContact" aria-label="WGL 699 상담 신청">상담 신청 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button>
     </div>
   </section>
@@ -1437,17 +1486,17 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 
 <section id="life" class="section"><div class="wrap">
 <div class="head"><p class="tag">PLK LIFE</p><h2>라운드 밖에서도 이어지는 골프 라이프</h2><p class="intro">프라이빗 레슨, 회원 전용 쇼핑, 주니어 골프 대회까지 함께합니다.</p></div>
-<div class="three tiles"><a href="https://www.pacificlinks.co.kr/life/lounge" target="_blank" rel="noopener"><div class="photo"><img alt="" loading="lazy" src="proposal/media/life-lounge-800.webp"></div><div class="tileTxt"><h3>PLK Lounge</h3><p>강남과 광주에서 프라이빗 레슨, 스크린 골프와 클럽 피팅을 경험하세요.</p><span class="textlink">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></div></a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener"><div class="photo"><img alt="" loading="lazy" src="proposal/media/life-mall-800.webp"></div><div class="tileTxt"><h3>PLK Mall</h3><p>라운드에 필요한 골프용품과 웨어, PLK 굿즈를 회원 전용가로 만나세요.</p><span class="textlink">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></div></a><a href="https://www.pacificlinks.co.kr/life/junior-cup" target="_blank" rel="noopener"><div class="photo"><img alt="" loading="lazy" src="proposal/media/life-junior-1200.webp"></div><div class="tileTxt"><h3>Junior PLK CUP</h3><p>미국 주니어 무대로 이어지는 꿈나무들의 도전을 응원합니다.</p><span class="textlink">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></div></a></div>
-<div class="two lifefoot"><a href="https://www.pacificlinks.co.kr/media/sponsorship" target="_blank" rel="noopener"><i><svg class="ic" aria-hidden="true"><use href="#ic-trophy"></use></svg></i><div><h3>대회·스폰서십</h3><p>선수 후원과 대회 소식을 확인하세요.</p></div><svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><a href="https://www.pacificlinks.co.kr/app" target="_blank" rel="noopener"><i><svg class="ic" aria-hidden="true"><use href="#ic-mobile"></use></svg></i><div><h3>퍼시픽링스 앱</h3><p>App Store · Google Play에서 다운로드</p></div><svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div>
+<div class="three tiles"><a href="life/lounge/"><div class="photo"><img alt="" loading="lazy" src="proposal/media/life-lounge-800.webp"></div><div class="tileTxt"><h3>PLK Lounge</h3><p>강남과 광주에서 프라이빗 레슨, 스크린 골프와 클럽 피팅을 경험하세요.</p><span class="textlink">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></div></a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener"><div class="photo"><img alt="" loading="lazy" src="proposal/media/life-mall-800.webp"></div><div class="tileTxt"><h3>PLK Mall</h3><p>라운드에 필요한 골프용품과 웨어, PLK 굿즈를 회원 전용가로 만나세요.</p><span class="textlink">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></div></a><a href="life/sports/#junior"><div class="photo"><img alt="" loading="lazy" src="proposal/media/life-junior-1200.webp"></div><div class="tileTxt"><h3>Junior PLK CUP</h3><p>미국 주니어 무대로 이어지는 꿈나무들의 도전을 응원합니다.</p><span class="textlink">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></div></a></div>
+<div class="two lifefoot"><a href="life/sports/#team"><i><svg class="ic" aria-hidden="true"><use href="#ic-trophy"></use></svg></i><div><h3>대회·스폰서십</h3><p>선수 후원과 대회 소식을 확인하세요.</p></div><svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><a href="#install" data-open="install" aria-haspopup="dialog"><i><svg class="ic" aria-hidden="true"><use href="#ic-mobile"></use></svg></i><div><h3>퍼시픽링스 앱</h3><p>App Store · Google Play에서 다운로드</p></div><svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div>
 </div></section>
 
 <section class="section tint" id="news"><div class="wrap"><div class="head"><p class="tag">NEWS</p><h2>퍼시픽링스 소식</h2></div>
 <div class="tabs" role="group" aria-label="소식 선택"><button data-news="0" aria-pressed="true">뉴스</button><button data-news="1" aria-pressed="false">공지사항</button><button data-news="2" aria-pressed="false">지사 행사</button></div>
 <div class="news-group" data-news-list="0" ><div class="three news">
-<a href="https://www.pacificlinks.co.kr/media/news/10362" target="_blank" rel="noopener"><small>파이낸셜뉴스</small><h3>퍼시픽링스코리아와 골프매거진코리아, 2026~2027 국내 4스타 코스 발표</h3><span>2026.12.10<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></a><a href="https://www.pacificlinks.co.kr/media/news/10361" target="_blank" rel="noopener"><small>파이낸셜뉴스</small><h3>골프장 검색과 상품 비교를 강화한 새 공식 홈페이지 공개</h3><span>2026.12.08<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></a><a href="https://www.pacificlinks.co.kr/media/news/10360" target="_blank" rel="noopener"><small>파이낸셜뉴스</small><h3>퍼시픽링스코리아·투어링스, 보람그룹과 협력</h3><span>2026.11.25<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></a></div>
-<div class="actions center"><a class="textlink" href="https://www.pacificlinks.co.kr/media/news" target="_blank" rel="noopener">뉴스 전체 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div></div><div class="news-group" data-news-list="1" hidden><div class="three news">
-<a href="https://www.pacificlinks.co.kr/support/notice/10323" target="_blank" rel="noopener"><small>공지사항</small><h3>퍼시픽링스 코리아의 크리스마스 인사</h3><span>2026.12.10<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></a><a href="https://www.pacificlinks.co.kr/support/notice/10293" target="_blank" rel="noopener"><small>공지사항</small><h3>프리미엄 소멸형 3년 50회 주중주말형 이용약관 변경</h3><span>2026.07.31<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></a><a href="https://www.pacificlinks.co.kr/support/notice/10292" target="_blank" rel="noopener"><small>공지사항</small><h3>프리미엄 소멸형 5년 50회 주중주말형 이용약관 변경</h3><span>2026.07.31<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></a></div>
-<div class="actions center"><a class="textlink" href="https://www.pacificlinks.co.kr/support/notice" target="_blank" rel="noopener">공지사항 전체 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div></div><div class="news-group" data-news-list="2" hidden><div class="three news"><button data-contact="event" data-event="PLK 정기 라운드"><small>PLK 정기 라운드</small><h3>수도권 회원들과 함께하는 정기 라운드</h3><span>참가 일정 상담 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></button><button data-contact="event" data-event="PLK 부부모임 골프"><small>PLK 부부모임 골프</small><h3>부부 회원을 위한 동반 라운드</h3><span>참가 일정 상담 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></button><button data-contact="event" data-event="수도권지사배 골프대회"><small>수도권지사배 골프대회</small><h3>대회 참가 자격과 일정 안내</h3><span>참가 일정 상담 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></button></div>
+<a href="news/#article-10362"><small>파이낸셜뉴스</small><h3>퍼시픽링스코리아와 골프매거진코리아, 2026~2027 국내 4스타 코스 발표</h3><span>2026.12.10<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></a><a href="news/#article-10361"><small>파이낸셜뉴스</small><h3>골프장 검색과 상품 비교를 강화한 새 공식 홈페이지 공개</h3><span>2026.12.08<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></a><a href="news/#article-10360"><small>파이낸셜뉴스</small><h3>퍼시픽링스코리아·투어링스, 보람그룹과 협력</h3><span>2026.11.25<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></a></div>
+<div class="actions center"><a class="textlink" href="news/">뉴스 전체 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div></div><div class="news-group" data-news-list="1" hidden><div class="three news">
+<a href="news/#article-10323"><small>공지사항</small><h3>퍼시픽링스 코리아의 크리스마스 인사</h3><span>2026.12.10<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></a><a href="news/#article-10293"><small>공지사항</small><h3>프리미엄 소멸형 3년 50회 주중주말형 이용약관 변경</h3><span>2026.07.31<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></a><a href="news/#article-10292"><small>공지사항</small><h3>프리미엄 소멸형 5년 50회 주중주말형 이용약관 변경</h3><span>2026.07.31<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></a></div>
+<div class="actions center"><a class="textlink" href="news/#notices">공지사항 전체 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div></div><div class="news-group" data-news-list="2" hidden><div class="three news"><button data-contact="event" data-event="PLK 정기 라운드"><small>PLK 정기 라운드</small><h3>수도권 회원들과 함께하는 정기 라운드</h3><span>참가 일정 상담 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></button><button data-contact="event" data-event="PLK 부부모임 골프"><small>PLK 부부모임 골프</small><h3>부부 회원을 위한 동반 라운드</h3><span>참가 일정 상담 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></button><button data-contact="event" data-event="수도권지사배 골프대회"><small>수도권지사배 골프대회</small><h3>대회 참가 자격과 일정 안내</h3><span>참가 일정 상담 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></button></div>
 <div class="actions center"><a class="textlink" href="https://blog.naver.com/gssemgroup" target="_blank" rel="noopener">지사 블로그 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></div>
 <div class="insta"><a href="https://www.instagram.com/pacificlinks_/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-insta"></use></svg> @pacificlinks_ <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
 </div></section>
@@ -1560,7 +1609,7 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 </div></section>
 </main>
 <footer><div class="wrap"><div class="footlogo splitline"><a href="#top"><img src="proposal/media/logo-white.svg" alt="퍼시픽링스 코리아"></a><div><a href="https://www.instagram.com/pacificlinks_/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-insta"></use></svg> @pacificlinks_ <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://blog.naver.com/gssemgroup" target="_blank" rel="noopener">지사 블로그 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><details class="family"><summary>패밀리 사이트 <svg class="ic" aria-hidden="true"><use href="#ic-up"></use></svg></summary><div><a href="https://www.pacificlinks.co.kr" target="_blank" rel="noopener">퍼시픽링스 코리아 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://tourlinks.co.kr/" target="_blank" rel="noopener">투어링스 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener">PLK Mall <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.plklounge.com/" target="_blank" rel="noopener">PLK Lounge <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://golfmagazinekorea.com/" target="_blank" rel="noopener">골프매거진코리아 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinksthailand.com/" target="_blank" rel="noopener">퍼시픽링스 태국 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></details></div></div>
-<div class="footnav"><div><a href="#membership">멤버십</a><a href="#membership">멤버십 혜택</a><a href="#products">8개 상품 안내</a><a href="membership/join/">입회 방법</a><a href="https://www.pacificlinks.co.kr/membership/rule" target="_blank" rel="noopener">이용관리규정</a><a href="#contact">지사 상담</a></div><div><a href="#golf">골프장</a><a href="#finder">해외 골프장 찾기</a><a href="golf/korea/">국내 골프장</a><a href="golf/featured/">추천 명문 코스</a></div><div><a href="#travel">골프 여행</a><a href="travel/major/">메이저 대회 투어</a><a href="https://tourlinks.co.kr/overseas/index/4250" target="_blank" rel="noopener">해외 골프 여행</a><a href="https://tourlinks.co.kr/overseas/index/4261" target="_blank" rel="noopener">국내 골프 여행</a><a href="concierge/">컨시어지</a><a href="concierge/#cases">이용 사례</a></div><div><a href="#life">PLK 라이프</a><a href="https://www.pacificlinks.co.kr/life/lounge" target="_blank" rel="noopener">PLK Lounge</a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener">PLK Mall</a><a href="https://www.pacificlinks.co.kr/life/junior-cup" target="_blank" rel="noopener">Junior PLK CUP</a><a href="https://www.pacificlinks.co.kr/media/sponsorship" target="_blank" rel="noopener">대회·스폰서십</a><a href="https://www.pacificlinks.co.kr/app" target="_blank" rel="noopener">앱 다운로드</a></div><div><a href="#news">소식</a><a href="#news">뉴스와 공지</a><a href="#gallery">지사 갤러리</a><a href="https://www.pacificlinks.co.kr/media/newsletter" target="_blank" rel="noopener">뉴스레터</a><a href="https://blog.naver.com/gssemgroup" target="_blank" rel="noopener">지사 블로그</a><a href="#faq">자주 묻는 질문</a></div><div><a href="#company">회사소개</a><a href="#manager">수도권지사장 소개</a><a href="#company">퍼시픽링스 코리아</a><a href="#film">브랜드 필름</a><a href="https://www.pacificlinks.co.kr/company/business" target="_blank" rel="noopener">사업 영역</a><a href="https://www.pacificlinks.co.kr/company/networks" target="_blank" rel="noopener">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용</a></div></div>
+<div class="footnav"><div><a href="#membership">멤버십</a><a href="#membership">멤버십 혜택</a><a href="#products">8개 상품 안내</a><a href="membership/join/">입회 방법</a><a href="https://www.pacificlinks.co.kr/membership/rule" target="_blank" rel="noopener">이용관리규정</a><a href="#contact">지사 상담</a></div><div><a href="#golf">골프장</a><a href="#finder">해외 골프장 찾기</a><a href="golf/korea/">국내 골프장</a><a href="golf/featured/">추천 명문 코스</a></div><div><a href="#travel">골프 여행</a><a href="travel/major/">메이저 대회 투어</a><a href="https://tourlinks.co.kr/overseas/index/4250" target="_blank" rel="noopener">해외 골프 여행</a><a href="https://tourlinks.co.kr/overseas/index/4261" target="_blank" rel="noopener">국내 골프 여행</a><a href="concierge/">컨시어지</a><a href="concierge/#cases">이용 사례</a></div><div><a href="#life">PLK 라이프</a><a href="life/lounge/">PLK Lounge</a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener">PLK Mall</a><a href="life/sports/#junior">Junior PLK CUP</a><a href="life/sports/#team">대회·스폰서십</a><a href="#install" data-open="install" aria-haspopup="dialog">앱 다운로드</a></div><div><a href="#news">소식</a><a href="news/">뉴스와 공지</a><a href="#gallery">지사 갤러리</a><a href="news/#letters">뉴스레터</a><a href="https://blog.naver.com/gssemgroup" target="_blank" rel="noopener">지사 블로그</a><a href="#faq">자주 묻는 질문</a></div><div><a href="#company">회사소개</a><a href="#manager">수도권지사장 소개</a><a href="company/">퍼시픽링스 코리아</a><a href="#film">브랜드 필름</a><a href="company/#business">사업 영역</a><a href="company/#networks">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용</a></div></div>
 <div class="footcontact"><b>수도권지사 강현식 지사장 <a href="tel:01047342000">010-4734-2000</a></b><span>예약 <a href="tel:15229980">1522-9980</a></span><span>여행 <a href="tel:15221621">1522-1621</a></span></div>
 <div class="business"><div><a href="https://www.pacificlinks.co.kr/privacy" target="_blank" rel="noopener"><strong>개인정보처리방침</strong></a> &nbsp; <a href="https://www.pacificlinks.co.kr/membership/rule" target="_blank" rel="noopener">이용관리규정</a>
 <p>퍼시픽링스코리아 유한책임회사 &nbsp; 대표 장옥영 &nbsp; 사업자등록번호 481-88-03349<br>서울특별시 강남구 역삼로 235 위너스빌딩 &nbsp; 통신판매업 신고 제2024-서울강남-06189호</p>
@@ -1574,39 +1623,50 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 <a class="kakao" href="https://pf.kakao.com/_xbHxkQs/chat" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-bubble"></use></svg>카톡 상담</a>
 </nav>
 <a href="#top" class="mobileTop sq" aria-label="맨 위로"><svg class="ic" aria-hidden="true"><use href="#ic-up"></use></svg></a>
-<dialog id="detail" aria-labelledby="guideTitle">
-<div class="readerHead" tabindex="-1" autofocus>
-  <button class="skip" id="guideSkip">상품 내용 바로가기</button>
-  <div class="wrap">
-    <button id="toHome" aria-label="수도권지사 홈"><img width="200" height="28" src="proposal/media/logo.svg" alt="퍼시픽링스 코리아"></button>
-    <b id="guideTitle">멤버십 상품 안내</b>
-    <div class="readerTools">
-      <button class="textlink" id="toList"><svg class="ic" aria-hidden="true"><use href="#ic-book"></use></svg><span>상품 목록</span></button>
-      <button class="textlink" id="doPrint" aria-label="선택한 가입 구성 인쇄 또는 PDF 저장"><svg class="ic" aria-hidden="true"><use href="#ic-print"></use></svg><span>인쇄<span class="wideText"> · PDF 저장</span></span></button>
-      <button class="sq" id="exitGuide" aria-label="상품 안내 닫기" data-dismiss><svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg></button>
-    </div>
+<dialog id="detail" class="guideMain" aria-labelledby="guideTitle">
+  <div id="sheetBody" class="clubFrame">
+    <article class="clubCard">
+      <div class="cardTools">
+        <img class="clubBrand" src="proposal/media/logo-white.svg" alt="퍼시픽링스 코리아">
+        <button id="backToChoice" hidden aria-label="상품과 가입 구성으로 돌아가기"><span></span><svg class="ic" aria-hidden="true"><use href="#ic-up"></use></svg></button>
+<button class="sq sideCompare" data-open="compare" title="8개 상품 비교" aria-label="8개 상품 비교"><svg class="ic" aria-hidden="true"><use href="#ic-book"></use></svg></button>        <button class="sq" id="doPrint" title="인쇄 · PDF 저장" aria-label="선택한 가입 구성 인쇄 또는 PDF 저장"><svg class="ic" aria-hidden="true"><use href="#ic-print"></use></svg></button>
+        <button class="sq" id="exitGuide" aria-label="상품 안내 닫기" title="닫기" data-dismiss autofocus><svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg></button>
+      </div>
+      <div class="cardScroll" tabindex="0" role="region" aria-label="상품 조건">
+        <div class="guideCover">
+          <img class="clubPhoto" alt="">
+          <div class="clubCopy">
+            <div class="cardSelector">
+              <h2 id="guideTitle"></h2><svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg>
+              <select id="miniProduct" aria-label="상품 선택" title="다른 상품 선택">
+<option value="life-30" >라이프 30</option><option value="life-50" >라이프 50</option><option value="premium-expire" >프리미엄 소멸형</option><option value="premium-gold" >프리미엄 골드</option><option value="refund-5" >5년 반환형</option><option value="refund-30" >5년 반환형 30</option><option value="lotus-valley" >로터스 밸리</option><option value="wgl-699" >WGL 699</option>              </select>
+            </div>
+            <div class="clubSummary"></div>
+            <div class="inlinePick" id="planPick">
+              <span>가입 구성</span>
+              <div class="inlineSelect"><select id="variant" aria-label="가입 구성"></select><svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></div>
+              <strong id="onlyPlan" hidden></strong>
+            </div>
+            <span id="planStatus" role="status"></span>
+          </div>
+        </div>
+        <div class="fees"></div>
+        <dl class="guideSpecs"></dl>
+        <div class="clubFoot"></div>
+        <details class="cardExtras">
+          <summary><span id="extraLabel"></span><svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary>
+          <div id="planDetails"></div>
+          <a class="sourceLink" id="guideSource" target="_blank" rel="noopener">상품 안내 원문 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+        </details>
+      </div>
+      <div id="cardOptions" role="listbox" hidden></div>
+      <div class="inlineActions">
+        <a id="guidePage" href="membership/product/">상세 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
+        <a class="cardAlt" href="membership/join/" data-join>입회 준비</a>
+        <button class="inlineContact" id="askSide">상담 신청 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button>
+      </div>
+    </article>
   </div>
-</div>
-<div class="wrap readerLayout">
-  <div class="sideGuide">
-    <div class="sideTitle">상품 선택 <small>08</small></div>
-    <nav aria-label="상품 선택" class="guideNav">
-<button data-detail="life-30"><span>01</span>라이프 30<svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><button data-detail="life-50"><span>02</span>라이프 50<svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><button data-detail="premium-expire"><span>03</span>프리미엄 소멸형<svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><button data-detail="premium-gold"><span>04</span>프리미엄 골드<svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><button data-detail="refund-5"><span>05</span>5년 반환형<svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><button data-detail="refund-30"><span>06</span>5년 반환형 30<svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><button data-detail="lotus-valley"><span>07</span>로터스 밸리<svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><button data-detail="wgl-699"><span>08</span>WGL 699<svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button>    </nav>
-    <button class="sideCompare" data-open="compare"><svg class="ic" aria-hidden="true"><use href="#ic-rounds"></use></svg>8개 상품 비교</button>
-    <div class="guideManager"><img alt="" width="63" height="63" src="proposal/media/manager.png"><div><small>수도권지사</small><b>강현식 지사장</b><a href="tel:01047342000">010-4734-2000</a></div></div>
-    <button class="btn primary" id="askSide">이 상품 상담 신청 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button>
-  </div>
-  <div class="guideMain">
-    <div class="miniPick"><label for="miniProduct">상품 선택</label><select id="miniProduct" name="product" aria-label="상품 선택"><option value="life-30">01 &nbsp; 라이프 30</option><option value="life-50">02 &nbsp; 라이프 50</option><option value="premium-expire">03 &nbsp; 프리미엄 소멸형</option><option value="premium-gold">04 &nbsp; 프리미엄 골드</option><option value="refund-5">05 &nbsp; 5년 반환형</option><option value="refund-30">06 &nbsp; 5년 반환형 30</option><option value="lotus-valley">07 &nbsp; 로터스 밸리</option><option value="wgl-699">08 &nbsp; WGL 699</option></select>
-    <button data-open="compare"><svg class="ic" aria-hidden="true"><use href="#ic-rounds"></use></svg> 비교</button></div>
-    <div class="planPick" id="planPick"></div>
-    <div id="heroSlot" tabindex="-1"><div id="sheetBody"></div></div>
-    <div id="planDetails"></div>
-    <a class="textlink" href="membership/join/" data-join>선택한 구성으로 입회 준비 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
-    <div class="guideEnd"><button class="textlink" id="prevProduct"><svg class="ic" aria-hidden="true"><use href="#ic-prev"></use></svg><span></span></button><button class="textlink" id="nextProduct"><span></span><svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button></div>
-  </div>
-</div>
-<div class="mobileAsk"><a class="btn outline" href="tel:01047342000"><svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg>전화 상담</a><button class="btn primary" id="askMobile">이 상품 상담 신청 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button></div>
 </dialog>
 <div id="paper"></div>
 <template id="plkArt"><svg class="plkArt" viewBox="0 0 1000 630" width="1000" height="630" aria-hidden="true"><use href="#plk-platinum"/></svg></template>
@@ -1617,8 +1677,25 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 <div class="tableWrap" tabindex="0" aria-label="상품별 조건 비교"><table><thead><tr><th>상품</th><th>기간</th><th>이용 횟수</th><th>가입 구성</th><th>입회비·회원가</th><th>연회비</th><th>주요 혜택</th></tr></thead><tbody>
 <tr><th scope="row"><button class="textlink" data-detail="life-30">라이프 30 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><button class="textlink" data-detail="life-50">라이프 50 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><button class="textlink" data-detail="premium-expire">프리미엄 소멸형 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><button class="textlink" data-detail="premium-gold">프리미엄 골드 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><button class="textlink" data-detail="refund-5">5년 반환형 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><button class="textlink" data-detail="refund-30">5년 반환형 30 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><button class="textlink" data-detail="lotus-valley">로터스 밸리 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><button class="textlink" data-detail="wgl-699">WGL 699 <svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
 <p class="note">구성을 바꾸지 않은 상품은 첫 번째 옵션으로 표시합니다.</p>
-<div class="actions center"><button type="button" class="btn primary" data-contact="">상품 선택 상담<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button></div></div></dialog>
-<dialog id="alerts" aria-labelledby="altitle"><div class="dialog-head"><b id="altitle">멤버십 알림</b><button class="sq" data-dismiss aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg></button></div><div class="dialog-inner">
+<div class="actions center"><button type="button" class="btn primary" data-contact="">상품 선택 상담<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button></div></div></dialog><dialog id="install" aria-labelledby="installTitle">
+  <div class="dialog-head"><b id="installTitle">퍼시픽링스 앱 설치</b><button class="sq" data-dismiss aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg></button></div>
+  <div class="dialog-inner">
+    <p class="tag">PACIFICLINKS APP</p>
+    <h3>예약부터 이용 내역까지</h3>
+    <p>회원 전용 앱에서 골프장을 찾고 예약 현황을 확인하세요.</p>
+    <div class="storeGrid">
+      <a href="https://apps.apple.com/kr/app/id1596031504" target="_blank" rel="noopener" aria-label="아이폰 App Store에서 설치하기 (새 창)">
+        <b>아이폰</b><img alt="App Store 설치 QR 코드" width="152" height="152" src="proposal/media/app-apple.png">
+        <span>App Store <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></span>
+      </a>
+      <a href="https://play.google.com/store/apps/details?id=kr.co.pacificlinks.mapp" target="_blank" rel="noopener" aria-label="안드로이드 Google Play에서 설치하기 (새 창)">
+        <b>안드로이드</b><img alt="Google Play 설치 QR 코드" width="152" height="152" src="proposal/media/app-google.png">
+        <span>Google Play <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></span>
+      </a>
+    </div>
+    <p class="qrHelp">휴대폰 카메라로 QR 코드를 스캔하거나 스토어를 선택하세요.</p>
+  </div>
+</dialog><dialog id="alerts" aria-labelledby="altitle"><div class="dialog-head"><b id="altitle">멤버십 알림</b><button class="sq" data-dismiss aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg></button></div><div class="dialog-inner">
 <button class="alertitem" data-detail="lotus-valley"><b>로터스 밸리</b><span>태국에서 즐기는 골프와 5년간의 리조트 혜택</span><svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><button class="alertitem" data-detail="life-50"><b>라이프 50</b><span>법인 프로모션과 개인·1+1 구성 알아보기</span><svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><button class="alertitem" data-detail="refund-30"><b>5년 반환형 30</b><span>전국·영남권·호남권별 입회금 확인하기</span><svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button></div></dialog>
 <dialog id="inquiry" aria-labelledby="it"><div class="dialog-head"><b id="it">지사장 상담 및 자료 요청</b><button class="sq" data-dismiss aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg></button></div><div class="dialog-inner">
 <div class="adviser"><img src="proposal/media/manager.png" alt=""><div><small>퍼시픽링스 코리아 수도권지사</small><h3>강현식 지사장</h3><a class="textlink" href="tel:01047342000">010-4734-2000</a></div></div>
@@ -1691,8 +1768,11 @@ document.addEventListener('click',e=>{
   if(!b)return;
   const d=b.dataset;
   if(b.matches('[data-dismiss]'))b.closest('dialog').close();
+  else if(d.open){
+    if(b.tagName==='A')e.preventDefault();
+    openBox(d.open);
+  }
   else if(b.closest('#menu')&&b.tagName==='A')at('menu').close();
-  else if(d.open)openBox(d.open);
   else if('contact'in d){
     if(document.body.dataset.entry==='branch')branchInquiry();
     else inquiry(d.contact,storedPlans.get(d.contact)??0,d.event||'');
@@ -1718,9 +1798,31 @@ document.addEventListener('keydown',e=>{
 if(location.protocol==='file:'){
   for(const a of $$('a[href]')){
     const href=a.getAttribute('href');
-    if(href.startsWith('#')||!href.endsWith('/')&&!href.includes('/#')||href.includes(':'))continue;
-    a.setAttribute('href',href.replace(/\/(?=#|$)/,'/index.html'));
+    if(href.startsWith('#')||href.includes(':'))continue;
+    a.setAttribute('href',href.replace(/\/(?=[?#]|$)/,'/index.html'));
   }
+}
+
+if(location.hash==='#install')addEventListener('DOMContentLoaded',()=>openBox('install'),{once:true});function updateComparison(){
+  for(const row of $$('#compare tbody tr')){
+    const id=$('[data-detail]',row).dataset.detail;
+    const p=items.find(p=>p.id===id),i=storedPlans.get(id)??0;
+    const [name,fee,annual]=p.options[i],plan=p.conditions?.[i];
+    const term=plan?.term||p.term;
+    const rounds=id==='lotus-valley'?p.rounds:plan?.rounds||p.rounds;
+    const price=id==='wgl-699'&&i?'월 '+money(fee)+' × 12개월':money(fee);
+    const values=[term,rounds,name,price,annual?money(annual):'미표기',p.benefit];
+    $('.comparePlan',row).textContent=name;
+    values.forEach((value,j)=>row.cells[j+1].textContent=value);
+  }
+}
+function setCompare(col){
+  selectBtn('[data-column]',document.querySelector('[data-column="'+col+'"]'));
+  document.querySelectorAll('.tableWrap tr').forEach(row=>Array.from(row.cells).forEach((c,n)=>{
+    c.hidden=col!=='all'&&n!==0&&n+1!==Number(col);
+  }));
+  $('.tableWrap').classList.toggle('single',col!=='all');
+  $('.tableWrap').scrollLeft=0;
 }const me=at('video'),hero=at('hero'),stage=at('cinema'),movie=at('movie'),controls=at('controls'),mobile=matchMedia('(max-width:860px),(max-height:560px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const source=$('#movieData');
 const movieSrc=source?source.textContent.trim():(mobile.matches?me.dataset.sd:me.dataset.hd);
@@ -1863,35 +1965,6 @@ function visitProducts(group,id){
   chooseGroup(group);
   (id?at('p-'+id):at('products')).scrollIntoView();
 }
-function updateComparison(){
-  for(const row of $$('#compare tbody tr')){
-    const id=$('[data-detail]',row).dataset.detail;
-    const p=items.find(p=>p.id===id),i=storedPlans.get(id)??0;
-    const [name,fee,annual]=p.options[i],plan=p.conditions?.[i];
-    const term=plan?.term||p.term;
-    const rounds=id==='lotus-valley'?p.rounds:plan?.rounds||p.rounds;
-    const price=id==='wgl-699'&&i?'월 '+money(fee)+' × 12개월':money(fee);
-    const values=[term,rounds,name,price,annual?money(annual):'미표기',p.benefit];
-    $('.comparePlan',row).textContent=name;
-    values.forEach((value,j)=>row.cells[j+1].textContent=value);
-  }
-}
-function setCompare(col){
-  selectBtn('[data-column]',document.querySelector('[data-column="'+col+'"]'));
-  document.querySelectorAll('.tableWrap tr').forEach(row=>Array.from(row.cells).forEach((c,n)=>{
-    c.hidden=col!=='all'&&n!==0&&n+1!==Number(col);
-  }));
-  $('.tableWrap').classList.toggle('single',col!=='all');
-  $('.tableWrap').scrollLeft=0;
-}
-// Product information, screen & A4. Prices are read directly from the home-page catalogue.
-const reader=at('detail');
-let currentId='', currentOption=0, returnHash='#top';
-function saveRoute(hash){
-  try{if(location.hash!==hash)history.replaceState(null,'',hash)}catch{}
-}
-reader.addEventListener('close',()=>{if(!reader.open)saveRoute(returnHash)});
-at('guideSkip').onclick=()=>{at('heroSlot').focus();reader.scrollTop=0};
 const feeText=n=>(Number(n.replaceAll(',',''))*10000).toLocaleString('ko-KR')+'원';
 const clubSymbols={
   life:'event_available',wallet:'account_balance_wallet',coins:'payments',date:'hourglass_top',flag:'golf_course',
@@ -1927,12 +2000,15 @@ function clubContent(p,i){
     clubFoot:'<b>수도권지사'+(choice?'　·　'+choice:'')+'</b><span>'+p.tax.replace('VAT','부가세')+'</span>'
   };
 }
+function productPhoto(p){
+  return branchReader?$('option[value="'+p.id+'"]',miniProduct).dataset.photo:$('.productPhoto',at('p-'+p.id)).src;
+}
 function clubCard(p,i){
-  const image=$('.productPhoto',at('p-'+p.id)).src;
+  const image=productPhoto(p);
   const content=clubContent(p,i);
   return '<div class="clubFrame"><article class="clubCard" data-club="'+p.id+'">'+
     '<div class="guideCover"><img class="clubPhoto" alt="" src="'+image+'">'+
-    '<div class="clubCopy"><img class="clubBrand" src="'+$('.footlogo img').src+'" alt="퍼시픽링스 코리아">'+
+    '<div class="clubCopy"><img class="clubBrand" src="'+(at('plkArt').dataset.brand||$('.footlogo img').src)+'" alt="퍼시픽링스 코리아">'+
     '<h2>'+p.name+'</h2><div class="clubSummary">'+content.clubSummary+'</div></div>'+at('plkArt').innerHTML+'</div>'+
     '<div class="fees">'+content.fees+'</div>'+
     '<dl class="guideSpecs">'+content.guideSpecs+'</dl>'+
@@ -1969,7 +2045,227 @@ function finePrint(p,i){
 }
 
 // Keep the printable reader and the scrolling catalogue on the same plan data.
+function linkJoinPlan(id,index){
+  for(const link of $$('a[data-join],a[href*="membership/join"]')){
+    const url=new URL(link.href);
+    url.searchParams.set('plan',id+'/'+(index+1));
+    link.href=url.href;
+  }
+}
+function paperPage(p,i=0){
+  return '<article class="sheet" data-product="'+p.id+'">'+clubCard(p,i)+
+  otherPrices(p,i,true)+finePrint(p,i)+
+  '<div class="paperEnd"><b>퍼시픽링스 코리아 수도권지사 &nbsp; · &nbsp; 강현식 지사장</b><a href="tel:01047342000">'+icon('phone')+' 010-4734-2000</a></div></article>';
+}
+function planSummary(p,i){
+  return [p.name,p.options[i][0],money(p.options[i][1]),p.conditions[i].rounds].join(', ');
+}
+
+// Product information, screen & A4. Prices are read directly from the home-page catalogue.
+const reader=at('detail');
+const branchReader=document.body.dataset.entry==='branch';
+const applyChoice=at('applyChoice');
+const drafts=new Map();
+let currentId='', currentOption=0, returnHash='#top';
+function saveRoute(hash){
+  try{if(location.hash!==hash)history.replaceState(null,'',hash)}catch{}
+}
+reader.addEventListener('close',()=>{if(!reader.open&&!branchReader)saveRoute(returnHash)});
+const modalCard=$('.clubCard',reader),cardScroll=$('.cardScroll',reader);
+const miniProduct=at('miniProduct'),variant=at('variant');
+// Keep the selects as the catalogue model. Both controls share one in-card list.
+const cardOptions=at('cardOptions');
+let picker=null;
+function closePicker(){
+  if(!picker)return;
+  picker.trigger.setAttribute('aria-expanded','false');
+  picker.trigger.removeAttribute('aria-activedescendant');
+  cardOptions.hidden=true;
+  picker=null;
+}
+function highlightChoice(index){
+  const node=cardOptions.children[index];
+  if(!node)return;
+  $('.active',cardOptions)?.classList.remove('active');
+  node.classList.add('active');
+  picker.index=index;
+  picker.trigger.setAttribute('aria-activedescendant',node.id);
+  if(node.offsetTop<cardOptions.scrollTop)cardOptions.scrollTop=node.offsetTop;
+  else if(node.offsetTop+node.offsetHeight>cardOptions.scrollTop+cardOptions.clientHeight)
+    cardOptions.scrollTop=node.offsetTop+node.offsetHeight-cardOptions.clientHeight;
+}
+function commitChoice(index){
+  const {select,trigger}=picker;
+  closePicker();
+  if(select.selectedIndex!==index){
+    select.selectedIndex=index;
+    select.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  trigger.focus({preventScroll:true});
+}
+function openPicker(select,trigger){
+  closePicker();
+  picker={select,trigger};
+  cardOptions.setAttribute('aria-label',select.getAttribute('aria-label'));
+  cardOptions.classList.toggle('paired',select.length>4);
+  cardOptions.replaceChildren(...Array.from(select.options,(option,i)=>{
+    const row=document.createElement('div');
+    row.id='cardChoice-'+i;
+    row.setAttribute('role','option');
+    row.setAttribute('aria-selected',option.selected);
+    row.dataset.value=option.value;
+    row.textContent=option.text;
+    if(option.selected)row.insertAdjacentHTML('beforeend',icon('check'));
+    return row;
+  }));
+  const edge=modalCard.getBoundingClientRect().top;
+  const limit=$('.inlineActions',modalCard).getBoundingClientRect().top-edge-10;
+  const top=Math.max(10,Math.min(trigger.getBoundingClientRect().bottom-edge+8,limit-148));
+  cardOptions.style.top=top+'px';
+  cardOptions.style.maxHeight=Math.max(48,limit-top)+'px';
+  cardOptions.hidden=false;
+  trigger.setAttribute('aria-expanded','true');
+  highlightChoice(select.selectedIndex);
+}
+function cardPicker(select){
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='cardTrigger';
+  button.setAttribute('role','combobox');
+  button.setAttribute('aria-controls','cardOptions');
+  button.setAttribute('aria-expanded','false');
+  select.tabIndex=-1;
+  select.setAttribute('aria-hidden','true');
+  select.parentElement.append(button);
+  button.onclick=()=>picker?.trigger===button?closePicker():openPicker(select,button);
+  button.onblur=closePicker;
+  button.onkeydown=e=>{
+    const key=e.key;
+    if(key==='Escape'&&picker){
+      e.preventDefault();
+      closePicker();
+    }else if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End'].includes(key)){
+      e.preventDefault();
+      if(!picker)openPicker(select,button);
+      const columns=getComputedStyle(cardOptions).gridTemplateColumns.split(' ').length;
+      const steps={ArrowDown:columns,ArrowUp:-columns,ArrowLeft:-1,ArrowRight:1};
+      highlightChoice(key==='Home'?0:key==='End'?select.length-1:picker.index+steps[key]);
+    }else if(picker&&(key==='Enter'||key===' ')){
+      e.preventDefault();
+      commitChoice(picker.index);
+    }
+  };
+  return button;
+}
+const productTrigger=cardPicker(miniProduct),planTrigger=cardPicker(variant);
+cardOptions.onmousedown=e=>e.preventDefault();
+cardOptions.onclick=e=>{
+  const row=e.target.closest('[role="option"]');
+  if(row&&picker)commitChoice([...cardOptions.children].indexOf(row));
+};
+reader.addEventListener('pointerdown',e=>{
+  if(picker&&!cardOptions.contains(e.target)&&e.target!==picker.trigger)closePicker();
+});
+reader.addEventListener('close',closePicker);
+window.addEventListener('resize',closePicker);
+cardScroll.addEventListener('scroll',closePicker,{passive:true});
+$('.guideCover',reader).append(at('plkArt').content.cloneNode(true));
+const backToChoice=at('backToChoice');
+function updateScroll(){
+  modalCard.classList.toggle('scrolledCard',cardScroll.scrollTop>4);
+  backToChoice.hidden=cardScroll.scrollTop<at('planPick').offsetHeight+90;
+  modalCard.classList.toggle('moreBelow',cardScroll.scrollTop+cardScroll.clientHeight<cardScroll.scrollHeight-4);
+}
+backToChoice.onclick=()=>{
+  cardScroll.scrollTop=0;
+  productTrigger.focus({preventScroll:true});
+};
+cardScroll.addEventListener('scroll',updateScroll,{passive:true});
+new ResizeObserver(updateScroll).observe(cardScroll);
+const cardExtras=$('.cardExtras',reader);
+cardExtras?.addEventListener('toggle',updateScroll);
 const inlineMode=matchMedia('screen and (max-width:767px)');
+function linkProductPage(id,index){
+  const links=$$('[data-product-link="'+id+'"]');
+  if(at('guidePage'))links.push(at('guidePage'));
+  for(const link of links){
+    const url=new URL(link.href);
+    url.searchParams.set('plan',id+'/'+(index+1));
+    link.href=url.href;
+  }
+}
+function renderPlan(p,i){
+  currentOption=i;
+  linkProductPage(p.id,i);
+  if(applyChoice)drafts.set(p.id,i);
+  else{
+    storedPlans.set(p.id,i);
+    linkJoinPlan(p.id,i);
+  }
+  if(!branchReader){
+    if(inlineMode.matches)renderInline(p,i);
+    saveRoute('#'+p.id+(i?'/'+(i+1):''));
+  }
+  variant.selectedIndex=i;
+  productTrigger.setAttribute('aria-label','상품 선택, '+p.name);
+  planTrigger.setAttribute('aria-label','가입 구성, '+p.options[i][0]);
+  for(const [part,html] of Object.entries(clubContent(p,i))){
+    $('.'+part,modalCard).innerHTML=html;
+  }
+  at('planDetails').innerHTML=otherPrices(p,i,false)+finePrint(p,i);
+  at('paper').innerHTML=paperPage(p,i);
+  at('planStatus').textContent=planSummary(p,i);
+  $('span',backToChoice).textContent=p.name+' · '+p.options[i][0];
+  if(reader.open)requestAnimationFrame(updateScroll);
+}
+function detail(id){
+  const pos=items.findIndex(p=>p.id===id);
+  if(pos<0)return;
+  const p=items[pos];
+  if(inlineMode.matches&&!reader.open&&document.body.dataset.entry==='home'){
+    $('dialog[open]')?.close();
+    renderInline(p,storedPlans.get(id)??0);
+    linkJoinPlan(id,storedPlans.get(id)??0);
+    visitProducts('0',id);
+    return;
+  }
+  if(!reader.open)drafts.clear();
+  if(!reader.open&&!branchReader)returnHash=location.hash&&!items.some(row=>location.hash.split('/')[0]==='#'+row.id)?location.hash:'#top';
+  const other=$('dialog[open]:not(#detail)');
+  if(other)other.close();
+  currentId=id;
+  miniProduct.value=id;
+  modalCard.dataset.club=id;
+  $('.clubPhoto',modalCard).src=productPhoto(p);
+  at('guideTitle').textContent=p.name;
+  const multiple=p.options.length>1;
+  variant.replaceChildren(...p.options.map(([name],i)=>new Option(name,i)));
+  variant.parentElement.hidden=!multiple;
+  at('onlyPlan').hidden=multiple;
+  at('onlyPlan').textContent=multiple?'':p.options[0][0];
+  if(cardExtras){
+    at('extraLabel').textContent=multiple?'구성별 가격과 이용 전 확인 사항':'이용 전 확인 사항';
+    cardExtras.open=false;
+  }
+  at('guideSource').href='https://www.pacificlinks.co.kr/membership/product#'+id;
+  renderPlan(p,drafts.get(id)??storedPlans.get(id)??0);
+  if(!reader.open)openBox('detail');
+  cardScroll.scrollTop=0;
+  updateScroll();
+}
+miniProduct.onchange=()=>detail(miniProduct.value);
+variant.onchange=()=>renderPlan(items.find(p=>p.id===currentId),variant.selectedIndex);
+reader.addEventListener('click',e=>{
+  const button=e.target.closest('[data-plan]');
+  if(!button)return;
+  renderPlan(items.find(p=>p.id===currentId),Number(button.dataset.plan));
+  if(cardExtras)cardExtras.open=false;
+  cardScroll.scrollTop=0;
+  planTrigger.focus({preventScroll:true});
+});
+at('doPrint').onclick=()=>window.print();
+at('askSide').onclick=()=>inquiry(currentId,currentOption);
+
 if(window.frameElement?.id==='site'&&location.href==='about:srcdoc'){
   root.classList.add('phonePreview');
   const thumb=document.createElement('span');
@@ -1990,17 +2286,11 @@ if(window.frameElement?.id==='site'&&location.href==='about:srcdoc'){
   },{passive:true});
 }
 const guideGroups=$('.guideGroups');
-function linkJoinPlan(id,index){
-  for(const link of $$('a[data-join],a[href*="membership/join"]')){
-    const url=new URL(link.href);
-    url.searchParams.set('plan',id+'/'+(index+1));
-    link.href=url.href;
-  }
-}
 const guideJump=$('.guideJump'),jumpProduct=at('jumpProduct');
 const panels=$$('.inlineGuide');
 jumpProduct.onchange=()=>visitProducts('0',jumpProduct.value);
 function renderInline(p,i){
+  linkProductPage(p.id,i);
   const panel=at('guide-'+p.id);
   if(panel.dataset.index===String(i))return;
   panel.dataset.index=i;
@@ -2060,76 +2350,6 @@ for(const p of items){
 }
 inlineMode.addEventListener('change',syncGuides);
 syncGuides();
-function paperPage(p,i=0){
-  return '<article class="sheet" data-product="'+p.id+'">'+clubCard(p,i)+
-  otherPrices(p,i,true)+finePrint(p,i)+
-  '<div class="paperEnd"><b>퍼시픽링스 코리아 수도권지사 &nbsp; · &nbsp; 강현식 지사장</b><a href="tel:01047342000">'+icon('phone')+' 010-4734-2000</a></div></article>';
-}
-function planSummary(p,i){
-  return [p.name,p.options[i][0],money(p.options[i][1]),p.conditions[i].rounds].join(', ');
-}
-function renderPlan(p,i){
-  currentOption=i;storedPlans.set(p.id,i);
-  linkJoinPlan(p.id,i);
-  if(inlineMode.matches)renderInline(p,i);
-  saveRoute('#'+p.id+(i?'/'+(i+1):''));
-  const v=at('variant');
-  if(v)v.selectedIndex=i;
-  for(const tab of $$('#planPick [data-plan]'))tab.setAttribute('aria-pressed',String(+tab.dataset.plan===i));
-  at('sheetBody').innerHTML=clubCard(p,i);
-  at('planDetails').innerHTML=otherPrices(p,i,false)+finePrint(p,i)+
-    '<a class="sourceLink" href="https://www.pacificlinks.co.kr/membership/product#'+p.id+'" target="_blank" rel="noopener">상품 안내 원문 보기 '+icon('diag')+'</a>';
-  at('paper').innerHTML=paperPage(p,i);
-  at('planStatus').textContent=planSummary(p,i);
-}
-function detail(id){
-  const pos=items.findIndex(p=>p.id===id);
-  if(pos<0)return;
-  const p=items[pos];
-  if(inlineMode.matches&&!reader.open&&document.body.dataset.entry==='home'){
-    $('dialog[open]')?.close();
-    renderInline(p,storedPlans.get(id)??0);
-    linkJoinPlan(id,storedPlans.get(id)??0);
-    visitProducts('0',id);
-    return;
-  }
-  if(!reader.open)returnHash=location.hash&&!items.some(row=>location.hash.split('/')[0]==='#'+row.id)?location.hash:'#top';
-  const jumpFromEnd=!!document.activeElement.closest('.guideEnd');
-  const other=$('dialog[open]:not(#detail)');
-  if(other)other.close();
-  currentId=id;
-  for(const tab of $$('.guideNav button'))tab.setAttribute('aria-current',String(tab.dataset.detail===id));
-  at('miniProduct').value=id;
-  const opts=p.options;
-  let html=opts.length>3?'<select id="variant" name="variant" aria-label="가입 구성">'+opts.map(([name])=>'<option>'+name+'</option>').join('')+'</select>':
-    opts.length===1?'<b>'+opts[0][3]+'</b>':'<div class="segments" role="group" aria-label="가입 구성">'+opts.map(([name],k)=>'<button data-plan="'+k+'">'+name+'</button>').join('')+'</div>';
-  at('planPick').innerHTML='<strong>가입 구성</strong>'+html+'<small>'+p.tax+'</small><span role="status" id="planStatus"></span>';
-  if(at('variant'))at('variant').onchange=e=>renderPlan(p,e.target.selectedIndex);
-  renderPlan(p,storedPlans.get(id)??0);
-  for(const [key,dir] of [['prevProduct',-1],['nextProduct',1]]){
-    const q=items[(pos+dir+items.length)%items.length];
-    at(key).dataset.detail=q.id;
-    $('span',at(key)).textContent=q.name;
-  }
-  if(!reader.open)openBox('detail');
-  if(jumpFromEnd)at('heroSlot').focus({preventScroll:true});
-  reader.scrollTop=0;
-}
-at('miniProduct').onchange=e=>detail(e.target.value);
-reader.addEventListener('click',e=>{
-  const b=e.target.closest('[data-plan]');
-  if(!b)return;
-  const fromList=b.closest('.morePrices');
-  renderPlan(items.find(p=>p.id===currentId),+b.dataset.plan);
-  if(fromList){
-    reader.scrollTop=0;
-    (at('variant')||$('#planPick [aria-pressed=true]')).focus({preventScroll:true});
-  }
-});
-at('doPrint').onclick=()=>window.print();
-at('askSide').onclick=at('askMobile').onclick=()=>inquiry(currentId,currentOption);
-at('toList').onclick=()=>{returnHash='#products';reader.close();chooseGroup('0');at('products').scrollIntoView({behavior:'instant'})};
-at('toHome').onclick=()=>{returnHash='#top';reader.close();window.scrollTo({top:0,behavior:'instant'})};
 
 function homeAction(b,d){
   if(d.column)setCompare(d.column);

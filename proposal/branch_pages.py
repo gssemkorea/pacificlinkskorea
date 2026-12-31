@@ -1,5 +1,9 @@
 """Local detail pages. Route aliases match the existing navigation data."""
+import sections
+
 PAGES = {
+    **sections.PAGES,
+    'product': dict(path='membership/product', title='멤버십 상품 안내'),
     'join': dict(path='membership/join', title='입회 안내', en='HOW TO JOIN', group='membership', parent='멤버십',
                  intro='멤버십 선택부터 회원카드 발급까지, 입회 과정을 한눈에 살펴보세요.',
                  action='입회 준비하기', contact='강현식 지사장과 입회를 준비하세요'),
@@ -42,11 +46,14 @@ FAQ = {
 
 def navigation(home, root='', standalone=False):
     paths={'/'+page['path']:page['path']+'/' for page in PAGES.values()}
+    paths.update(sections.routes(home.news))
     paths.update({'/travel':'travel/major/','/concierge/cases':'concierge/#cases'})
     paths.update({'/travel/major/'+key:'travel/major/#'+code for code,key,*_ in home.tours})
     def local(path):
         return path.startswith('#') or path.partition('#')[0] in paths
     def url(path):
+        if path=='/app':
+            return '#install'
         if path.startswith('#'):
             return ('' if standalone else root)+path
         name,sep,anchor=path.partition('#')
@@ -55,7 +62,7 @@ def navigation(home, root='', standalone=False):
         return home.url(path)
     menus=[]
     for label,key,children in home.menus:
-        links=[(name,{'#featured':'/golf/featured','#travel':'/travel'}.get(path,path)) for name,path in children]
+        links=[(name,{'#featured':'/golf/featured','#travel':'/travel','#company':'/company','#news':'/media/news'}.get(path,path)) for name,path in children]
         menus.append((label,key,links))
     return dict(local=local,url=url,menus=menus)
 
@@ -64,9 +71,10 @@ def render(home,data):
     for key,page in PAGES.items():
         root='../'*len(page['path'].split('/'))
         context=dict(data,**navigation(home,root))
-        context.update(page=page,key=key,root=root,portable=False,questions=FAQ[key],js=home.read('branch.js'),
+        context.update(page=page,key=key,root=root,portable=False,questions=FAQ.get(key,[]),articles=sections.articles(home.news),icons=home.read('icons.svg').replace('</defs>',home.read('leaflet/symbols.svg')+'</defs>'),
+                       js=home.read('leaflet/content.js')+'\n'+(home.read('leaflet/product.js') if key=='product' else home.read('leaflet/guide.js')+'\n'+home.read('branch.js')),
                        asset=lambda name:root+'proposal/media/'+name,
-                       icons=home.read('icons.svg').replace('</defs>',home.read('leaflet/symbols.svg')+'</defs>'),
+                       reader_css='\n'.join(home.read('leaflet/'+f+'.css') for f in ('product' if key=='product' else 'guide','paper','club')).replace('@symbols-url',root+'proposal/media/club-symbols.ttf'),
                        guide_pdf=root+'output/pdf/PLK-Membership.pdf')
         html=template.render(**context).replace('<body id="top">',f'<body id="top" data-entry="branch" data-page="{key}">')
         out=home.ROOT.parent/page['path']/'index.html'

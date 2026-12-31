@@ -9,26 +9,96 @@ errors = []
 
 def load(url):
     response = p.goto(url, wait_until='domcontentloaded')
-    assert response.ok, url
+    assert (response.ok if response else p.url==url and '#' in url), url
     p.evaluate("document.fonts.ready")
     assert not errors, errors
     assert '본사' not in p.content() and 'pacificlinks.korea_official' not in p.content()
-    assert p.locator('a[href="https://www.instagram.com/pacificlinks_/"]').count() == (2 if url==base else 1)
+    if not p.locator('main.productPage').count():
+        assert p.locator('a[href="https://www.instagram.com/pacificlinks_/"]').count() == (2 if url==base else 1)
+    assert not p.locator('a[href="https://www.pacificlinks.co.kr/app"]').count()
 
 def layout(w):
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'), (w,p.url)
-    assert p.eval_on_selector('.branchNav .wrap','e=>e.scrollWidth<=e.clientWidth'),(w,p.url)
+    if p.locator('.branchNav').count():
+        assert p.eval_on_selector('.branchNav .wrap','e=>e.scrollWidth<=e.clientWidth'),(w,p.url)
     clipped = p.evaluate("""() => [...document.querySelectorAll('h1,h2,h3,.branchNav a,.btn,.placeCopy,footer a,.regionButtons button,.services article,.prepAside,.prepBody,.fields label')].filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+2).map(e=>e.innerText.slice(0,25))""")
     assert not clipped,(p.url,w,clipped)
+
+def check_app():
+    before=p.url
+    if mobile:
+        p.locator('[data-open="menu"]').click()
+        p.locator('#menu [data-open=install]').click()
+    else:
+        p.locator('.utility [data-open=install]').click()
+    assert p.locator('#install').is_visible() and not p.locator('#menu').is_visible()
+    assert p.locator('#install .storeGrid a').count()==2
+    assert p.locator('#install img:visible').count()==(0 if mobile else 2)
+    assert p.locator('#install a[href*="id1596031504"]').count()==1
+    assert p.locator('#install a[href*="kr.co.pacificlinks.mapp"]').count()==1
+    p.locator('#install [data-dismiss]').click()
+    assert p.url==before
+
+def editorial(key):
+    if key=='press':
+        assert p.locator('.newsEntry').count()==9
+        for item in p.locator('.newsEntry').all():
+            item.locator('summary').click()
+            assert item.locator('.newsBody').is_visible()
+        load(base+'news/#article-10361')
+        p.reload()
+        p.wait_for_selector('#article-10361[open]')
+        p.locator('#article-10361 [data-contact]').click()
+        assert '홈페이지' in p.input_value('#message')
+        p.keyboard.press('Escape')
+    elif key=='lounge':
+        p.locator('[data-studio="광주점"]').click()
+        p.select_option('[data-answer="프로그램"]',label='클럽 피팅')
+        p.fill('[data-answer="희망 일시"]','토요일 오전')
+        p.locator('#prepare [data-contact]').click()
+        assert all(v in p.input_value('#message') for v in ['광주점','클럽 피팅','토요일 오전'])
+        p.keyboard.press('Escape')
+    elif key=='company':
+        assert p.locator('#business .brands>div').count()==8
+        assert p.locator('#networks a[href^="https://map.naver"]').count()==6
+    elif key=='sports':
+        assert p.locator('#junior a[href="https://plkcup.com/"]').count()
+        assert p.locator('#team figure').count()==2
+    for a in p.locator('.branchNav a').all():
+        a.click()
+        p.wait_for_function("hash=>location.hash===hash",arg=a.get_attribute('href'))
+    p.locator('#contact [data-contact]').click()
+    assert p.locator('#inquiry').is_visible()
+    p.keyboard.press('Escape')
+    assert not errors, errors
+    print(width,key,'OK',flush=True)
 
 def check_branch(key):
     load(base+paths[key])
     assert p.locator('h1').inner_text()==PAGES[key]['title']
-    assert p.locator('.mobilebar').is_visible()==mobile
+    assert p.locator('.mobileAsk' if key=='product' else '.mobilebar').is_visible()==mobile
     if not mobile:
         for w in [320,360,390,430,768,1024,1440]:
             p.set_viewport_size(dict(width=w,height=950))
             layout(w)
+    if key=='product':
+        assert p.is_visible('main.productPage') and not p.locator('dialog[open]').count()
+        if mobile:
+            p.select_option('#miniProduct','premium-expire')
+        else:
+            p.click('.guideNav [data-detail="premium-expire"]')
+        p.click('#planDetails [data-plan="7"]')
+        p.reload()
+        assert p.input_value('#miniProduct')=='premium-expire' and p.evaluate('currentOption')==7
+        p.click('#askMobile' if mobile else '#askSide')
+        assert p.input_value('#interest')=='premium-expire' and p.input_value('#pick')=='7'
+        p.keyboard.press('Escape')
+        print(width,key,'OK',flush=True)
+        return
+    check_app()
+    if 'sections' in PAGES[key]:
+        editorial(key)
+        return
     p.locator('.branchTitle a[href="#prepare"]').click()
     p.wait_for_function("Math.abs(document.querySelector('#prepare').getBoundingClientRect().top-document.querySelector('.branchNav').getBoundingClientRect().bottom)<24")
     if key=='join':
@@ -39,7 +109,7 @@ def check_branch(key):
               for(const [i,values] of item.options.entries()){
                 option.selectedIndex=i;option.dispatchEvent(new Event('change'));
                 if(!at('joinResult').innerText.includes(money(values[1]))) throw Error(item.id+' wrong fee');
-                if(!at('returnProduct').href.endsWith('#'+item.id+'/'+(i+1))) throw Error(item.id+' link');
+                if(new URL(location.href).searchParams.get('plan')!==item.id+'/'+(i+1)) throw Error(item.id+' link');
                 if(document.body.scrollWidth>innerWidth) throw Error(item.id+' overflow');
                 branchInquiry();
                 if(!msg.value.includes(values[0])) throw Error(item.id+' inquiry');
@@ -104,9 +174,10 @@ def check_branch(key):
 
 def check_root():
     load(base)
+    check_app()
     urls=p.eval_on_selector_all('a[href]','aa=>aa.map(a=>a.href)')
     for path in paths.values():
-        assert base+path in urls,path
+        assert any(u.split('#')[0].split('?')[0]==base+path for u in urls),path
     for url in set(u.split('#')[0] for u in urls if u.startswith(base) and u.split('#')[0]!=base):
         assert p.request.head(url).ok,url
     if mobile:
@@ -124,20 +195,43 @@ def check_root():
         p.locator('.joinRoute a').click()
     else:
         p.locator('#p-life-50 [data-detail]').click()
-        p.locator('#planPick [data-plan="2"]').click()
+        p.click('#planPick .cardTrigger')
+        p.click('#cardOptions [data-value="2"]')
         p.locator('#detail a[data-join]').click()
     p.wait_for_url('**/membership/join/?plan=life-50%2F3')
     assert p.input_value('#joinProduct')=='life-50'
     assert p.eval_on_selector('#joinOption','e=>e.selectedIndex')==2
+    p.evaluate('window.joinDoc=document')
     p.locator('#returnProduct').click()
-    p.wait_for_url('**/#life-50/3')
-    p.wait_for_function("storedPlans.get('life-50')===2")
     if mobile:
-        assert p.eval_on_selector('#guide-life-50 select','e=>e.selectedIndex')==2
+        p.wait_for_selector('#joinInline .clubCard')
+        assert not p.locator('#detail').is_visible()
+        p.select_option('#joinOption',index=0)
+        assert '4,500만원' in p.inner_text('#joinInline')
+        p.click('#returnProduct')
+        assert not p.locator('#joinInline').is_visible()
     else:
-        assert p.evaluate('reader.open&&currentOption===2')
+        p.wait_for_selector('#detail[open]')
+        assert p.evaluate('reader.offsetWidth<innerWidth && currentOption===2')
+        p.click('.cardSelector .cardTrigger')
+        assert p.locator('#cardOptions [role=option]').count()==8
+        p.keyboard.press('Escape')
+        assert p.is_visible('#detail') and not p.is_visible('#cardOptions')
+        p.keyboard.press('Enter')
+        p.click('#cardOptions [data-value="refund-5"]')
+        p.keyboard.press('Escape')
+        assert p.input_value('#joinProduct')=='life-50' and p.evaluate('option.selectedIndex===2')
+        p.click('#returnProduct')
+        p.click('.cardSelector .cardTrigger')
+        p.click('#cardOptions [data-value="refund-5"]')
+        p.click('#planPick .cardTrigger')
+        p.keyboard.press('ArrowDown')
+        p.keyboard.press('Enter')
+        p.click('#applyChoice')
+        assert p.input_value('#joinProduct')=='refund-5' and p.evaluate('option.selectedIndex===1&&!reader.open')
+    assert p.evaluate('window.joinDoc===document')
     assert not errors,errors
-    print(width,'root navigation, PDF and plan round trip OK',flush=True)
+    print(width,'root navigation, PDF and in-place product preview OK',flush=True)
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(channel='chrome',headless=True)

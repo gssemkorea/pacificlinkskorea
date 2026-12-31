@@ -14,10 +14,10 @@ def make():
         p['conditions']=[conditions(p,j) for j in range(len(p['options']))]
     assert sum(len(p['conditions']) for p in products)==25
     t=home.read('main.jinja')
-    t=t[:t.index('<dialog id="detail"')]+get('guide.jinja')+'\n'+t[t.index('<dialog id="compare"'):]
+    t=t[:t.index('<dialog id="detail"')]+get('guide.jinja')+'\n'+t[t.index("{% include 'leaflet/compare.jinja' %}"):]
     t=t.replace("상세 조건 {{icon('arrow')}}","상품 안내서 {{icon('arrow')}}").replace("""class="point">{{icon('check')}}{{p.benefit}}""","""class="point">{{icon('coins' if p.category==3 else 'flag')}}{{p.benefit}}""").replace("""class="point">{{icon('check')}}{{p.points""","""class="point">{{icon('date' if p.category!=4 else 'pin')}}{{p.points""")
     js=home.read('site.js')
-    js=js[:js.index('function detail(id)')]+get('guide.js')+'\n'+js[js.index("function homeAction("):]
+    js=js[:js.index('function detail(id)')]+get('content.js')+'\n'+get('guide.js')+'\n'+get('inline.js')+'\n'+js[js.index("function homeAction("):]
     js+="""
 const [routeId,routeOption]=location.hash.slice(1).split('/');
 if(items.find(p=>p.id===routeId)?.options[Number(routeOption)-1])storedPlans.set(routeId,Number(routeOption)-1);

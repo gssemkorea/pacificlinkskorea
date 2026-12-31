@@ -1,37 +1,53 @@
-<dialog id="detail" aria-labelledby="guideTitle">
-<div class="readerHead" tabindex="-1" autofocus>
-  <button class="skip" id="guideSkip">상품 내용 바로가기</button>
-  <div class="wrap">
-    <button id="toHome" aria-label="수도권지사 홈"><img width="200" height="28" src="{{asset('logo.svg')}}" alt="퍼시픽링스 코리아"></button>
-    <b id="guideTitle">멤버십 상품 안내</b>
-    <div class="readerTools">
-      <button class="textlink" id="toList">{{icon('book')}}<span>상품 목록</span></button>
-      <button class="textlink" id="doPrint" aria-label="선택한 가입 구성 인쇄 또는 PDF 저장">{{icon('print')}}<span>인쇄<span class="wideText"> · PDF 저장</span></span></button>
-      <button class="sq" id="exitGuide" aria-label="상품 안내 닫기" data-dismiss>{{icon('close')}}</button>
-    </div>
+<dialog id="detail" class="guideMain" aria-labelledby="guideTitle">
+  <div id="sheetBody" class="clubFrame">
+    <article class="clubCard">
+      <div class="cardTools">
+        <img class="clubBrand" src="{{asset('logo-white.svg')}}" alt="퍼시픽링스 코리아">
+        <button id="backToChoice" hidden aria-label="상품과 가입 구성으로 돌아가기"><span></span>{{icon('up')}}</button>
+        {% if page is not defined %}<button class="sq sideCompare" data-open="compare" title="8개 상품 비교" aria-label="8개 상품 비교">{{icon('book')}}</button>{% endif %}
+        <button class="sq" id="doPrint" title="인쇄 · PDF 저장" aria-label="선택한 가입 구성 인쇄 또는 PDF 저장">{{icon('print')}}</button>
+        <button class="sq" id="exitGuide" aria-label="상품 안내 닫기" title="닫기" data-dismiss autofocus>{{icon('close')}}</button>
+      </div>
+      <div class="cardScroll" tabindex="0" role="region" aria-label="상품 조건">
+        <div class="guideCover">
+          <img class="clubPhoto" alt="">
+          <div class="clubCopy">
+            <div class="cardSelector">
+              <h2 id="guideTitle"></h2>{{icon('down')}}
+              <select id="miniProduct" aria-label="상품 선택" title="다른 상품 선택">
+              {% for p in products %}<option value="{{p.id}}" {% if page is defined %}data-photo="{{asset(card_photos[p.id])}}"{% endif %}>{{p.name}}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="clubSummary"></div>
+            <div class="inlinePick" id="planPick">
+              <span>가입 구성</span>
+              <div class="inlineSelect"><select id="variant" aria-label="가입 구성"></select>{{icon('down')}}</div>
+              <strong id="onlyPlan" hidden></strong>
+            </div>
+            <span id="planStatus" role="status"></span>
+          </div>
+        </div>
+        <div class="fees"></div>
+        <dl class="guideSpecs"></dl>
+        <div class="clubFoot"></div>
+        <details class="cardExtras">
+          <summary><span id="extraLabel"></span>{{icon('down')}}</summary>
+          <div id="planDetails"></div>
+          <a class="sourceLink" id="guideSource" target="_blank" rel="noopener">상품 안내 원문 {{icon('diag')}}</a>
+        </details>
+      </div>
+      <div id="cardOptions" role="listbox" hidden></div>
+      <div class="inlineActions">
+        <a id="guidePage" href="{{url('/membership/product')}}">상세 보기 {{icon('arrow')}}</a>
+        {% if page is defined and key=='join' %}
+        <button id="applyChoice" class="cardAlt">이 구성 적용</button>
+        {% else %}
+        <a class="cardAlt" {{dest('/membership/join')}} data-join>입회 준비</a>
+        {% endif %}
+        <button class="inlineContact" id="askSide">상담 신청 {{icon('arrow')}}</button>
+      </div>
+    </article>
   </div>
-</div>
-<div class="wrap readerLayout">
-  <div class="sideGuide">
-    <div class="sideTitle">상품 선택 <small>08</small></div>
-    <nav aria-label="상품 선택" class="guideNav">
-      {% for p in products %}<button data-detail="{{p.id}}"><span>0{{loop.index}}</span>{{p.name}}{{icon('next')}}</button>{% endfor %}
-    </nav>
-    <button class="sideCompare" data-open="compare">{{icon('rounds')}}8개 상품 비교</button>
-    <div class="guideManager"><img alt="" width="63" height="63" src="{{asset('manager.png')}}"><div><small>수도권지사</small><b>강현식 지사장</b><a href="tel:01047342000">010-4734-2000</a></div></div>
-    <button class="btn primary" id="askSide">이 상품 상담 신청 {{icon('arrow')}}</button>
-  </div>
-  <div class="guideMain">
-    <div class="miniPick"><label for="miniProduct">상품 선택</label><select id="miniProduct" name="product" aria-label="상품 선택">{% for p in products %}<option value="{{p.id}}">0{{loop.index}} &nbsp; {{p.name}}</option>{% endfor %}</select>
-    <button data-open="compare">{{icon('rounds')}} 비교</button></div>
-    <div class="planPick" id="planPick"></div>
-    <div id="heroSlot" tabindex="-1"><div id="sheetBody"></div></div>
-    <div id="planDetails"></div>
-    <a class="textlink" {{dest('/membership/join')}} data-join>선택한 구성으로 입회 준비 {{icon('arrow')}}</a>
-    <div class="guideEnd"><button class="textlink" id="prevProduct">{{icon('prev')}}<span></span></button><button class="textlink" id="nextProduct"><span></span>{{icon('next')}}</button></div>
-  </div>
-</div>
-<div class="mobileAsk"><a class="btn outline" href="tel:01047342000">{{icon('phone')}}전화 상담</a><button class="btn primary" id="askMobile">이 상품 상담 신청 {{icon('arrow')}}</button></div>
 </dialog>
 <div id="paper"></div>
-<template id="plkArt"><svg class="plkArt" viewBox="0 0 1000 630" width="1000" height="630" aria-hidden="true"><use href="#plk-platinum"/></svg></template>
+<template id="plkArt">{% if page is defined %}<img class="plkArt" alt="" src="{{asset('plk-card.svg')}}">{% else %}<svg class="plkArt" viewBox="0 0 1000 630" width="1000" height="630" aria-hidden="true"><use href="#plk-platinum"/></svg>{% endif %}</template>

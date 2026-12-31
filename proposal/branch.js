@@ -1,19 +1,16 @@
 const branch=document.body.dataset.page;
-const homeLink=$('.logo').getAttribute('href');
 const smooth=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-function detail(id){
-  if(items.some(p=>p.id===id))location.href=homeLink+'#'+id;
-}
 at('closeNotice').onclick=()=>at('notice').hidden=true;
 const parent=$('.crumb a:nth-of-type(2)').hash;
 for(const link of $$('.desktop>div>a'))link.classList.toggle('active',link.hash===parent);
 const navLinks=$$('.branchNav a');
 let ticking=false;
+const lastReading=at('prepare')||$('main > section:nth-last-of-type(2)');
 function refreshPage(){
   ticking=false;
   document.body.classList.toggle('scrolled',scrollY>30);
   // Keep floating controls off the price, fields, and primary actions.
-  document.body.classList.toggle('showTools',at('prepare').getBoundingClientRect().bottom<innerHeight-95);
+  document.body.classList.toggle('showTools',lastReading.getBoundingClientRect().bottom<innerHeight-95);
   document.body.classList.toggle('ending',at('contact').getBoundingClientRect().top<innerHeight*.9);
   const edge=$('.branchNav').getBoundingClientRect().bottom+48;
   let current=navLinks[0];
@@ -34,7 +31,7 @@ if(smooth && 'IntersectionObserver' in window){
       reveal.unobserve(target);
     }
   },{threshold:.02});
-  for(const node of $$('.process li,.services article,.caseGrid button,.destination,.regionGrid,.prepGrid,.questions')){
+  for(const node of $$('.process li,.services article,.caseGrid button,.destination,.regionGrid,.prepGrid,.questions,.storyGrid article,.newsEntry,.brandStory,.locationGrid article')){
     if(node.getBoundingClientRect().top>innerHeight)reveal.observe(node);
   }
 }
@@ -50,7 +47,7 @@ function joinChecklist(type){
 }
 function showPrice(){
   const p=selectedProduct(),i=option.selectedIndex;
-  let suffix='',text='8개 상품 비교하기';
+  let suffix='',text='8개 상품 살펴보기';
   if(p){
     const [name,fee,annual]=p.options[i],plan=p.conditions[i];
     storedPlans.set(p.id,i);
@@ -64,8 +61,19 @@ function showPrice(){
     at('joinResult').textContent='자주 가는 지역과 평소 라운드 횟수만 알려주셔도 상담할 수 있습니다.';
   }
   const back=at('returnProduct');
-  back.href=homeLink+'#'+(suffix||'products');
-  back.firstChild.nodeValue=text+' ';
+  const inline=inlineMode.matches,expanded=inline&&!at('joinInline').hidden;
+  if(inline){
+    back.removeAttribute('aria-haspopup');
+    back.setAttribute('aria-controls','joinInline');
+    back.setAttribute('aria-expanded',String(expanded));
+  }else{
+    back.removeAttribute('aria-controls');
+    back.removeAttribute('aria-expanded');
+    back.setAttribute('aria-haspopup','dialog');
+  }
+  back.firstChild.nodeValue=(expanded?p.name+' 상세 조건 접기':text)+' ';
+  if(expanded)at('joinInline').innerHTML=clubCard(p,i)+
+    '<a class="sourceLink" href="https://www.pacificlinks.co.kr/membership/product#'+p.id+'" target="_blank" rel="noopener">상품 안내 원문 '+icon('diag')+'</a>';
   const next=new URL(location.href);
   if(suffix)next.searchParams.set('plan',suffix);else next.searchParams.delete('plan');
   if(next.href!==location.href)history.replaceState(null,'',next);
@@ -73,6 +81,7 @@ function showPrice(){
 function loadProduct(index=0){
   const p=selectedProduct();
   at('joinOptionLabel').hidden=!p;
+  if(!p)at('joinInline').hidden=true;
   option.replaceChildren();
   if(p){
     p.options.forEach(([name],i)=>option.add(new Option(name,i)));
@@ -87,6 +96,24 @@ if(product){
   loadProduct(Number(n)-1);
   product.onchange=()=>loadProduct(storedPlans.get(product.value)??0);
   option.onchange=showPrice;
+  applyChoice.onclick=()=>{
+    product.value=currentId;
+    loadProduct(currentOption);
+    reader.close();
+    at('joinResult').scrollIntoView({block:'nearest'});
+  };
+  at('returnProduct').onclick=()=>{
+    if(!inlineMode.matches){detail(product.value||items[0].id);return}
+    if(!product.value){product.value=items[0].id;loadProduct()}
+    const panel=at('joinInline');
+    panel.hidden=!panel.hidden;
+    showPrice();
+    if(!panel.hidden)at('returnProduct').scrollIntoView({block:'start'});
+  };
+  inlineMode.addEventListener('change',()=>{
+    at('joinInline').hidden=true;
+    showPrice();
+  });
   for(const button of $$('[data-type]'))button.onclick=()=>{
     const type=button.dataset.type;
     const index=selectedProduct()?.options.findIndex(([name])=>name===type);
@@ -108,6 +135,10 @@ function refreshSummary(){
 function branchMessage(){
   const title=$('.branchTitle h1').textContent;
   const details=product?[$('[data-type][aria-pressed=true]').dataset.type+' 입회 준비']:answers();
+  if(branch==='press'){
+    const article=$('.newsEntry[open] h3');
+    if(article)details.push('관심 소식 · '+article.textContent);
+  }
   return '안녕하세요, 강현식 지사장님. '+title+' 상담을 요청드립니다.'+(details.length?'\n'+details.join('\n'):'');
 }
 function branchInquiry(){
@@ -115,7 +146,7 @@ function branchInquiry(){
   if(p)inquiry(p.id,option.selectedIndex);
   else inquiry('branch');
 }
-at('prepare').addEventListener('input',refreshSummary);
+at('prepare')?.addEventListener('input',refreshSummary);
 if(branch==='concierge'){
   function changePurpose(){
     const active=$$('[data-purpose]').find(el=>el.dataset.purpose===at('purpose').value);
@@ -182,3 +213,29 @@ if(places.length){
   document.fonts.ready.then(followHash);
 }
 refreshSummary();
+
+if(branch==='lounge'){
+  for(const link of $$('[data-studio]'))link.addEventListener('click',()=>{
+    at('studioChoice').value=link.dataset.studio;
+    refreshSummary();
+  });
+}
+if(branch==='press'){
+  function followArticle(){
+    const post=at(location.hash.slice(1));
+    if(!post?.classList.contains('newsEntry'))return;
+    post.open=true;
+    requestAnimationFrame(()=>post.scrollIntoView({block:'start',behavior:'instant'}));
+  }
+  document.fonts.ready.then(followArticle);
+  addEventListener('hashchange',followArticle);
+  for(const post of $$('.newsEntry'))post.addEventListener('toggle',()=>{
+    if(!post.open){
+      if(location.hash==='#'+post.id)history.replaceState(null,'','#'+post.closest('section').id);
+      return;
+    }
+    if(location.hash==='#'+post.id)return;
+    history.replaceState(null,'','#'+post.id);
+    if(post.getBoundingClientRect().top<$('.branchNav').getBoundingClientRect().bottom)post.scrollIntoView();
+  });
+}

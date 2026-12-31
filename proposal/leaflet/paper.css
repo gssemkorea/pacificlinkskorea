@@ -1,9 +1,9 @@
 @page{size:A4 portrait;margin:0}
 @media print{
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- html:has(#detail[open]),body:has(#detail[open]){height:auto!important;overflow:visible!important;background:white!important;position:static!important;margin:0;padding:0}
- body:has(#detail[open])>*:not(#paper):not(svg),#detail[open],dialog::backdrop{display:none!important}
- body:has(#detail[open]) #paper{display:block}
+ html:has(#detail[open],.productPage),body:has(#detail[open],.productPage){height:auto!important;overflow:visible!important;background:white!important;position:static!important;margin:0;padding:0}
+ body:has(#detail[open],.productPage)>*:not(#paper):not(svg),#detail[open],dialog::backdrop{display:none!important}
+ body:has(#detail[open],.productPage) #paper{display:block}
  .sheet{color:var(--navy);display:flex;flex-direction:column;box-sizing:border-box;min-height:296mm;width:210mm;padding:10mm 12mm 9mm;break-inside:avoid;break-after:page}
  .sheet:last-child{break-after:auto}
  .sheet>*{flex-shrink:0}

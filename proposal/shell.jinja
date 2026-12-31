@@ -8,6 +8,7 @@
 <title>퍼시픽링스 코리아 수도권지사 | {{ page.title if page is defined else home_title|default('골프 멤버십과 여행') }}</title>
 {% if page is defined %}
 <style>@font-face{font-family:Pretendard;src:url("{{asset('PretendardVariable.woff2')}}") format("woff2");font-weight:100 900;font-display:swap}</style>
+<style>{{ reader_css|safe }}</style>
 {% for sheet in ['style','selected-style','branch'] %}<link rel="stylesheet" href="{{root}}proposal/{{sheet}}.css">{% endfor %}
 {% else %}
 <style>@font-face{font-family:Pretendard;src:url("{{ asset('PretendardVariable.woff2') }}") format("woff2");font-weight:100 900;font-display:swap}
@@ -16,14 +17,18 @@
 </style>
 {% endif %}
 </head>
+{% set card_photos={'life-30':'bg-tee.jpg','life-50':'bg-iron.jpg','premium-expire':'bg-dusk.jpg','premium-gold':'bg-warm.jpg','refund-5':'bg-hole.jpg','refund-30':'bg-driver.jpg','lotus-valley':'golf-global-1200.webp','wgl-699':'bg-macro.jpg'} %}
 {% macro icon(key) %}<svg class="ic" aria-hidden="true"><use href="#ic-{{key}}"></use></svg>{% endmacro %}
-{% macro dest(path) %}href="{{url(path)}}"{% if not local(path) %} target="_blank" rel="noopener"{% endif %}{% endmacro %}
+{% macro dest(path) %}href="{{url(path)}}"{% if path=='/app' %} data-open="install" aria-haspopup="dialog"{% elif not local(path) %} target="_blank" rel="noopener"{% endif %}{% endmacro %}
 {% macro heading(tag,title,lead='') %}<div class="head"><p class="tag">{{tag}}</p><h2>{{title}}</h2>{% if lead %}<p class="intro">{{lead}}</p>{% endif %}</div>{% endmacro %}
 {% macro consult(label='지사장 상담 신청',cls='btn primary',pid='') %}<button type="button" class="{{cls}}" data-contact="{{pid}}">{{label}}{{icon('arrow')}}</button>{% endmacro %}
 {% macro close() %}<button class="sq" data-dismiss aria-label="닫기">{{icon('close')}}</button>{% endmacro %}
 {% macro langs() %}<details class="language"><summary>{{icon('globe')}} 한국어 {{icon('down')}}</summary><div>{% for code,l in [('en','English'),('ja','日本語'),('zh','简体中文'),('th','ไทย')] %}<a {{dest('/'+code+'/')}} lang="{{code}}">{{l}}{{icon('diag')}}</a>{% endfor %}</div></details>{% endmacro %}
 <body id="top">
 {{icons|safe}}
+{% if key|default('')=='product' %}
+{% include 'leaflet/product.jinja' %}
+{% else %}
 <a class="skip" href="#main">본문 바로가기</a>
 <div class="notice" id="notice"><div class="wrap"><button data-detail="lotus-valley"><b>NOTICE</b><span>로터스 밸리 5년 멤버십 · 그린피와 숙박, 조식 혜택</span>{{icon('arrow')}}</button><button class="sq" id="closeNotice" aria-label="상단 알림 닫기">{{icon('close')}}</button></div></div>
 <div class="utility"><div class="wrap"><a href="{{url('#faq')}}">고객센터</a><a {{dest('/app')}}>앱 다운로드</a>{{langs()}}</div></div>
@@ -59,12 +64,14 @@
 <a class="kakao" {{dest('https://pf.kakao.com/_xbHxkQs/chat')}}>{{icon('bubble')}}카톡 상담</a>
 </nav>
 <a href="#top" class="mobileTop sq" aria-label="맨 위로">{{icon('up')}}</a>
-{% block dialogs %}{% endblock %}
+{% block dialogs %}{% if page is defined %}{% include 'leaflet/guide.jinja' %}{% endif %}{% endblock %}
+{% endif %}
+{% include 'install.jinja' %}
 <dialog id="alerts" aria-labelledby="altitle"><div class="dialog-head"><b id="altitle">멤버십 알림</b>{{close()}}</div><div class="dialog-inner">
 {% for pid,label,t in [('lotus-valley','로터스 밸리','태국에서 즐기는 골프와 5년간의 리조트 혜택'),('life-50','라이프 50','법인 프로모션과 개인·1+1 구성 알아보기'),('refund-30','5년 반환형 30','전국·영남권·호남권별 입회금 확인하기')] %}<button class="alertitem" data-detail="{{pid}}"><b>{{label}}</b><span>{{t}}</span>{{icon('next')}}</button>{% endfor %}</div></dialog>
 <dialog id="inquiry" aria-labelledby="it"><div class="dialog-head"><b id="it">지사장 상담 및 자료 요청</b>{{close()}}</div><div class="dialog-inner">
 <div class="adviser"><img src="{{asset('manager.png')}}" alt=""><div><small>퍼시픽링스 코리아 수도권지사</small><h3>강현식 지사장</h3><a class="textlink" href="tel:01047342000">010-4734-2000</a></div></div>
-<label>관심 상품<select id="interest"><option value="">상품 선택 상담</option>{% if page is defined %}<option value="branch">{{page.title}} 상담</option>{% endif %}{% for p in products %}<option value="{{p.id}}">{{p.name}}</option>{% endfor %}<option value="corp">법인 상담</option><option value="golf">수도권 골프장</option><option value="event">지사 행사</option></select></label>
+<label>관심 상품<select id="interest"><option value="">상품 선택 상담</option>{% if page is defined and key!='product' %}<option value="branch">{{page.title}} 상담</option>{% endif %}{% for p in products %}<option value="{{p.id}}">{{p.name}}</option>{% endfor %}<option value="corp">법인 상담</option><option value="golf">수도권 골프장</option><option value="event">지사 행사</option></select></label>
 <label id="pickLabel">가입 구성<select id="pick"></select></label>
 <label>상담 내용<textarea rows="3" id="message"></textarea></label>
 <button class="textlink" id="copy">{{icon('copy')}}내용 복사</button><span class="copyStatus" role="status"></span>
@@ -73,6 +80,7 @@
 <script id="products-data" type="application/json">{{products|tojson}}</script>
 {% if portable %}<script type="application/octet-stream" id="movieData">{{asset('cf-1080.mp4')}}</script>{% endif %}
 <script>{% include 'shared.js' %}
+{% if page is not defined or key=='product' %}{% include 'leaflet/compare.js' %}{% endif %}
 {{js|safe}}</script>
 {% if page is not defined %}<script>{% include 'gallery.js' %}</script>{% endif %}
 </body></html>

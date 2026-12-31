@@ -60,8 +60,11 @@ document.addEventListener('click',e=>{
   if(!b)return;
   const d=b.dataset;
   if(b.matches('[data-dismiss]'))b.closest('dialog').close();
+  else if(d.open){
+    if(b.tagName==='A')e.preventDefault();
+    openBox(d.open);
+  }
   else if(b.closest('#menu')&&b.tagName==='A')at('menu').close();
-  else if(d.open)openBox(d.open);
   else if('contact'in d){
     if(document.body.dataset.entry==='branch')branchInquiry();
     else inquiry(d.contact,storedPlans.get(d.contact)??0,d.event||'');
@@ -87,7 +90,9 @@ document.addEventListener('keydown',e=>{
 if(location.protocol==='file:'){
   for(const a of $$('a[href]')){
     const href=a.getAttribute('href');
-    if(href.startsWith('#')||!href.endsWith('/')&&!href.includes('/#')||href.includes(':'))continue;
-    a.setAttribute('href',href.replace(/\/(?=#|$)/,'/index.html'));
+    if(href.startsWith('#')||href.includes(':'))continue;
+    a.setAttribute('href',href.replace(/\/(?=[?#]|$)/,'/index.html'));
   }
 }
+
+if(location.hash==='#install')addEventListener('DOMContentLoaded',()=>openBox('install'),{once:true});

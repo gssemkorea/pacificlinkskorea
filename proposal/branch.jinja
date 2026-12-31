@@ -1,7 +1,7 @@
 {% extends 'shell.jinja' %}
 {% block content %}
 {% set names={'join':'입회 절차','concierge':'서비스 안내','korea':'권역 안내','featured':'추천 코스','major':'대회 안내'} %}
-{% set photo=page.photo|default({'join':'bg-tee.jpg','concierge':'golf-global-1200.webp','featured':'bg-iron.jpg'}.get(key)) %}
+{% set photo=page.photo|default(page.art|default({'join':'bg-tee.jpg','concierge':'golf-global-1200.webp','featured':'bg-iron.jpg'}.get(key))) %}
 <section class="branchHero {{'scenic' if page.photo is defined else 'softHero'}}">
   <img class="panorama" fetchpriority="high" src="{{asset(photo)}}" alt="">
   <div class="wrap">
@@ -11,19 +11,26 @@
       <p class="tag">{{page.en}}</p>
       <h1>{{page.title}}</h1>
       <p class="lead">{{page.intro}}</p>
-      <div class="actions"><a class="btn {{'white' if page.photo is defined else 'primary'}}" href="#prepare">{{page.action}}{{icon('down')}}</a>
+      <div class="actions"><a class="btn {{'white' if page.photo is defined else 'primary'}}" href="#{{page.start|default(page.sections[0][0] if page.sections is defined else 'prepare')}}">{{page.action}}{{icon('down')}}</a>
       {% if key=='concierge' %}<a class="btn outline" href="#cases">이용 사례</a>
       {% else %}{{consult('상담 신청','btn '+('ghost' if page.photo is defined else 'outline'))}}{% endif %}</div>
     </div>
   </div>
 </section>
 <nav class="branchNav" aria-label="페이지 내 이동"><div class="wrap">
-  <a href="#overview" aria-current="location">{{'서비스' if key=='concierge' else names[key]}}</a>
+  {% if page.sections is defined %}
+  {% for anchor,label in page.sections %}<a href="#{{anchor}}">{{label}}</a>{% endfor %}
+  {% else %}
+  <a href="#overview"  aria-current="location">{{'서비스' if key=='concierge' else names[key]}}</a>
   {% if key=='concierge' %}<a href="#cases">이용 사례</a>{% endif %}
   <a href="#prepare">{{'상품 선택' if key=='join' else '상담 준비'}}</a>
   <a href="#answers">{{'FAQ' if key=='concierge' else '자주 묻는 질문'}}</a>
+  {% endif %}
   <a href="#contact">지사 상담</a>
 </div></nav>
+{% if page.sections is defined %}
+{% include 'sections.jinja' %}
+{% else %}
 {% if key=='join' %}
 <section class="section" id="overview"><div class="wrap">
 {{heading('PROCESS','입회 절차','상담을 시작으로 회원카드를 받고 첫 라운드를 예약하기까지 다섯 단계로 진행됩니다.')}}
@@ -101,4 +108,5 @@
 {% elif page.group=='golf' %}<a href="{{url('/golf/korea' if key=='featured' else '/golf/featured')}}" class="textlink">{{'국내 골프장' if key=='featured' else '추천 명문 코스'}} {{icon('arrow')}}</a>
 {% else %}<a href="{{url('/travel' if key=='concierge' else '/concierge')}}" class="textlink">{{'메이저 대회 직관 투어' if key=='concierge' else '컨시어지 서비스'}} {{icon('arrow')}}</a>{% endif %}
 </div></div></section>
+{% endif %}
 {% endblock %}

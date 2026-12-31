@@ -49,7 +49,7 @@
 </div>
 <p id="filmError" role="alert" hidden>영상을 재생할 수 없습니다. 다시 재생하거나 아래 유튜브 링크를 이용해 주세요.</p>
 <div class="splitline"><span>퍼시픽링스 코리아 전속 모델 이병헌</span><a {{dest('https://www.youtube.com/watch?v=5j4Z3RH6RPM')}} class="textlink">유튜브에서 보기 {{icon('diag')}}</a></div>
-<div class="three snaps">{% for id,txt in highlights %}<a {{dest('/life/junior-cup' if id=='ajga' else '/media/sponsorship')}}><img loading="lazy" src="{{asset('highlight-'+id+'-600.webp')}}" alt="">{{txt}} {{icon('next')}}</a>{% endfor %}</div>
+<div class="three snaps">{% for id,txt in highlights %}<a {{dest('/life/junior-cup' if id=='ajga' else '/life/sports#championship' if id=='klpga' else '/media/sponsorship')}}><img loading="lazy" src="{{asset('highlight-'+id+'-600.webp')}}" alt="">{{txt}} {{icon('next')}}</a>{% endfor %}</div>
 </div></section>
 
 <section class="section tint" id="membership"><div class="wrap">
@@ -81,16 +81,18 @@
 {{heading('MEMBERSHIP','한눈에 보는 8가지 멤버십','관심 있는 상품의 입회비와 이용 조건을 살펴보세요.')}}
 <div class="joinRoute"><a class="textlink" {{dest('/membership/join')}} data-join>입회 절차와 준비사항 {{icon('arrow')}}</a></div>
 <div class="splitline filterrow"><div class="filters" aria-label="상품 분류">{% for cat in categories %}<button data-filter="{{loop.index0}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{cat}}<small>{{counts[loop.index0]}}</small></button>{% endfor %}</div><button class="textlink" data-open="compare">{{icon('book')}}상품 비교표</button></div>
-{% set card_photos={'life-30':'bg-tee.jpg','life-50':'bg-iron.jpg','premium-expire':'bg-dusk.jpg','premium-gold':'bg-warm.jpg','refund-5':'bg-hole.jpg','refund-30':'bg-driver.jpg','lotus-valley':'golf-global-1200.webp','wgl-699':'bg-macro.jpg'} %}
 <div class="productList" aria-live="polite">{% for p in products %}{% set option=p.options[0] %}
 <article class="product" data-group="{{p.category}}" id="p-{{p.id}}">
 <img class="productPhoto" src="{{asset(card_photos[p.id])}}" alt="" loading="lazy" decoding="async">
-<div class="tag">{{p.en}}</div><h3>{{p.name}}</h3><p class="period">{{p.term}} 이용 &nbsp;·&nbsp; {{p.rounds}}</p>
+<div class="tag">{{p.en}}</div><h3>{% if inline_guides|default(false) %}<button class="quickView" data-detail="{{p.id}}" aria-label="{{p.name}} 미리 보기" aria-haspopup="dialog">{{p.name}}</button>{% else %}{{p.name}}{% endif %}</h3><p class="period">{{p.term}} 이용 &nbsp;·&nbsp; {{p.rounds}}</p>
 <div class="amount"><span>{% if p.category==3 %}총 입회금{% elif p.category==4 %}회원가{% else %}입회비{% endif %} · {{option[0]}}</span>
 <strong>{{option[1]|price}}</strong><small>{% if option[2] %}연회비 {{option[2]|price}}{% else %}{{p.tax}}{% endif %}</small></div>
 <strong class="point">{{icon('check')}}{{p.benefit}}</strong><p class="point">{{icon('check')}}{{p.points[0] if p.id not in ['refund-5'] else p.points[1]}}</p>
 {% if option[2] %}<small class="caption">{{p.tax}}</small>{% endif %}
-<div class="productBtns"><button data-detail="{{p.id}}" class="textlink">상세 조건 {{icon('arrow')}}</button><button class="btn outline xs" data-contact="{{p.id}}">이 상품 상담</button></div>
+<div class="productBtns">
+{% if inline_guides|default(false) %}<a href="{{url('/membership/product')}}?plan={{p.id}}/1" data-product-link="{{p.id}}" aria-label="{{p.name}} 상세 보기" class="textlink">상세 보기 {{icon('arrow')}}</a>
+{% else %}<button data-detail="{{p.id}}" class="textlink">상세 조건 {{icon('arrow')}}</button>{% endif %}
+<button class="btn outline xs" data-contact="{{p.id}}">이 상품 상담</button></div>
 </article>{% endfor %}</div>
 {% if inline_guides|default(false) %}{% include 'leaflet/inline.jinja' %}{% endif %}
 <div class="corp-banner"><div><h3>법인 멤버십을 찾으시나요?</h3><p>접대와 임직원 복지에 맞춰 기명·무기명 구성과 위임 조건을 안내합니다.</p></div>{{consult('법인 상담','btn primary','corp')}}</div>
@@ -143,12 +145,5 @@
 {% endblock %}
 {% block dialogs %}
 <dialog id="detail" aria-labelledby="detailName"><div class="dialog-head"><b id="detailName"></b>{{close()}}</div><div class="dialog-inner" id="detailBody"></div></dialog>
-<dialog id="compare" aria-labelledby="ct"><div class="dialog-head"><b id="ct">멤버십 8개 상품 비교</b>{{close()}}</div><div class="dialog-inner">
-<p>선택한 가입 구성으로 비교합니다. 상품명을 누르면 상세 조건을 볼 수 있습니다.</p>
-<div class="compareBy" aria-label="비교 항목">{% for key,txt in [('all','전체'),('5','입회비·회원가'),('6','연회비'),('2','기간'),('3','이용 횟수'),('7','혜택')] %}<button data-column="{{key}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{txt}}</button>{% endfor %}</div>
-<div class="tableWrap" tabindex="0" aria-label="상품별 조건 비교"><table><thead><tr><th>상품</th><th>기간</th><th>이용 횟수</th><th>가입 구성</th><th>입회비·회원가</th><th>연회비</th><th>주요 혜택</th></tr></thead><tbody>
-{% for p in products %}<tr><th scope="row"><button class="textlink" data-detail="{{p.id}}">{{p.name}} {{icon('next')}}</button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>{% endfor %}
-</tbody></table></div>
-<p class="note">구성을 바꾸지 않은 상품은 첫 번째 옵션으로 표시합니다.</p>
-<div class="actions center">{{consult('상품 선택 상담')}}</div></div></dialog>
+{% include 'leaflet/compare.jinja' %}
 {% endblock %}

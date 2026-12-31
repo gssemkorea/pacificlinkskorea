@@ -1,0 +1,8 @@
+<dialog id="compare" aria-labelledby="ct"><div class="dialog-head"><b id="ct">멤버십 8개 상품 비교</b>{{close()}}</div><div class="dialog-inner">
+<p>선택한 가입 구성으로 비교합니다. 상품명을 누르면 상세 조건을 볼 수 있습니다.</p>
+<div class="compareBy" aria-label="비교 항목">{% for key,txt in [('all','전체'),('5','입회비·회원가'),('6','연회비'),('2','기간'),('3','이용 횟수'),('7','혜택')] %}<button data-column="{{key}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{txt}}</button>{% endfor %}</div>
+<div class="tableWrap" tabindex="0" aria-label="상품별 조건 비교"><table><thead><tr><th>상품</th><th>기간</th><th>이용 횟수</th><th>가입 구성</th><th>입회비·회원가</th><th>연회비</th><th>주요 혜택</th></tr></thead><tbody>
+{% for p in products %}<tr><th scope="row"><button class="textlink" data-detail="{{p.id}}">{{p.name}} {{icon('next')}}</button><small class="comparePlan"></small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>{% endfor %}
+</tbody></table></div>
+<p class="note">구성을 바꾸지 않은 상품은 첫 번째 옵션으로 표시합니다.</p>
+<div class="actions center">{{consult('상품 선택 상담')}}</div></div></dialog>

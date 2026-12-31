@@ -32,7 +32,8 @@
       {% else %}<strong>{{p.options[0][0]}}</strong>{% endif %}
     </div>
     <div class="inlineActions">
-      <a aria-label="{{p.name}} 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" {{dest('/membership/product#'+p.id)}}>상품 안내 원문 {{icon('diag')}}</a>
+      <a aria-label="{{p.name}} 상품 안내 원문에서 이용 전 확인 사항 보기 (새 창)" href="{{hq}}/membership/product#{{p.id}}" target="_blank" rel="noopener">원문 {{icon('diag')}}</a>
+      <a href="{{url('/membership/product')}}?plan={{p.id}}/1" data-product-link="{{p.id}}" aria-label="{{p.name}} 상세 보기">상세 보기 {{icon('arrow')}}</a>
       <button type="button" class="inlineContact" aria-label="{{p.name}} 상담 신청">상담 신청 {{icon('arrow')}}</button>
     </div>
   </section>

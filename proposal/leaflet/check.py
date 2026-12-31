@@ -21,11 +21,10 @@ with sync_playwright() as pw:
     a.goto(portable.as_uri(),wait_until='load')
     a.evaluate('document.fonts.ready')
     assert a.evaluate("reader.open&&currentId==='refund-5'")
-    a.keyboard.press('Tab')
-    assert a.evaluate("document.activeElement.id==='guideSkip'")
-    a.keyboard.press('Enter')
-    assert a.evaluate("document.activeElement.id==='heroSlot'")
-    a.locator('#planPick [data-plan="1"]').click()
+    assert a.evaluate("document.activeElement.id==='exitGuide'")
+    assert a.locator('#detail .clubCard #askSide').is_visible()
+    assert a.locator('#detail .clubCard #planPick').is_visible()
+    a.select_option('#variant',index=1)
     assert a.locator('#sheetBody .feeCell strong').all_inner_texts()==['6억원','800만원']
     assert a.url.endswith('#refund-5/2')
     a.reload(wait_until='load')
@@ -37,24 +36,25 @@ with sync_playwright() as pw:
     a.locator('.sideCompare').click()
     a.locator('#compare [data-detail="life-50"]').click()
     assert a.evaluate("reader.open&&currentId==='life-50'")
-    a.locator('#planPick [data-plan="2"]').click()
-    a.locator('#toHome').click()
+    a.select_option('#variant',index=2)
+    a.locator('#exitGuide').click()
     assert not a.evaluate("reader.open")
     assert a.locator('.product').count()==8
     a.locator('#p-premium-expire [data-detail]').click()
     a.select_option('#variant',index=7)
     assert a.locator('.guideMain .fees strong').first.inner_text()=='8,000만원'
-    a.locator('.rateTable [data-plan="8"]').click()
-    assert a.evaluate("currentOption===8&&reader.scrollTop===0")
+    a.locator('#detail .cardExtras summary').click()
+    a.locator('#detail .rateTable [data-plan="8"]').click()
+    assert a.evaluate("currentOption===8&&cardScroll.scrollTop===0")
     a.set_viewport_size({'width':390,'height':844})
     a.select_option('#miniProduct',value='wgl-699')
-    a.locator('#planPick [data-plan="1"]').click()
-    a.locator('#askMobile').click()
+    a.select_option('#variant',index=1)
+    a.locator('#askSide').click()
     assert '월 납부' in a.locator('#message').input_value()
     a.locator('#inquiry [data-dismiss]').click()
     a.select_option('#miniProduct',value='refund-5')
-    a.locator('#planPick [data-plan="0"]').click()
-    a.locator('#detail').evaluate('e=>e.scrollTop=370')
+    a.select_option('#variant',index=0)
+    a.locator('#detail .cardScroll').evaluate('e=>e.scrollTop=370')
     a.screenshot(path=qa/'smallMore.png')
     print('inquiry, comparison, variant selection, main menu OK',errors)
     a.evaluate("saveRoute=()=>{}")
@@ -62,7 +62,7 @@ with sync_playwright() as pw:
         a.set_viewport_size({'width':w,'height':826})
         bad=a.evaluate("""()=>{let bad=[];for(let p of items){detail(p.id);for(let j=0;j<p.options.length;j++){
         renderPlan(p,j);
-        const badNodes=$$('#detail, #detail .guideMain, #detail .specRow, #detail dd, #detail .feeCell, #detail .rate, #detail .planPick, .readerTools, .sideGuide').filter(el=>el.scrollWidth>el.clientWidth+1);
+        const badNodes=$$('#detail, #detail .guideMain, #detail .specRow, #detail dd, #detail .feeCell, #detail .rate, #detail .inlinePick, #detail .cardTools, #detail .inlineActions, #detail .cardScroll').filter(el=>el.scrollWidth>el.clientWidth+1);
         const label=$('.guideMain .feeCell strong').textContent;
         if(badNodes.length||label!==money(p.options[j][1]))bad.push([p.id,j,badNodes.map(el=>el.className),label]);
         }}return bad}""")
