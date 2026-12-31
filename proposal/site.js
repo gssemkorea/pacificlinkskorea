@@ -102,7 +102,7 @@ function drawHero(){
   $('.firstCopy').inert=t<.55;$('.cue').inert=t>.34;
 }
 const deskLinks=$$('.desktop>div>a');
-const targets=deskLinks.map(a=>$(a.hash));
+const targets=deskLinks.map(a=>at(a.dataset.groupKey));
 function update(){
   scheduled=false;
   drawHero();
@@ -198,7 +198,7 @@ const expand=at('expand');
 expand.onclick=()=>{
   const open=expand.getAttribute('aria-expanded')!=='true';
   expand.setAttribute('aria-expanded',String(open));
-  $('span',expand).textContent=open?'질문 접기':'질문 더 보기';
+  $('span',expand).textContent=open?'FAQ 접기':'FAQ 전체 보기';
   $$('.questions .extra').forEach(d=>{d.hidden=!open;if(!open)d.open=false});
   if(!open)at('faq').scrollIntoView();
 };

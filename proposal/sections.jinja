@@ -6,21 +6,19 @@
 {%- endmacro %}
 
 {% if key=='press' %}
-{% for anchor,caption,path,entries in articles %}
+{% for anchor,caption,path,entries in news %}
 <section id="{{anchor}}" class="section editorial {{'softBand' if loop.index==2 else ''}}"><div class="wrap">
   {{heading(['PRESS','NOTICE','NEWSLETTER'][loop.index0],caption)}}
   <div class="newsEntries">
-  {% for code,label,date,title,summary,photo in entries %}
+  {% for code,label,title,summary in entries %}
     <details class="newsEntry" id="article-{{code}}" name="newsItems">
       <summary>
-        {% if photo %}{{picture(photo)}}{% endif %}
-        <span class="newsMeta"><small>{{label}}</small><time>{{date}}</time></span>
-        <h3>{{title}}</h3>{{icon('plus')}}
+        <span class="newsMeta"><small>{{label}}</small></span>
+        <h3>{{title}}</h3>{{icon('down')}}
       </summary>
       <div class="newsBody">
         <p>{{summary}}</p>
-        <div class="actions"><button class="textlink" data-contact="">관련 상담 {{icon('arrow')}}</button>
-        {% if code!='10323' %}<a class="textlink" {{dest(hq+path+'/'+code)}}>{{'약관 변경 원문' if anchor=='notices' else '뉴스레터 전체 읽기' if photo else '기사 원문'}} {{icon('diag')}}</a>{% endif %}</div>
+        <div class="actions"><a class="textlink" {{dest(path+'/'+code)}}>자세히 보기 {{icon('arrow')}}</a><button class="textlink" data-contact="">지사 상담 {{icon('arrow')}}</button></div>
       </div>
     </details>
   {% endfor %}

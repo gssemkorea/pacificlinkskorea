@@ -1,0 +1,113 @@
+{% set group=page.group %}
+{% set article=key=='article' %}
+<section class="branchHero directoryHero {{'scenic' if page.photo is defined else 'softHero'}}">
+  {% if page.photo is defined %}<img class="panorama" fetchpriority="high" src="{{asset(page.photo)}}" alt="">{% endif %}
+  <div class="wrap">
+    <nav class="crumb" aria-label="현재 위치"><a href="{{root}}">홈</a>{{icon('next')}}<a href="{{url('#'+group)}}">{{page.parent}}</a>{{icon('next')}}<strong>{{'상세 보기' if article else page.title}}</strong></nav>
+    <div class="branchTitle">
+      <p class="tag">{{page.en}}</p><h1>{{page.title}}</h1>
+      {% if article %}<p class="lead" id="postMeta">퍼시픽링스 코리아 수도권지사</p>
+      {% else %}<p class="lead">{{page.intro}}</p>{% endif %}
+      {% if key=='catalog' %}<div class="actions"><button class="btn outline" data-open="compare">상품 비교표 {{icon('book')}}</button>{{consult('상담 신청하기')}}</div>{% endif %}
+    </div>
+  </div>
+</section>
+<nav class="branchNav siblingNav" aria-label="{{page.parent}} 메뉴"><div class="wrap">
+  {% set tabs={'membership':[('멤버십 소개','/membership'),('상품 안내','/membership/list'),('입회 안내','/membership/join'),('이용관리규정','/membership/rule')],
+               'golf':[('해외 골프장 찾기','/golf/global'),('국내 골프장','/golf/korea'),('추천 명문 코스','/golf/featured')],
+               'news':[('지사 소식','/media/news'),('지사 공지사항','/support/notice'),('지사 뉴스레터','/media/newsletter')]} %}
+  {% for label,target in tabs[group] %}
+    <a {{dest(target)}} {% if target=='/'+page.path %}aria-current="page"{% endif %}>{{label}}{% if not local(target) %}{{icon('diag')}}{% endif %}</a>
+  {% endfor %}
+</div></nav>
+
+{% if key=='intro' %}
+<section class="section"><div class="wrap introStory">
+  <div><p class="tag">PACIFIC MEMBERSHIP</p><h2>나의 골프 라이프에 맞는<br>멤버십을 만나보세요</h2>
+  <p>국내 280여 개, 해외 1,000여 개 제휴 골프장에서 라운드를 즐기세요. 이용 기간과 연간 라운드 횟수, 함께할 인원에 따라 상품을 선택할 수 있습니다.</p>
+  <a class="btn primary" href="{{url('/membership/list')}}">8가지 상품 보기 {{icon('arrow')}}</a></div>
+  <figure><img src="{{asset('golf-global-1200.webp')}}" alt="호수와 페어웨이가 펼쳐진 골프장"><img src="{{asset('plk-card.svg')}}" alt="퍼시픽링스 멤버십 카드"></figure>
+</div></section>
+<section class="section tint"><div class="wrap">{{heading('BENEFIT','퍼시픽링스 멤버십을 선택하는 네 가지 이유')}}
+{% include 'benefits.jinja' %}</div></section>
+<section class="section"><div class="wrap">{{heading('MEMBERSHIP TYPE','나에게 맞는 멤버십')}}
+<div class="three tiles">{% for code,title,a,b in lineup %}<a href="{{url('/membership/list')}}?category={{loop.index}}#lineup"><div class="photo"><img loading="lazy" src="{{asset(['bg-tee.jpg','bg-warm.jpg','bg-hole.jpg'][loop.index0])}}" alt=""></div><div class="tileTxt"><small>{{code}}</small><h3>{{title}}</h3><p>{{a}} · {{b}}</p><span class="textlink">상품 보기 {{icon('arrow')}}</span></div></a>{% endfor %}</div>
+<div class="actions center"><a class="btn outline" href="{{url('/membership/join')}}">입회 절차 알아보기 {{icon('arrow')}}</a></div>
+</div></section>
+
+{% elif key=='catalog' %}
+<section class="section directorySection" id="lineup"><div class="wrap">
+{{heading('LINEUP','한눈에 보는 8가지 상품','분류를 선택해 원하는 멤버십을 비교하세요.')}}
+<div class="filters" aria-label="상품 분류">{% for cat in categories %}<button data-category="{{loop.index0}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{cat}}<small>{{counts[loop.index0]}}</small></button>{% endfor %}</div>
+<div class="catalogGrid">{% for p in products %}
+<article class="catalogItem" data-type-id="{{p.category}}">
+  <p class="tag">{{p.en}}</p><h3><button data-detail="{{p.id}}" aria-haspopup="dialog">{{p.name}}</button></h3>
+  <div class="planTags"><span>{{p.term}}</span><span>{{p.rounds}}</span></div>
+  <p>{{p.benefit}}</p>
+  <div class="catalogFee">
+    <small>{{p.conditions[0].label}} · {{p.tax}}</small>
+    {% for label,fee,annual,desc in p.options[:2] %}
+    <button class="feeRow" data-detail="{{p.id}}" data-option="{{loop.index0}}" aria-haspopup="dialog" aria-label="{{p.name}} {{label}} {{fee|price}} 구성 보기">
+      <span>{{label}}</span><b>{{fee|price}}</b>
+      {% if annual %}<small>연회비 {{annual|price}}</small>
+      {% elif p.id=='wgl-699' and loop.index0 %}<small>12개월 · 총 708만원</small>{% endif %}
+    </button>
+    {% endfor %}
+    {% if p.options|length>2 %}<button class="otherPlans" data-detail="{{p.id}}">가입 구성 {{p.options|length}}가지 보기 {{icon('next')}}</button>{% endif %}
+  </div>
+  <div class="catalogLinks"><a class="textlink" data-product-link="{{p.id}}" href="{{url('/membership/product')}}?plan={{p.id}}/1" aria-label="{{p.name}} 상세 보기">상세 보기 {{icon('arrow')}}</a><button class="btn outline xs" data-contact="{{p.id}}">상담 신청</button></div>
+</article>{% endfor %}</div>
+<div class="actions center"><button class="btn primary" data-open="compare">8가지 상품 비교 {{icon('book')}}</button><a class="btn outline" href="{{url('/membership/join')}}" data-join>입회 안내 {{icon('arrow')}}</a></div>
+</div></section>
+
+{% elif key=='global' %}
+<script type="application/json" id="courseData">{{directory|tojson}}</script>
+<section class="section directorySection" id="search"><div class="wrap">
+<form class="courseFinder" role="search" id="courseFinder">
+  <h2>{{icon('search')}} 골프장 검색</h2>
+  <div class="zoneRow" role="group" aria-label="대륙 선택"></div>
+  <h3>국가 선택</h3>
+  <div class="countryGrid" role="group" aria-label="국가 선택"></div>
+  <button type="button" id="countryMore" class="textlink" aria-expanded="false">모든 국가 보기</button>
+  <div class="courseFields">
+    <label>지역<select name="area"></select></label>
+    <label>예약 구분<select name="rate"><option value="">전체</option><option value="member">회원가</option><option value="nonmember">비회원가</option></select></label>
+    <label>골프장 이름 · 지역<input name="q" type="search" maxlength="50" placeholder="예: TPC, 하와이, Lotus"></label>
+    <button type="submit" class="btn primary">{{icon('search')}}검색</button><button type="reset" class="textlink">초기화</button>
+  </div>
+</form>
+<div class="courseResults" id="results" tabindex="-1">
+  <div class="splitline"><h2>골프장 목록</h2><b role="status" id="courseCount"></b></div>
+  <p>제휴 및 예약 조건은 변경될 수 있습니다. 희망 코스를 선택하면 지사장에게 이용 가능 여부를 상담할 수 있습니다.</p>
+  <div class="courseGrid"></div>
+  <div class="actions center"><button id="courseMore" class="btn outline">더 보기 {{icon('down')}}</button></div>
+</div>
+</div></section>
+<template id="courseTemplate"><article><small></small><h3></h3><p lang="en"></p><div class="planTags"><span></span><small></small></div><button class="textlink">이 코스 상담 {{icon('arrow')}}</button></article></template>
+
+{% elif article %}
+{% set related={
+ '10362':('국내 골프장 보기','/golf/korea','출발지를 기준으로 권역을 고른 다음, 희망 날짜와 시간대를 정리해 보세요. 주중과 주말 중 주로 이용하는 요일도 함께 알려주시면 코스 선택에 도움이 됩니다.','golf-korea-1200.webp'),
+ '10361':('상품 비교하기','/membership/list','처음에는 연간 이용 횟수와 이용 기간을 비교하세요. 동반 인원에 따라 가입 구성을 바꾸면 해당 구성의 입회비와 연회비를 확인할 수 있습니다.','bg-iron.jpg'),
+ '10360':('컨시어지 이용하기','/concierge','여행에 참여하는 인원과 실제 라운드 인원이 다르다면 각각 알려주세요. 라운드 전후의 이동 시간을 고려해 숙소와 식사 일정을 조율할 수 있습니다.','golf-global-1200.webp'),
+ '10323':('명함 보기','#contact','명함의 연락처 저장을 누르면 이름과 전화번호가 담긴 파일이 열립니다. 기기의 연락처 앱에서 추가를 완료한 뒤 강현식 지사장을 검색해 보세요.','company-office-800.webp'),
+ '10293':('프리미엄 소멸형 보기','/membership/product?plan=premium-expire/1','먼저 자주 이용할 지역과 연간 라운드 횟수를 정해 보세요. 기간별 가격과 이용 조건을 비교한 뒤 입회 준비로 이어갈 수 있습니다.','bg-warm.jpg'),
+ '10292':('상담 신청','#contact','기존 회원은 이용 횟수와 동반인 혜택 중 확인할 항목을 적어주세요. 상담 신청에서 내용을 복사해 카카오톡으로 전달할 수 있습니다.','bg-tee.jpg'),
+ '10320':('앱 다운로드','/app','앱에서 예약 내역을 확인한 뒤 골프장 위치와 출발 시간을 점검하세요. 변경할 사항이 있다면 예약실에 먼저 확인해 주세요.','bg-hole.jpg'),
+ '10255':('여행 일정 준비','/concierge','공항, 숙소, 골프장의 이동 순서와 동반 가족이 함께할 수 있는 일정을 미리 정해 두세요. 여행 목적과 원하는 지역을 선택하면 상담 내용을 정리할 수 있습니다.','major-evian-1170.webp'),
+ '10241':('지사 갤러리','#gallery','함께할 인원과 선호하는 권역을 정해 지사장에게 알려주세요. 정기 라운드와 부부 모임 중 관심 있는 모임을 선택해 상담을 시작할 수 있습니다.','gallery/ac-three.jpg')
+} %}
+<section class="section articleSection"><div class="wrap">
+{% for anchor,caption,path,entries in news %}{% for code,label,title,summary in entries %}
+{% set action,target,body,photo=related[code] %}
+<article data-story="{{code}}" data-topic="{{caption}}" data-title="{{title}}" hidden>
+  <img src="{{asset(photo)}}" alt="" loading="lazy">
+  <p class="tag">{{label}}</p><h2>{{title}}</h2>
+  <p>{{summary}}</p><p>{{body}}</p>
+  <a class="textlink" {{dest(target)}}>{{action}} {{icon('arrow')}}</a>
+  <div class="storyReturn"><a class="btn outline" href="{{url(path)}}">목록으로</a>{{consult('지사 상담')}}</div>
+</article>
+{% endfor %}{% endfor %}
+<div id="missingArticle" hidden><h2>해당 소식을 찾을 수 없습니다.</h2><a href="{{url('/media/news')}}" class="textlink">소식 목록 보기 {{icon('arrow')}}</a></div>
+</div></section>
+{% endif %}

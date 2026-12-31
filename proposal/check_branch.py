@@ -97,9 +97,72 @@ def editorial(key):
     assert not errors, errors
     print(width,key,'OK',flush=True)
 
+def check_directory(key):
+    if key=='intro':
+        assert p.locator('.benefitPhoto').count()==4
+        p.locator('.tiles a').first.click()
+        p.wait_for_url('**/membership/list/?category=1#lineup')
+        assert p.locator('.catalogItem:visible').count()==2
+    if key=='catalog':
+        assert p.locator('.catalogItem:visible').count()==8
+        for i,n in enumerate((8,2,2,2,1,1)):
+            p.locator('.filters button').nth(i).click()
+            assert p.locator('.catalogItem:visible').count()==n
+        p.locator('.filters button').first.click()
+        p.click('.otherPlans[data-detail="premium-expire"]')
+        p.wait_for_selector('#cardOptions:not([hidden])')
+        assert p.locator('#cardOptions [role=option]').count()==10
+        p.click('#cardOptions [data-value="3"]')
+        assert p.evaluate('currentOption===3')
+        p.keyboard.press('Escape')
+        p.locator('.feeRow[data-option="1"]').first.click()
+        assert p.evaluate("reader.open && currentId==='life-30' && currentOption===1")
+        p.keyboard.press('Escape')
+        p.locator('.catalogItem h3 [data-detail]').first.click()
+        assert p.is_visible('#detail[open]')
+        p.keyboard.press('Escape')
+        p.locator('main [data-open=compare]').first.click()
+        p.click('#compare [data-column="6"]')
+        assert p.locator('#compare tr').first.locator('th:visible').count()==2
+        p.keyboard.press('Escape')
+        p.locator('.catalogItem [data-contact]').first.click()
+        assert p.input_value('#interest')=='life-30'
+        p.keyboard.press('Escape')
+        p.locator('.catalogItem [data-product-link]').first.click()
+        assert p.input_value('#miniProduct')=='life-30'
+    if key=='global':
+        assert p.locator('.courseGrid article').count()==12
+        p.click('#courseMore')
+        assert p.locator('.courseGrid article').count()==24
+        p.click('#countryMore')
+        p.click('.countryGrid [value="US"]')
+        p.fill('#courseFinder input','TPC')
+        p.click('#courseFinder [type=submit]')
+        p.reload()
+        assert p.locator('.courseGrid article').count()>0
+        assert all('미국' in t and 'TPC' in t for t in p.locator('.courseGrid article').all_inner_texts())
+        p.locator('.courseGrid article button').first.click()
+        assert 'TPC' in p.input_value('#message')
+        p.keyboard.press('Escape')
+        p.click('#courseFinder [type=reset]')
+        assert '1,022' in p.inner_text('#courseCount')
+    if key=='article':
+        assert p.locator('[data-story]:visible').count()==1
+        p.locator('.storyReturn:visible a').click()
+        p.wait_for_url(base+'news/')
+        p.locator('.newsEntry summary').nth(1).click()
+        p.locator('.newsEntry[open] .actions a').click()
+        p.wait_for_url(base+'news/detail/?id=10361')
+        p.wait_for_selector('[data-story="10361"]')
+    assert not errors, errors
+    print(width,key,'OK',flush=True)
+
 def check_branch(key):
     load(base+paths[key])
-    assert p.locator('h1').inner_text()==PAGES[key]['title']
+    if key=='article':
+        assert p.inner_text('h1')==p.get_attribute('[data-story]:visible','data-title')
+    else:
+        assert p.locator('h1').inner_text()==PAGES[key]['title']
     assert p.locator('.mobileAsk' if key=='product' else '.mobilebar').is_visible()==mobile
     if not mobile:
         for w in [320,360,390,430,768,1024,1440]:
@@ -120,6 +183,9 @@ def check_branch(key):
         print(width,key,'OK',flush=True)
         return
     check_app()
+    if key in ('intro','catalog','global','article'):
+        check_directory(key)
+        return
     if 'sections' in PAGES[key]:
         editorial(key)
         return
@@ -202,6 +268,36 @@ def check_branch(key):
 
 def check_root():
     load(base)
+    if mobile:
+        p.click('[data-open="menu"]')
+        assert p.locator('.menuGroup summary').count()==6
+        for row in p.locator('.menuGroup summary').all():
+            row.click()
+            assert p.locator('.menuGroup details[open]').count()==1
+            assert row.evaluate("e=>e.parentElement.open")
+        p.click('#menu [data-dismiss]')
+    else:
+        assert p.locator('.desktop>div').count()==6
+        for group in p.locator('.desktop>div').all():
+            group.locator('a').first.hover()
+            assert p.locator('.dropdown:visible').count()==1
+            group.locator('.menuSpot img').evaluate("img=>img.decode()")
+            assert group.locator('.menuLinks').is_visible()
+        p.keyboard.press('Escape')
+        assert not p.locator('.dropdown:visible').count()
+    p.locator('.benefits').scroll_into_view_if_needed()
+    photos=p.locator('.benefitPhoto')
+    assert photos.count()==4
+    for img in photos.all():
+        img.evaluate("e=>e.decode()")
+        assert img.is_visible()
+    p.select_option('#finder select','TH')
+    p.fill('#finder input','Lotus')
+    p.click('#finder button')
+    p.wait_for_url('**/golf/global/?country=TH&q=Lotus')
+    p.wait_for_selector('.courseGrid article')
+    assert '태국' in p.locator('.courseGrid article').first.inner_text()
+    load(base)
     check_namecard()
     check_app()
     cards=p.locator('#gallery ~ #channels a.channelCard')
@@ -235,6 +331,7 @@ def check_root():
         assert p.request.head(url).ok,url
     if mobile:
         p.locator('[data-open="menu"]').click()
+        p.locator('.menuGroup summary').first.click()
         p.locator('#menu a[href="membership/join/"]').click()
     else:
         p.locator('.desktop>div>a').first.hover()

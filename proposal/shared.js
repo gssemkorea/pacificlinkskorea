@@ -10,6 +10,7 @@ const money=n=>{
   return [(x>=10000?Math.floor(x/10000)+'억':''),x%10000?(x%10000).toLocaleString('ko-KR')+'만':''].filter(Boolean).join(' ')+'원';
 };
 function openBox(key){
+  if(key==='menu')for(const group of $$('#menu details'))group.open=false;
   const prev=$('dialog[open]');
   if(prev && !(prev.id==='detail' && at('sheetBody')))prev.close();
   const dlg=at(key);
@@ -66,10 +67,13 @@ document.addEventListener('click',e=>{
   }
   else if(b.closest('#menu')&&b.tagName==='A')at('menu').close();
   else if('contact'in d){
-    if(document.body.dataset.entry==='branch')branchInquiry();
+    if(document.body.dataset.entry==='branch'&&!d.contact)branchInquiry();
     else inquiry(d.contact,storedPlans.get(d.contact)??0,d.event||'');
   }
-  else if(d.detail)detail(d.detail);
+  else if(d.detail){
+    if(d.option!==undefined)storedPlans.set(d.detail,Number(d.option));
+    detail(d.detail);
+  }
   else if(document.body.dataset.entry!=='branch')homeAction(b,d);
   if(b.closest('.desktop')){
     const group=b.closest('.desktop>div');
@@ -83,6 +87,7 @@ $$('.desktop>div').forEach(group=>{
 document.addEventListener('keydown',e=>{
  if(e.key!=='Escape')return;
  $$('details.language[open],details.family[open]').forEach(el=>el.open=false);
+ for(const group of $$('.desktop>div:is(:focus-within,:hover)'))group.classList.add('suppress');
  if(document.activeElement.closest('.desktop'))document.activeElement.blur();
 });
 

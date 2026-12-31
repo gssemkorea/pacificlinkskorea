@@ -1,8 +1,18 @@
 """Local detail pages. Route aliases match the existing navigation data."""
+import json
 import sections
 
 PAGES = {
     **sections.PAGES,
+    'intro': dict(path='membership',group='membership',parent='멤버십',title='멤버십 소개',en='MEMBERSHIP',
+                  photo='golf-korea-1200.webp',intro='한 장의 멤버십으로 국내외 골프장과 여행, 컨시어지 서비스를 이용하세요.',
+                  contact='나에게 맞는 멤버십을 안내해 드립니다'),
+    'catalog': dict(path='membership/list',group='membership',parent='멤버십',title='상품 안내',en='PRODUCTS',
+                    intro='여덟 가지 멤버십의 가입 구성과 이용 조건을 비교해 보세요.',contact='상품 선택을 도와드립니다'),
+    'global': dict(path='golf/global',group='golf',parent='골프장',title='해외 골프장 찾기',en='GLOBAL COURSES',
+                   photo='golf-global-1200.webp',intro='전 세계 1,000여 개 제휴 골프장을 국가와 이름으로 찾아보세요.',
+                   contact='해외 라운드 일정을 함께 준비하세요'),
+    'article': dict(path='news/detail',group='news',parent='소식',title='지사 소식',en='BRANCH NEWS',contact='강현식 지사장이 직접 안내합니다'),
     'product': dict(path='membership/product', title='멤버십 상품 안내'),
     'join': dict(path='membership/join', title='입회 안내', en='HOW TO JOIN', group='membership', parent='멤버십',
                  intro='멤버십 선택부터 회원카드 발급까지, 입회 과정을 한눈에 살펴보세요.',
@@ -50,15 +60,16 @@ def navigation(home, root='', standalone=False):
     paths.update({'/travel':'travel/major/','/concierge/cases':'concierge/#cases'})
     paths.update({'/travel/major/'+key:'travel/major/#'+code for code,key,*_ in home.tours})
     def local(path):
-        return path.startswith('#') or path.partition('#')[0] in paths
+        return path.startswith('#') or path.partition('#')[0].partition('?')[0] in paths
     def url(path):
         if path=='/app':
             return '#install'
         if path.startswith('#'):
             return ('' if standalone else root)+path
         name,sep,anchor=path.partition('#')
+        name,q,query=name.partition('?')
         if name in paths:
-            return root+paths[name]+sep+anchor
+            return root+paths[name]+q+query+sep+anchor
         return home.url(path)
     menus=[]
     for label,key,children in home.menus:
@@ -71,7 +82,9 @@ def render(home,data):
     for key,page in PAGES.items():
         root='../'*len(page['path'].split('/'))
         context=dict(data,**navigation(home,root))
-        context.update(page=page,key=key,root=root,portable=False,questions=FAQ.get(key,[]),articles=sections.articles(home.news),icons=home.read('icons.svg').replace('</defs>',home.read('leaflet/symbols.svg')+'</defs>'),
+        if key=='global':
+            context['directory']=json.loads(home.read('courses.json'))
+        context.update(page=page,key=key,root=root,portable=False,questions=FAQ.get(key,[]),icons=home.read('icons.svg').replace('</defs>',home.read('leaflet/symbols.svg')+'</defs>'),
                        js=home.read('leaflet/content.js')+'\n'+(home.read('leaflet/product.js') if key=='product' else home.read('leaflet/guide.js')+'\n'+home.read('branch.js')),
                        asset=lambda name:root+'proposal/media/'+name,
                        reader_css='\n'.join(home.read('leaflet/'+f+'.css') for f in ('product' if key=='product' else 'guide','paper','club')).replace('@symbols-url',root+'proposal/media/club-symbols.ttf'),

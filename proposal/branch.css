@@ -12,13 +12,11 @@ body[data-entry=branch] main{overflow:visible}
 .crumb a:hover{text-decoration:underline}
 .crumb strong{color:var(--ink)}
 .branchTitle{position:relative;max-width:650px}
-.branchTitle h1{font-size:clamp(38px,3.6vw,52px);letter-spacing:-.05em;line-height:1.28;margin:10px 0 17px}
+.branchTitle h1{font-size:clamp(36px,3.2vw,44px);letter-spacing:-.04em;line-height:1.25;margin:12px 0 16px}
 .branchTitle .lead{font-size:19px;line-height:1.65;text-wrap:balance;color:var(--soft)}
 .branchHero .actions{margin-top:26px}
 .branchHero .btn{min-height:48px}
-.softHero .panorama{left:auto;width:53%;object-position:center}
-.softHero:before{background:linear-gradient(90deg,#f7fbff 0%,#f2faff 44%,#edf8fcdb 56%,#d7f1f833 87%),linear-gradient(180deg,transparent 55%,#f0fcffb3)}
-[data-page=join] .softHero:before{background:linear-gradient(95deg,#f7fbff 10%,#eff9ff 48%,#e5f6fbe6 67%,#e5f6fb88)}
+.softHero:before{background:linear-gradient(165deg,#f4f9fc,white 80%)}
 .joinPass{position:absolute;right:9%;width:min(29%,310px);transform:rotate(-9deg);top:24%;filter:drop-shadow(8px 18px 15px #07243640)}
 .scenic{color:white;background:var(--navy)}
 .scenic .wrap{min-height:436px}
@@ -29,9 +27,9 @@ body[data-entry=branch] main{overflow:visible}
 .branchNav .wrap{gap:34px;overflow-x:auto;scrollbar-width:thin}
 .branchNav a{flex:none;font-size:16px;color:var(--soft);font-weight:680;height:var(--subbar);border-bottom:3px solid transparent;padding-top:3px}
 .branchNav a:hover,.branchNav a[aria-current]{color:var(--blue);border-color:var(--blue)}
-#overview .head,#cases .head,#prepare .head,#answers .head{text-align:left}
+#overview .head,#cases .head,#prepare .head{text-align:left}
 #overview .head .intro,#cases .intro,#prepare .intro{margin-left:0;text-wrap:pretty}
-#overview .head .tag,#cases .tag,#prepare .tag,#answers .tag{letter-spacing:.17em}
+#overview .head .tag,#cases .tag,#prepare .tag{letter-spacing:.17em}
 #overview,#prepare,#cases,#answers{padding-block:clamp(64px,6vw,96px)}
 .process,.services,.caseGrid,.destinationGrid,.prepGrid,.fields,.regionGrid,.placeDetail{display:grid;gap:20px}
 .process,.services{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -64,8 +62,6 @@ body[data-entry=branch] main{overflow:visible}
 .placeDetail .actions,.regionBody .actions{margin-top:20px}
 .placeDetail h3,.regionInfo h3,.prepAside h3{font-size:clamp(22px,2vw,28px);margin:6px 0 10px}
 #placeSub{letter-spacing:.09em}
-body[data-page=korea] #overview .head{text-align:center}
-body[data-page=korea] #overview .intro{margin-inline:auto}
 .regionGrid{grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,4vw,62px)}
 .regionMap{width:100%;max-width:590px;justify-self:center;position:relative;container-type:inline-size}
 .regionMap>svg{display:block;width:100%;height:auto}
@@ -154,17 +150,15 @@ body[data-page=korea] #overview .intro{margin-inline:auto}
  .branchTitle h1{font-size:clamp(29px,7vw,36px);margin:10px 0 13px}
  .branchTitle .lead{font-size:16px;text-wrap:pretty}
  .branchTitle .tag{font-size:12px}
- .branchHero .actions{margin-top:20px;gap:8px}
- .branchHero .btn{min-height:46px;padding:10px 16px;font-size:15px}
- .softHero .panorama{width:100%;height:100%}
- .softHero:before,[data-page=join] .softHero:before{background:linear-gradient(110deg,#f5fbff 5%,#f4fbfff5 45%,#effbffd4 86%,#e0f5fdad)}
+ .branchHero .actions{margin-top:24px;gap:10px;display:grid;grid-template-columns:1fr}
+ .branchHero .btn{min-height:50px;padding:11px 16px;font-size:16px}
  .scenic:before{background:linear-gradient(95deg,#061c30da,#06263860),linear-gradient(0deg,#05233f68,transparent)}
- .joinPass{width:min(28%,127px);right:1%;top:23%}
+ .joinPass{width:min(24%,110px);right:2%;top:14%}
  .crumb{font-size:13px;gap:6px}
  .branchNav .wrap{gap:0;justify-content:space-between}
  .branchNav a{font-size:14px}
  #overview,#prepare,#cases,#answers{padding-block:46px}
- #overview .head,#prepare .head,#answers .head,#cases .head{margin-bottom:24px}
+ #overview .head,#prepare .head,#cases .head{margin-bottom:24px}
  .process,.caseGrid,.regionGrid,.prepGrid,.placeDetail{grid-template-columns:1fr}
  .process{gap:0}
  .process li{padding:2px 0 26px 60px}
@@ -251,19 +245,15 @@ body[data-page=korea] #overview .intro{margin-inline:auto}
 .teamGrid small,.newsMeta small{color:var(--blue);font-weight:740;letter-spacing:.02em;font-size:14px}
 .newsEntries{border-top:2px solid var(--navy)}
 .newsEntry{border-bottom:1px solid var(--line);scroll-margin-top:12px}
-.newsEntry summary{display:flex;gap:32px;align-items:center;padding:26px 18px;cursor:pointer;list-style:none}
+.newsEntry summary{display:flex;gap:20px;align-items:center;padding:26px 18px;cursor:pointer;list-style:none}
 .newsEntry summary::-webkit-details-marker{display:none}
-.newsEntry summary>.ic{margin-left:auto;flex:none;font-size:22px;color:var(--blue)}
-.newsEntry[open] summary>.ic{transform:rotate(45deg)}
-.newsEntry summary img{width:128px;aspect-ratio:1.45;object-fit:cover;border-radius:10px}
+.newsEntry[open] summary>.ic{transform:rotate(180deg)}
 .newsEntry summary h3{font-size:21px;font-weight:740}
 .newsEntry summary:hover h3,.newsEntry[open] h3{color:var(--blue)}
 .newsMeta{display:grid;min-width:128px;gap:4px}
-.newsMeta time{font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}
 .newsBody{background:var(--tint);padding:26px 32px;margin-bottom:20px;border-radius:var(--r)}
 .newsBody p:not(.tag){margin-top:0;max-width:900px}
 .newsBody .actions{gap:24px}
-[data-page=press] .panorama{object-position:center 40%}
 @media(max-width:940px){
  .storyGrid{gap:12px}
  .storyGrid article>div,.locationGrid article{padding:20px}
@@ -287,8 +277,6 @@ body[data-page=korea] #overview .intro{margin-inline:auto}
  .newsMeta{display:flex;align-items:center;gap:14px}
  .newsEntry summary h3{font-size:18px;grid-column:1}
  .newsEntry summary>.ic{grid-column:2;grid-row:1/3}
- .newsEntry summary img{width:100%;grid-row:1;grid-column:1/-1;aspect-ratio:2.3;margin-bottom:8px}
- .newsEntry summary:has(img)>.ic{grid-row:2/4}
  .newsBody{padding:20px}
  .newsBody .actions{gap:14px}
 }

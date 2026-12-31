@@ -266,3 +266,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 h1,h2,h3,h4,.categories strong,.coverLine strong,.person figcaption strong,.cue b{font-family:PLK01,Pretendard,"Malgun Gothic",sans-serif!important;font-synthesis:none}
 .offer b,.stats b,.stats strong,.amount strong,.amount small,.detailPrice strong,.detailPrice b,.feeCell strong,.feeCell>span,.coverLine span,.specRow dd strong{font-family:PLK01,Pretendard,"Malgun Gothic",sans-serif!important;font-synthesis:none}
 body,button,input,select,textarea,dialog{font-family:PLK03,Pretendard,"Malgun Gothic",sans-serif!important;font-synthesis:none}
+.section .head h2,.branchTitle h1,.benefits h3,.news h3,.tiles h3,.newsHead button,.news button,.questions button{
+ font-family:Pretendard,"Malgun Gothic",sans-serif!important
+}

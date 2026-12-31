@@ -5,6 +5,7 @@ from pathlib import Path
 from functools import lru_cache
 from base64 import b64encode
 import json, mimetypes, sys
+import sections
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 ROOT=Path(__file__).resolve().parent
@@ -34,13 +35,16 @@ def src(file):
     if not mime: raise ValueError(file)
     return 'data:'+mime+';base64,'+b64encode(p.read_bytes()).decode('ascii')
 def url(path):
+    if path in branch_news_paths:
+        return '../'+branch_news_paths[path]
     return hq+path if path.startswith('/') else path
+branch_news_paths={key:value for key,value in sections.routes(sections.NEWS).items() if value.startswith('news/')}
 menus=[
-('멤버십','membership',[('멤버십 혜택','#membership'),('8개 상품 안내','#products'),('입회 방법','/membership/join'),('이용관리규정','/membership/rule'),('지사 상담','#contact')]),
-('골프장','golf',[('해외 골프장 찾기','#finder'),('국내 골프장','/golf/korea'),('추천 명문 코스','#featured')]),
+('멤버십','membership',[('멤버십 소개','/membership'),('상품 안내','/membership/list'),('입회 안내','/membership/join'),('이용관리규정','/membership/rule'),('상담 신청','#contact')]),
+('골프장','golf',[('해외 골프장 찾기','/golf/global'),('국내 골프장','/golf/korea'),('추천 명문 코스','/golf/featured')]),
 ('골프 여행','travel',[('메이저 대회 투어','#travel'),('해외 골프 여행','https://tourlinks.co.kr/overseas/index/4250'),('국내 골프 여행','https://tourlinks.co.kr/overseas/index/4261'),('컨시어지','/concierge'),('이용 사례','/concierge/cases')]),
 ('PLK 라이프','life',[('PLK Lounge','/life/lounge'),('PLK Mall','https://plkmall.co.kr/shop/list.php?ca_id=001'),('Junior PLK CUP','/life/junior-cup'),('대회·스폰서십','/media/sponsorship'),('앱 다운로드','/app')]),
-('소식','news',[('뉴스와 공지','#news'),('지사 갤러리','#gallery'),('소셜 채널','#channels'),('뉴스레터','/media/newsletter'),('지사 블로그',social_urls['blog']),('자주 묻는 질문','#faq')]),
+('소식','news',[('지사 소식','/media/news'),('뉴스레터','/media/newsletter'),('공지사항','/support/notice'),('지사 갤러리','#gallery'),('소셜 채널','#channels'),('지사 블로그',social_urls['blog']),('자주 묻는 질문','#faq')]),
 ('회사소개','company',[('수도권지사장 소개','#manager'),('퍼시픽링스 코리아','#company'),('브랜드 필름','#film'),('사업 영역','/company/business'),('국내외 네트워크','/company/networks'),('인재 채용','/recruiting')])]
 years=[('2009','퍼시픽링스 창립'),('2013','PGA 투어 TPC 코스와 제휴'),('2017','한국 법인 설립'),('2022','KLPGA 정규 대회 개최'),('2024','TEAM PLK 창단'),('2025','미국 AJGA와 파트너십 체결')]
 brands=[('plk','퍼시픽링스 코리아','한국 멤버십'),('plj','퍼시픽링스 재팬','일본 멤버십'),('plt','퍼시픽링스 타일랜드','태국 멤버십'),('tourlinks','투어링스','골프 여행'),('mall','PLK Mall','회원 전용 쇼핑'),('lounge','PLK Lounge','골프 스튜디오'),('wgl','WGL','영골퍼 커뮤니티'),('gmk','골프매거진코리아','골프 미디어')]
@@ -50,7 +54,7 @@ lineup=[('LIFE','라이프 평생형','개인부터 법인까지','연 30회 또
 courses=[('tpc-scottsdale','Arizona, USA','TPC Scottsdale','스타디움 코스의 갤러리석으로 유명한 16번 홀'),('tpc-sawgrass','Florida, USA','TPC Sawgrass','17번 홀 아일랜드 그린을 만나는 코스'),('le-golf-national','Paris, France','Le Golf National','파리 근교에서 만나는 챔피언십 코스'),('yas-links','Abu Dhabi, UAE','Yas Links Abu Dhabi','해안선을 따라 펼쳐지는 링크스 코스')]
 tours=[('masters','03','미국 · 조지아','마스터스 토너먼트','6박 8일'),('the-open','09','영국 · 머지사이드','디 오픈 챔피언십','7박 9일'),('us-womens-open','08','미국 · 캘리포니아','US여자오픈','7박 9일'),('evian','10','프랑스 · 에비앙','아문디 에비앙 챔피언십','8박 10일')]
 life=[('lounge','PLK Lounge','강남과 광주에서 프라이빗 레슨, 스크린 골프와 클럽 피팅을 경험하세요.','/life/lounge'),('mall','PLK Mall','라운드에 필요한 골프용품과 웨어, PLK 굿즈를 회원 전용가로 만나세요.','https://plkmall.co.kr/shop/list.php?ca_id=001'),('junior','Junior PLK CUP','미국 주니어 무대로 이어지는 꿈나무들의 도전을 응원합니다.','/life/junior-cup')]
-news=[[('10362','파이낸셜뉴스','퍼시픽링스코리아와 골프매거진코리아, 2026~2027 국내 4스타 코스 발표','2026.12.10'),('10361','파이낸셜뉴스','골프장 검색과 상품 비교를 강화한 새 공식 홈페이지 공개','2026.12.08'),('10360','파이낸셜뉴스','퍼시픽링스코리아·투어링스, 보람그룹과 협력','2026.11.25')],[('10323','공지사항','퍼시픽링스 코리아의 크리스마스 인사','2026.12.10'),('10293','공지사항','프리미엄 소멸형 3년 50회 주중주말형 이용약관 변경','2026.07.31'),('10292','공지사항','프리미엄 소멸형 5년 50회 주중주말형 이용약관 변경','2026.07.31')]]
+news=sections.NEWS
 faq=[
 ('퍼시픽링스 코리아는 어떤 회사인가요?','여러 골프장에서 함께 쓸 수 있는 골프 멤버십을 운영합니다. 라운드 예약 외에도 골프 여행, 컨시어지, 스튜디오와 쇼핑 서비스를 제공합니다. 수도권지사에서는 강현식 지사장이 상품 선택과 입회를 안내합니다.'),
 ('일반 골프장 회원권과 어떤 차이가 있나요?','퍼시픽링스 멤버십은 상품에서 정한 횟수와 조건에 맞춰 국내외 여러 제휴 코스를 예약하는 서비스입니다. 자주 가는 지역과 동반 인원, 주말 이용 빈도에 따라 상품을 선택할 수 있습니다.'),

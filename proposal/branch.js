@@ -1,9 +1,9 @@
 const branch=document.body.dataset.page;
 const smooth=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 at('closeNotice').onclick=()=>at('notice').hidden=true;
-const parent=$('.crumb a:nth-of-type(2)').hash;
-for(const link of $$('.desktop>div>a'))link.classList.toggle('active',link.hash===parent);
-const navLinks=$$('.branchNav a');
+const sectionKey=$('.crumb a:nth-of-type(2)').hash.slice(1);
+for(const link of $$('.desktop>div>a'))link.classList.toggle('active',link.dataset.groupKey===sectionKey);
+const navLinks=$$('.branchNav a[href^="#"]');
 let ticking=false;
 const lastReading=at('prepare')||$('main > section:nth-last-of-type(2)');
 function refreshPage(){
@@ -12,6 +12,7 @@ function refreshPage(){
   // Keep floating controls off the price, fields, and primary actions.
   document.body.classList.toggle('showTools',lastReading.getBoundingClientRect().bottom<innerHeight-95);
   document.body.classList.toggle('ending',at('contact').getBoundingClientRect().top<innerHeight*.9);
+  if(!navLinks.length)return;
   const edge=$('.branchNav').getBoundingClientRect().bottom+48;
   let current=navLinks[0];
   for(const a of navLinks)if($(a.hash).getBoundingClientRect().top<=edge)current=a;

@@ -1,0 +1,9 @@
+{% set benefit_photos={'flag':'bg-macro.jpg','globe':'course-yas-links-370.webp','concierge':'course-tpc-sawgrass-370.webp','mobile':'golf-korea-1200.webp'} %}
+<div class="benefits">
+{% for ic,label,desc in benefits %}
+  <article>
+    <img class="benefitPhoto" src="{{asset(benefit_photos[ic])}}" alt="" loading="lazy" decoding="async">
+    <i>{{icon(ic)}}</i><h3>{{label}}</h3><p>{{desc}}</p>
+  </article>
+{% endfor %}
+</div>

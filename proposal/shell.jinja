@@ -17,11 +17,24 @@
 {% include 'channels.css' %}
 </style>
 {% endif %}
+{% if key|default('') in ['intro','catalog','global','article'] %}<style>{% include 'directory.css' %}</style>{% endif %}
 </head>
 {% set card_photos={'life-30':'bg-tee.jpg','life-50':'bg-iron.jpg','premium-expire':'bg-dusk.jpg','premium-gold':'bg-warm.jpg','refund-5':'bg-hole.jpg','refund-30':'bg-driver.jpg','lotus-valley':'golf-global-1200.webp','wgl-699':'bg-macro.jpg'} %}
 {% macro icon(key) %}<svg class="ic" aria-hidden="true"><use href="#ic-{{key}}"></use></svg>{% endmacro %}
 {% macro dest(path) %}href="{{url(path)}}"{% if path=='/app' %} data-open="install" aria-haspopup="dialog"{% elif not local(path) %} target="_blank" rel="noopener"{% endif %}{% endmacro %}
 {% macro heading(tag,title,lead='') %}<div class="head"><p class="tag">{{tag}}</p><h2>{{title}}</h2>{% if lead %}<p class="intro">{{lead}}</p>{% endif %}</div>{% endmacro %}
+{% macro faqList(entries, preview=false) %}
+<div class="questions" id="faqList">
+  {% for question,answer in entries %}
+  <details name="faq" {% if preview and loop.index>4 %}class="extra" hidden{% endif %}>
+    <summary>{{question}}{{icon('down')}}</summary>
+    <div><p>{{answer}}</p>
+    {% if preview %}<button type="button" class="listen textlink">{{icon('audio')}}<span>답변 듣기</span></button>{% endif %}
+    </div>
+  </details>
+  {% endfor %}
+</div>
+{% endmacro %}
 {% macro consult(label='지사장 상담 신청',cls='btn primary',pid='') %}<button type="button" class="{{cls}}" data-contact="{{pid}}">{{label}}{{icon('arrow')}}</button>{% endmacro %}
 {% macro close() %}<button class="sq" data-dismiss aria-label="닫기">{{icon('close')}}</button>{% endmacro %}
 {% macro langs() %}<details class="language"><summary>{{icon('globe')}} 한국어 {{icon('down')}}</summary><div>{% for code,l in [('en','English'),('ja','日本語'),('zh','简体中文'),('th','ไทย')] %}<a {{dest('/'+code+'/')}} lang="{{code}}">{{l}}{{icon('diag')}}</a>{% endfor %}</div></details>{% endmacro %}
@@ -35,14 +48,46 @@
 <div class="utility"><div class="wrap"><a href="{{url('#faq')}}">고객센터</a><a {{dest('/app')}}>앱 다운로드</a>{{langs()}}</div></div>
 <header id="header"><div class="wrap nav">
 <a class="logo" href="{{root|default('') or '#top'}}" aria-label="퍼시픽링스 수도권지사 홈"><img src="{{asset('logo.svg')}}" alt="PACIFICLINKS KOREA"><span>수도권지사</span></a>
-<nav aria-label="주요 메뉴" class="desktop">{% for name,key,sub in menus %}<div><a href="{{url('#'+key)}}">{{name}}</a><div class="dropdown">{% for title,path in sub %}<a {{dest(path)}}>{{title}}{% if not local(path) %}{{icon('diag')}}{% endif %}</a>{% endfor %}</div></div>{% endfor %}</nav>
+<nav aria-label="주요 메뉴" class="desktop">
+{% set highlightsNav={
+'membership':('plk-card.svg','MEMBERSHIP','8가지 멤버십 비교','/membership/list'),
+'golf':('golf-global-1200.webp','GOLF COURSES','해외 제휴 골프장 찾기','/golf/global'),
+'travel':('major-masters-1170.webp','MAJOR TOUR','메이저 대회 직관 투어','/travel'),
+'life':('life-lounge-800.webp','PLK LIFE','프라이빗 골프 라운지','/life/lounge'),
+'news':('gallery/ac-group.jpg','NEWS','수도권지사 소식','/media/news'),
+'company':('company-office-800.webp','ABOUT US','퍼시픽링스 코리아','/company')} %}
+{% set landing={'membership':'/membership','golf':'/golf/global','travel':'/travel','life':'/life/lounge','news':'/media/news','company':'/company'} %}
+{% for name,key,sub in menus %}
+  {% set photo,eyebrow,caption,link=highlightsNav[key] %}
+  <div><a href="{{url(landing[key])}}" data-group-key="{{key}}">{{name}}</a>
+    <div class="dropdown"><div class="wrap">
+      <strong>{{name}}</strong>
+      <div class="menuLinks">{% for title,path in sub %}<a {{dest(path)}}>{{title}}{% if not local(path) %}{{icon('diag')}}{% endif %}</a>{% endfor %}</div>
+      <a class="menuSpot" {{dest(link)}}><img src="{{asset(photo)}}" loading="lazy" alt=""><span><small>{{eyebrow}}</small>{{caption}}</span></a>
+    </div></div>
+  </div>
+{% endfor %}
+</nav>
 <div class="navcta"><a class="telephone" href="tel:01047342000">{{icon('phone')}}010-4734-2000</a><button class="btn primary sm" data-contact="">상담 신청</button><button class="sq mobile" data-open="menu" aria-label="전체 메뉴" aria-haspopup="dialog">{{icon('menu')}}</button></div>
 </div></header>
-<dialog id="menu" aria-labelledby="menutitle"><div class="dialog-head"><b id="menutitle">수도권지사</b>{{close()}}</div><div class="dialog-inner">
-<nav>{% for name,key,sub in menus %}<div><a class="mobile-title" href="{{url('#'+key)}}">{{name}} {{icon('arrow')}}</a><div class="mini-nav">{% for title,path in sub %}<a {{dest(path)}}>{{title}}</a>{% endfor %}</div></div>{% endfor %}</nav>
-<a href="{{url('#manager')}}" class="mobile-title">강현식 지사장 소개 {{icon('arrow')}}</a>
-<a class="mobile-title" href="tel:01047342000">010-4734-2000 {{icon('phone')}}</a>
-<div class="mobile-title">{{langs()}}<button data-open="alerts" class="textlink">알림 보기</button></div></div></dialog>
+<dialog id="menu" aria-labelledby="menutitle"><div class="dialog-head"><b id="menutitle">전체 메뉴</b>{{close()}}</div><div class="dialog-inner">
+<nav aria-label="모바일 주요 메뉴">
+{% for name,key,sub in menus %}
+  <div class="menuGroup">
+    <details name="submenus">
+      <summary>{{name}}{{icon('down')}}</summary>
+      <div class="mini-nav">{% for title,path in sub if path!='/app' %}<a {{dest(path)}}>{{title}}{% if not local(path) %}{{icon('diag')}}{% endif %}</a>{% endfor %}</div>
+    </details>
+  </div>
+{% endfor %}
+</nav>
+<div class="menuContact">
+  {{consult('상담 신청하기')}}
+  <a class="btn outline" href="tel:01047342000">{{icon('phone')}}010-4734-2000</a>
+  <a class="btn outline" {{dest('https://pf.kakao.com/_xbHxkQs/chat')}}>카카오톡 상담 {{icon('diag')}}</a>
+</div>
+<div class="menuUtility"><a href="{{url('#faq')}}">고객센터</a><a {{dest('/app')}}>앱 다운로드</a><button data-open="alerts">알림 보기</button></div>
+<div class="menuUtility" aria-label="언어 선택"><b>한국어</b>{% for code,l in [('en','English'),('ja','日本語'),('zh','简体中文'),('th','ไทย')] %}<a {{dest('/'+code+'/')}} lang="{{code}}">{{l}}</a>{% endfor %}</div></div></dialog>
 <main id="main">
 {% block content %}{% endblock %}
 <section id="contact" class="section contact"><div class="wrap">
@@ -111,7 +156,7 @@
   <img src="{{asset('branch-namecard.jpg')}}" width="1012" height="529" loading="lazy" alt="퍼시픽링스 코리아 강현식 지사장, 010-4734-2000, earnie@pacificlinks.co.kr">
   <a class="textlink" href="{{asset('branch-namecard.jpg')}}" {% if portable|default(false) %}download="강현식-지사장.jpg">명함 이미지 저장 {{icon('down')}}{% else %}target="_blank" rel="noopener">원본 크기로 새 창에서 보기 {{icon('diag')}}{% endif %}</a>
 </dialog>
-{% block dialogs %}{% if page is defined %}{% include 'leaflet/guide.jinja' %}{% endif %}{% endblock %}
+{% block dialogs %}{% if page is defined %}{% include 'leaflet/guide.jinja' %}{% if key=='catalog' %}{% include 'leaflet/compare.jinja' %}{% endif %}{% endif %}{% endblock %}
 {% endif %}
 {% include 'install.jinja' %}
 <dialog id="alerts" aria-labelledby="altitle"><div class="dialog-head"><b id="altitle">멤버십 알림</b>{{close()}}</div><div class="dialog-inner">
@@ -127,7 +172,8 @@
 <script id="products-data" type="application/json">{{products|tojson}}</script>
 {% if portable %}<script type="application/octet-stream" id="movieData">{{asset('cf-1080.mp4')}}</script>{% endif %}
 <script>{% include 'shared.js' %}
-{% if page is not defined or key=='product' %}{% include 'leaflet/compare.js' %}{% endif %}
+{% if page is not defined or key in ['product','catalog'] %}{% include 'leaflet/compare.js' %}{% endif %}
+{% if key|default('') in ['intro','catalog','global','article'] %}{% include 'directory.js' %}{% endif %}
 {{js|safe}}</script>
 {% if page is not defined %}<script>{% include 'gallery.js' %}</script>{% endif %}
 </body></html>

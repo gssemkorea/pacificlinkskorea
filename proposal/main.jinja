@@ -55,15 +55,7 @@
 
 <section class="section tint" id="membership"><div class="wrap">
 {{heading('BENEFIT','퍼시픽링스 멤버십을 선택하는 네 가지 이유','골프장 예약부터 여행까지, 라운드에 필요한 서비스를 한곳에서 이용하세요.')}}
-{% set benefit_photos={'flag':'bg-macro.jpg','globe':'course-yas-links-370.webp','concierge':'course-tpc-sawgrass-370.webp','mobile':'golf-korea-1200.webp'} %}
-<div class="benefits">
-{% for ic,label,desc in benefits %}
-<article>
-<img class="benefitPhoto" src="{{asset(benefit_photos[ic])}}" alt="" loading="lazy" decoding="async">
-<i>{{icon(ic)}}</i><h3>{{label}}</h3><p>{{desc}}</p>
-</article>
-{% endfor %}
-</div>
+{% include 'benefits.jinja' %}
 <div class="selectHeadline"><img loading="lazy" alt="퍼시픽링스 멤버십 카드" src="{{asset('plk-card.svg')}}" width="1000" height="630"><h3>나에게 맞는 멤버십</h3><p>이용 기간과 입회금 반환 조건으로 먼저 살펴보세요.</p></div>
 {% set lineup_photos={'LIFE':'course-tpc-scottsdale-370.webp','PREMIUM':'golf-global-1200.webp','REFUNDABLE':'course-le-golf-national-370.webp'} %}
 <div class="three categories">
@@ -100,10 +92,10 @@
 <div class="actions center"><button class="textlink" id="foldProducts" type="button" aria-controls="products">상품 목록 접기 {{icon('up')}}</button></div>
 </div></section>
 <section class="section" id="golf"><div class="wrap">
-{{heading('GOLF COURSES','어디에서 라운드하고 싶으세요?')}}
-<div class="two golf">{% for img,tag,name,desc,path,go in [('korea','KOREA','국내 골프장','280여 개 · 6개 권역','/golf/korea','국내 골프장 보기'),('global','GLOBAL','해외 골프장','50여 개국 · 1,000여 개','#finder','해외 골프장 찾기')] %}
+{{heading('GOLF COURSES','어디에서 라운드하고 싶으세요?','국내 280여 개, 해외 50여 개국 1,000여 개 제휴 골프장을 만나보세요.')}}
+<div class="two golf">{% for img,tag,name,desc,path,go in [('korea','KOREA','국내 골프장','280여 개 · 6개 권역','/golf/korea','국내 골프장 보기'),('global','GLOBAL','해외 골프장','50여 개국 · 1,000여 개','/golf/global','해외 골프장 찾기')] %}
 <a {{dest(path)}}><img alt="" src="{{asset('golf-'+img+'-1200.webp')}}" loading="lazy"><div><small class="tag">{{tag}}</small><h3>{{name}}</h3><p>{{desc}}</p><b>{{go}}{{icon('arrow')}}</b></div></a>{% endfor %}</div>
-<form id="finder" action="{{hq}}/golf/global" target="_blank" rel="noopener" method="get">
+<form id="finder" action="{{url('/golf/global')}}" method="get">
 <h3>해외 골프장 찾기</h3>
 <label>국가<select name="country">{% for val, country in countries %}<option value="{{val}}">{{country}}</option>{% endfor %}</select></label>
 <label>골프장 이름<input type="search" name="q" placeholder="예: TPC Sawgrass" maxlength="50"></label>
@@ -115,7 +107,14 @@
 
 <section id="travel" class="section tint"><div class="wrap">
 {{heading('GOLF TRAVEL','메이저 대회를 현장에서 만나는 골프 여행','경기 관람과 라운드, 항공과 숙박을 원하는 일정에 맞춰 준비하세요.')}}
-<div class="four tiles tours">{% for id,key,area,name,nights in tours %}<a {{dest('/travel/major/'+key)}}><div class="photo"><img loading="lazy" src="{{asset('major-'+id+'-1170.webp')}}" alt=""><span>{{nights}}</span></div><div class="tileTxt"><small>{{area}}</small><h3>{{name}} {{icon('next')}}</h3></div></a>{% endfor %}</div>
+<div class="four tiles tours">
+{% for id,key,area,name,nights in tours %}
+  <a {{dest('/travel/major/'+key)}}>
+    <div class="photo"><img loading="lazy" src="{{asset('major-'+id+'-1170.webp')}}" alt=""></div>
+    <div class="tileTxt"><small>{{area}}</small><h3>{{name}}</h3><span class="duration">{{nights}}</span></div>
+  </a>
+{% endfor %}
+</div>
 <div class="tourlinks"><div><h3>투어링스 골프 여행</h3><p>국내외 여행 상품과 예약은 투어링스에서 운영합니다.</p></div><div class="actions">
 <a class="btn outline" {{dest('https://tourlinks.co.kr/overseas/index/4250')}}>해외 골프 여행 {{icon('diag')}}</a><a class="btn outline" {{dest('https://tourlinks.co.kr/overseas/index/4261')}}>국내 골프 여행 {{icon('diag')}}</a>
 </div></div><div class="actions center"><a class="textlink" {{dest('/travel')}}>직관 투어 전체 보기 {{icon('arrow')}}</a><a class="textlink" {{dest('/concierge')}}>컨시어지 서비스 {{icon('arrow')}}</a></div>
@@ -127,21 +126,35 @@
 <div class="two lifefoot"><a {{dest('/media/sponsorship')}}><i>{{icon('trophy')}}</i><div><h3>대회·스폰서십</h3><p>선수 후원과 대회 소식을 확인하세요.</p></div>{{icon('arrow')}}</a><a {{dest('/app')}}><i>{{icon('mobile')}}</i><div><h3>퍼시픽링스 앱</h3><p>App Store · Google Play에서 다운로드</p></div>{{icon('arrow')}}</a></div>
 </div></section>
 
-<section class="section tint" id="news"><div class="wrap">{{heading('NEWS','퍼시픽링스 소식')}}
-<div class="tabs" role="group" aria-label="소식 선택">{% for tab in ['뉴스','공지사항','지사 행사'] %}<button data-news="{{loop.index0}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{tab}}</button>{% endfor %}</div>
-{% for group in news %}{% set path=['/media/news','/support/notice'][loop.index0] %}
-<div class="news-group" data-news-list="{{loop.index0}}" {% if loop.index0 %}hidden{% endif %}><div class="three news">
-{% for id,label,title,date in group %}<a {{dest(path+'/'+id)}}><small>{{label}}</small><h3>{{title}}</h3><span>{{date}}{{icon('arrow')}}</span></a>{% endfor %}</div>
-<div class="actions center"><a class="textlink" {{dest(path)}}>{{'뉴스' if loop.first else '공지사항'}} 전체 보기 {{icon('arrow')}}</a></div></div>{% endfor %}
-<div class="news-group" data-news-list="2" hidden><div class="three news">{% for title,desc in [('PLK 정기 라운드','수도권 회원들과 함께하는 정기 라운드'),('PLK 부부모임 골프','부부 회원을 위한 동반 라운드'),('수도권지사배 골프대회','대회 참가 자격과 일정 안내')] %}<button data-contact="event" data-event="{{title}}"><small>{{title}}</small><h3>{{desc}}</h3><span>참가 일정 상담 {{icon('arrow')}}</span></button>{% endfor %}</div>
-<div class="actions center"><a class="textlink" {{dest(social_urls.blog)}}>지사 블로그 {{icon('diag')}}</a></div></div>
+<section class="section tint" id="news"><div class="wrap">
+<div class="newsHead">
+  {{heading('NEWS','수도권지사 소식')}}
+  <div class="tabs" role="group" aria-label="지사 소식 선택">
+    {% for tab in ['지사 소식','공지사항','지사 행사','뉴스레터'] %}
+    <button data-news="{{loop.index0}}" aria-pressed="{{'true' if loop.first else 'false'}}" aria-controls="newsPanel{{loop.index0}}">{{tab}}</button>
+    {% endfor %}
+  </div>
+</div>
+{% for anchor,caption,path,entries in news %}
+{% set panel=3 if anchor=='letters' else loop.index0 %}
+<div class="news-group" id="newsPanel{{panel}}" data-news-list="{{panel}}" {% if panel %}hidden{% endif %}>
+  <div class="three news">
+    {% for id,label,title,summary in entries %}
+    <a {{dest(path+'/'+id)}}><small>{{label}}</small><h3>{{title}}</h3><span>자세히 보기 {{icon('arrow')}}</span></a>
+    {% endfor %}
+  </div>
+  <div class="actions"><a class="textlink" {{dest(path)}}>{{caption}} 전체 보기 {{icon('arrow')}}</a></div>
+</div>
+{% endfor %}
+<div class="news-group" id="newsPanel2" data-news-list="2" hidden><div class="three news">{% for title,desc in [('PLK 정기 라운드','수도권 회원들과 함께하는 정기 라운드'),('PLK 부부모임 골프','부부 회원을 위한 동반 라운드'),('수도권지사배 골프대회','대회 참가 자격과 일정 안내')] %}<button data-contact="event" data-event="{{title}}"><small>{{title}}</small><h3>{{desc}}</h3><span>참가 일정 상담 {{icon('arrow')}}</span></button>{% endfor %}</div>
+<div class="actions"><a class="textlink" {{dest(social_urls.blog)}}>지사 블로그 {{icon('diag')}}</a></div></div>
 </div></section>
 
 {% include 'gallery.jinja' %}
 {% include 'channels.jinja' %}
 <section class="section" id="faq"><div class="wrap">{{heading('FAQ','자주 묻는 질문')}}
-<div class="questions">{% for question,answer in faq %}<details {% if loop.index>4 %}class="extra" hidden{% endif %}><summary><b>Q</b>{{question}}{{icon('plus')}}</summary><div><p>{{answer}}</p><button class="listen textlink">{{icon('audio')}}<span>답변 듣기</span></button></div></details>{% endfor %}</div>
-<div class="actions center"><button class="btn outline" id="expand" aria-expanded="false"><span>질문 더 보기</span>{{icon('down')}}</button></div>
+{{faqList(faq,true)}}
+<div class="actions center"><button class="textlink" id="expand" aria-controls="faqList" aria-expanded="false"><span>FAQ 전체 보기</span>{{icon('arrow')}}</button></div>
 </div></section>
 
 {% endblock %}
