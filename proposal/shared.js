@@ -96,3 +96,21 @@ if(location.protocol==='file:'){
 }
 
 if(location.hash==='#install')addEventListener('DOMContentLoaded',()=>openBox('install'),{once:true});
+
+// Collapse the long sitemap on small screens, keeping contacts and policies visible.
+const footerMenu=$('footer .siteMap');
+if(footerMenu){
+  const compactFooter=matchMedia('(max-width:767px)');
+  const sizeFooter=()=>{footerMenu.open=!compactFooter.matches};
+  sizeFooter();
+  compactFooter.addEventListener('change',sizeFooter);
+  const family=$('footer .family');
+  family.addEventListener('toggle',()=>{
+    if(!family.open)return;
+    const box=family.getBoundingClientRect();
+    const header=at('header').offsetHeight+($('.branchNav')?.offsetHeight||0);
+    const above=box.top-header-12,below=innerHeight-box.bottom-12;
+    family.classList.toggle('dropDown',below>above);
+    $('div',family).style.maxHeight=Math.max(90,above,below)+'px';
+  });
+}

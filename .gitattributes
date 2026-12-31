@@ -5,3 +5,4 @@
 *.jpg binary
 *.woff2 binary
 *.pdf binary
+*.vcf text eol=crlf

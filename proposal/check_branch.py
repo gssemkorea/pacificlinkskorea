@@ -15,14 +15,34 @@ def load(url):
     assert '본사' not in p.content() and 'pacificlinks.korea_official' not in p.content()
     if not p.locator('main.productPage').count():
         assert p.locator('a[href="https://www.instagram.com/pacificlinks_/"]').count() == (2 if url==base else 1)
+        blogs=p.locator('a[href*="blog.naver.com"]')
+        assert blogs.count()==(5 if url==base else 3)
+        assert all(link.get_attribute('href')=='https://blog.naver.com/tourtalk1' for link in blogs.all())
     assert not p.locator('a[href="https://www.pacificlinks.co.kr/app"]').count()
 
 def layout(w):
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'), (w,p.url)
     if p.locator('.branchNav').count():
         assert p.eval_on_selector('.branchNav .wrap','e=>e.scrollWidth<=e.clientWidth'),(w,p.url)
-    clipped = p.evaluate("""() => [...document.querySelectorAll('h1,h2,h3,.branchNav a,.btn,.placeCopy,footer a,.regionButtons button,.services article,.prepAside,.prepBody,.fields label')].filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+2).map(e=>e.innerText.slice(0,25))""")
+    clipped = p.evaluate("""() => [...document.querySelectorAll('h1,h2,h3,.branchNav a,.btn,.placeCopy,footer a,.regionMap button,.services article,.prepAside,.prepBody,.fields label')].filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+2).map(e=>e.innerText.slice(0,25))""")
     assert not clipped,(p.url,w,clipped)
+
+def check_namecard():
+    contact=p.locator('#contact')
+    assert contact.locator('.businessCard a[href="tel:01047342000"]').count()==1
+    assert contact.locator('.kakao').get_attribute('href')=='https://pf.kakao.com/_xbHxkQs/chat'
+    contact.locator('[data-open=namecard]').click()
+    p.wait_for_function("document.querySelector('#namecard[open] img')?.naturalWidth===1012")
+    assert p.evaluate("document.querySelector('#namecard img').src===document.querySelector('#namecard a').href")
+    p.click('#namecard [data-dismiss]')
+    with p.expect_download() as result:
+        contact.locator('a[download]').click()
+    assert result.value.suggested_filename=='강현식-지사장.vcf'
+    vcard=result.value.path().read_text(encoding='utf8').splitlines()
+    assert 'FN:강현식 지사장' in vcard and 'TEL;TYPE=CELL:+821047342000' in vcard
+    contact.locator('[data-contact]').click()
+    assert p.is_visible('#inquiry[open]')
+    p.keyboard.press('Escape')
 
 def check_app():
     before=p.url
@@ -130,7 +150,11 @@ def check_branch(key):
             b.click()
             expected=b.get_attribute('data-map')
             assert expected==p.input_value('#selectedRegion')
-        p.locator('[data-region]').first.click()
+            assert p.locator('.regionMap .selected').get_attribute('data-zone')==expected
+            assert expected in p.inner_text('#requestSummary')
+        assert p.locator('[data-zone]').count()==6
+        p.select_option('#selectedRegion','수도권')
+        assert p.locator('[data-map][aria-pressed=true]').get_attribute('data-map')=='수도권'
         expected=p.input_value('#selectedRegion')
         assert expected in p.inner_text('#regionTitle')
     elif key=='concierge':
@@ -174,7 +198,29 @@ def check_branch(key):
 
 def check_root():
     load(base)
+    check_namecard()
     check_app()
+    cards=p.locator('#gallery ~ #channels a.channelCard')
+    assert cards.count()==3 and p.locator('#channels + #faq').count()==1
+    assert not p.locator('#news a[href*="instagram.com"]').count()
+    assert cards.evaluate_all('cards=>cards.every(a=>a.target==="_blank" && a.relList.contains("noopener"))')
+    assert cards.evaluate_all('cards=>cards.map(a=>a.href)')==[
+        'https://www.youtube.com/channel/UCqyw5Z_krTmpOXZLzKQATOQ',
+        'https://blog.naver.com/tourtalk1',
+        'https://www.instagram.com/pacificlinks_/'
+    ]
+    assert p.locator('.stats>div').count()==3
+    assert '1,280' in p.inner_text('#stats')
+    assert p.locator('footer .footcontact a[href^="tel:"]').count()==3
+    assert p.is_visible('.footnav')!=mobile
+    if mobile:
+        p.click('.siteMap summary')
+        assert p.is_visible('.footnav')
+        p.click('.siteMap summary')
+    p.click('.family summary')
+    assert p.locator('footer .family a:visible').count()==6
+    p.keyboard.press('Escape')
+    assert not p.is_visible('.family>div')
     urls=p.eval_on_selector_all('a[href]','aa=>aa.map(a=>a.href)')
     for path in paths.values():
         assert any(u.split('#')[0].split('?')[0]==base+path for u in urls),path
@@ -189,6 +235,13 @@ def check_root():
     p.wait_for_url(base+paths['join'])
     p.locator('.logo').click()
     p.wait_for_url(base)
+    assert not p.is_visible('#products')
+    p.click('#toggleProducts')
+    assert p.is_visible('#products') and p.get_attribute('#toggleProducts','aria-expanded')=='true'
+    p.click('#foldProducts')
+    assert not p.is_visible('#products')
+    p.click('.categories [data-category="1"]')
+    assert p.is_visible('#products')
     if mobile:
         p.select_option('#jumpProduct','life-50')
         p.select_option('#guide-life-50 select',index=2)

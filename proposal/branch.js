@@ -163,17 +163,27 @@ if(branch==='concierge'){
   };
 }
 if(branch==='korea'){
+  const map=$('.regionMap');
+  const pins=$$('[data-map]',map);
+  const zones=$$('[data-zone]',map);
   function region(name){
-    const choice=$$('[data-region]').find(el=>el.dataset.region===name);
-    selectBtn('[data-region]',choice);
-    selectBtn('[data-map]',$$('[data-map]').find(el=>el.dataset.map===name));
+    const choice=pins.find(el=>el.dataset.map===name);
+    if(!choice)return;
+    selectBtn('[data-map]',choice);
+    for(const zone of zones)zone.classList.toggle('selected',zone.dataset.zone===name);
     at('regionArea').textContent=choice.dataset.area;
     at('regionTitle').textContent=name+' 라운드';
     at('regionText').textContent=choice.dataset.hint;
     at('selectedRegion').value=name;
     refreshSummary();
   }
-  for(const b of $$('[data-map],[data-region]'))b.onclick=()=>region(b.dataset.map||b.dataset.region);
+  for(const node of [...pins,...zones]){
+    const name=node.dataset.map||node.dataset.zone;
+    node.onclick=()=>region(name);
+    const pair=[pins.find(b=>b.dataset.map===name),zones.find(z=>z.dataset.zone===name)];
+    node.onpointerenter=()=>pair.forEach(el=>el.classList.add('highlight'));
+    node.onpointerleave=()=>pair.forEach(el=>el.classList.remove('highlight'));
+  }
   at('selectedRegion').onchange=e=>region(e.target.value);
   region(at('selectedRegion').value);
 }

@@ -58,14 +58,16 @@
 {% elif key=='korea' %}
 {% set regions=[('수도권','서울·경기·인천','출발지와 주말 이용 빈도를 알려주시면 이동 시간과 성수기 한도를 함께 살펴봅니다.'),('강원·춘천권','춘천과 강원 지역','당일 왕복 여부와 숙박 계획에 맞춰 출발 시각과 희망 티타임을 확인합니다.'),('충청권','충청 지역','일행이 여러 지역에서 출발한다면 각 출발지와 합류하기 좋은 시간을 알려주세요.'),('영남권','영남 지역','전국형과 권역형의 이용 범위가 다를 수 있어 가입 구성과 희망 코스를 함께 확인합니다.'),('호남권','호남 지역','희망 골프장이 가입한 상품의 이용 권역에 포함되는지 먼저 확인합니다.'),('제주','제주 지역','항공편 도착 시각과 귀가 일정을 기준으로 공항 이동과 티타임을 조율합니다.')] %}
 <section class="section" id="overview"><div class="wrap">
-{{heading('6 REGIONS','전국 6개 권역의 제휴 골프장','희망 권역을 선택하면 라운드 전에 확인할 사항을 안내합니다.')}}
+{{heading('6 REGIONS','전국 6개 권역의 제휴 골프장','지도에서 원하는 권역을 선택해 라운드 준비 사항을 확인하세요.')}}
 <div class="regionGrid">
 {% include 'regions.jinja' %}
-<div class="regionBody"><div class="regionButtons" role="group" aria-label="희망 권역">
-{% for name,area,text in regions %}<button data-region="{{name}}" data-area="{{area}}" data-hint="{{text}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{name}}</button>{% endfor %}
-</div>
-<div class="regionInfo" aria-live="polite"><small>{{icon('pin')}} <span id="regionArea">{{regions[0][1]}}</span></small><h3 id="regionTitle">수도권 라운드</h3><p id="regionText">{{regions[0][2]}}</p></div>
-<div class="actions"><a href="#prepare" class="btn primary">선택 권역 상담 준비 {{icon('down')}}</a></div>
+<div class="regionBody">
+<dl class="regionTotals">
+  <div><dt>국내 제휴 골프장</dt><dd>280<small>여 개</small></dd></div>
+  <div><dt>이용 권역</dt><dd>6<small>개</small></dd></div>
+</dl>
+<div id="regionInfo" class="regionInfo" aria-live="polite"><small>{{icon('pin')}} <span id="regionArea">{{regions[0][1]}}</span></small><h3 id="regionTitle">수도권 라운드</h3><p id="regionText">{{regions[0][2]}}</p></div>
+<div class="actions"><a href="#prepare" class="btn primary">선택 권역 상담 준비 {{icon('down')}}</a><a {{dest('/golf/featured')}} class="btn outline">추천 명문 코스 {{icon('arrow')}}</a></div>
 </div></div>
 </div></section>
 {% else %}

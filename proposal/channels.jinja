@@ -1,0 +1,32 @@
+<section class="section" id="channels" aria-labelledby="channelsTitle">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag">SOCIAL CHANNELS</p>
+      <h2 id="channelsTitle">수도권지사 소셜 채널</h2>
+      <p class="intro">강현식 지사장이 전하는 멤버십 이야기와 라운드 현장을 만나보세요.</p>
+    </div>
+    <div class="channelCards">
+    {% for key,title,description,action,photo,overlay in [
+      ('youtube','유튜브','강현식 지사장의 골프 멤버십 영상을 만나보세요.','채널 바로가기','golf-global-1200.webp','manager.png'),
+      ('blog','네이버 블로그','상품별 혜택과 입회 전 알아둘 내용을 자세히 읽어보세요.','블로그 바로가기','bg-iron.jpg','plk-card.svg'),
+      ('instagram','인스타그램','회원과 함께한 라운드와 지사 행사를 사진과 릴스로 만나보세요.','@pacificlinks_','gallery/ac-group.jpg','')
+    ] %}
+      <a {{dest(social_urls[key])}} class="channelCard {{key}}" aria-label="{{title}} 바로가기 (새 창)">
+        <div class="channelCover">
+          <img class="channelScene" src="{{asset(photo)}}" alt="" loading="lazy" decoding="async">
+          {% if overlay %}<img class="channelArt" src="{{asset(overlay)}}" alt="" loading="lazy" decoding="async">{% endif %}
+        </div>
+        <div class="channelCopy">
+          <span class="channelMark" aria-hidden="true">
+            {% if key=='youtube' %}<svg viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="6" fill="white"/><path d="M13 11l9 5-9 5z" fill="#e91021"/></svg>
+            {% elif key=='blog' %}N{% else %}{{icon('insta')}}{% endif %}
+          </span>
+          <h3>{{title}}</h3>
+          <p>{{description}}</p>
+          <span class="channelAction">{{action}}{{icon('diag')}}</span>
+        </div>
+      </a>
+    {% endfor %}
+    </div>
+  </div>
+</section>

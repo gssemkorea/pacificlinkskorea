@@ -29,9 +29,10 @@
 <div class="actions">{{consult()}}<a class="textlink" href="#products">멤버십 8개 상품 보기 {{icon('arrow')}}</a></div></div>
 </div></section>
 <section id="stats" aria-label="퍼시픽링스 주요 수치"><div class="wrap stats">
-{% for nm,suffix,label in [('280','여 개','국내 제휴 골프장'),('1,000','여 개','해외 제휴 골프장'),('99.9','%','부킹 성공률'),('2009','년','퍼시픽링스 창립')] %}
-<div><b>{% if suffix=='년' %}{{nm}}{% else %}<span class="stat-value"><span>{{nm}}</span></span>{% endif %}<small>{{suffix}}</small></b><p>{{label}}</p></div>
-{% endfor %}</div></section>
+<div><b><span class="stat-value"><span>1,280</span></span><small>여 개</small></b><p>국내외 제휴 골프장</p><span class="statSplit">국내 280 · 해외 1,000</span></div>
+<div><b><span class="stat-value"><span>99.9</span></span><small>%</small></b><p>부킹 성공률</p></div>
+<div><b>2009<small>년</small></b><p>퍼시픽링스 창립</p></div>
+</div></section>
 
 <section class="section tint" id="company"><div class="wrap">
 {{heading('COMPANY','북미에서 아시아로 넓어진 골프 네트워크')}}
@@ -75,9 +76,9 @@
 </button>
 {% endfor %}
 </div>
-<div class="actions center"><button class="btn outline" data-category="0">멤버십 상품 전체 보기 {{icon('down')}}</button>{{consult('상담 신청하기')}}</div>
+<div class="actions center productActions"><button class="btn outline" type="button" id="toggleProducts" aria-expanded="false" aria-controls="products"><span>멤버십 상품 전체 보기</span>{{icon('down')}}</button>{{consult('상담 신청하기')}}</div>
 </div>
-<div class="wrap" id="products">
+<div class="wrap" id="products" hidden>
 {{heading('MEMBERSHIP','한눈에 보는 8가지 멤버십','관심 있는 상품의 입회비와 이용 조건을 살펴보세요.')}}
 <div class="joinRoute"><a class="textlink" {{dest('/membership/join')}} data-join>입회 절차와 준비사항 {{icon('arrow')}}</a></div>
 <div class="splitline filterrow"><div class="filters" aria-label="상품 분류">{% for cat in categories %}<button data-filter="{{loop.index0}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{cat}}<small>{{counts[loop.index0]}}</small></button>{% endfor %}</div><button class="textlink" data-open="compare">{{icon('book')}}상품 비교표</button></div>
@@ -96,6 +97,7 @@
 </article>{% endfor %}</div>
 {% if inline_guides|default(false) %}{% include 'leaflet/inline.jinja' %}{% endif %}
 <div class="corp-banner"><div><h3>법인 멤버십을 찾으시나요?</h3><p>접대와 임직원 복지에 맞춰 기명·무기명 구성과 위임 조건을 안내합니다.</p></div>{{consult('법인 상담','btn primary','corp')}}</div>
+<div class="actions center"><button class="textlink" id="foldProducts" type="button" aria-controls="products">상품 목록 접기 {{icon('up')}}</button></div>
 </div></section>
 <section class="section" id="golf"><div class="wrap">
 {{heading('GOLF COURSES','어디에서 라운드하고 싶으세요?')}}
@@ -132,11 +134,11 @@
 {% for id,label,title,date in group %}<a {{dest(path+'/'+id)}}><small>{{label}}</small><h3>{{title}}</h3><span>{{date}}{{icon('arrow')}}</span></a>{% endfor %}</div>
 <div class="actions center"><a class="textlink" {{dest(path)}}>{{'뉴스' if loop.first else '공지사항'}} 전체 보기 {{icon('arrow')}}</a></div></div>{% endfor %}
 <div class="news-group" data-news-list="2" hidden><div class="three news">{% for title,desc in [('PLK 정기 라운드','수도권 회원들과 함께하는 정기 라운드'),('PLK 부부모임 골프','부부 회원을 위한 동반 라운드'),('수도권지사배 골프대회','대회 참가 자격과 일정 안내')] %}<button data-contact="event" data-event="{{title}}"><small>{{title}}</small><h3>{{desc}}</h3><span>참가 일정 상담 {{icon('arrow')}}</span></button>{% endfor %}</div>
-<div class="actions center"><a class="textlink" {{dest('https://blog.naver.com/gssemgroup')}}>지사 블로그 {{icon('diag')}}</a></div></div>
-<div class="insta"><a {{dest('https://www.instagram.com/pacificlinks_/')}}>{{icon('insta')}} @pacificlinks_ {{icon('diag')}}</a></div>
+<div class="actions center"><a class="textlink" {{dest(social_urls.blog)}}>지사 블로그 {{icon('diag')}}</a></div></div>
 </div></section>
 
 {% include 'gallery.jinja' %}
+{% include 'channels.jinja' %}
 <section class="section" id="faq"><div class="wrap">{{heading('FAQ','자주 묻는 질문')}}
 <div class="questions">{% for question,answer in faq %}<details {% if loop.index>4 %}class="extra" hidden{% endif %}><summary><b>Q</b>{{question}}{{icon('plus')}}</summary><div><p>{{answer}}</p><button class="listen textlink">{{icon('audio')}}<span>답변 듣기</span></button></div></details>{% endfor %}</div>
 <div class="actions center"><button class="btn outline" id="expand" aria-expanded="false"><span>질문 더 보기</span>{{icon('down')}}</button></div>

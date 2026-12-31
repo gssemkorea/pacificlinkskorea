@@ -40,6 +40,7 @@ with sync_playwright() as pw:
     a.locator('#exitGuide').click()
     assert not a.evaluate("reader.open")
     assert a.locator('.product').count()==8
+    a.click('#toggleProducts')
     a.locator('#p-premium-expire [data-detail]').click()
     a.select_option('#variant',index=7)
     assert a.locator('.guideMain .fees strong').first.inner_text()=='8,000만원'

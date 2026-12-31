@@ -14,6 +14,7 @@
 <style>@font-face{font-family:Pretendard;src:url("{{ asset('PretendardVariable.woff2') }}") format("woff2");font-weight:100 900;font-display:swap}
 {{ style|safe }}
 {% include 'gallery.css' %}
+{% include 'channels.css' %}
 </style>
 {% endif %}
 </head>
@@ -45,17 +46,62 @@
 <main id="main">
 {% block content %}{% endblock %}
 <section id="contact" class="section contact"><div class="wrap">
-<p class="tag">PACIFICLINKS KOREA · 수도권지사</p><h2>{{ page.contact if page is defined else '나에게 맞는 멤버십, 직접 안내해 드립니다' }}</h2>
-<div class="actions center">{{consult('상담 및 자료 요청','btn white')}}<a href="tel:01047342000" class="btn ghost">{{icon('phone')}}010-4734-2000</a><a {{dest('https://pf.kakao.com/_xbHxkQs/chat')}} class="btn kakao">{{icon('bubble')}}카카오톡 상담</a></div>
+  <div class="contactTitle">
+    <p class="tag">PACIFICLINKS KOREA · 수도권지사</p>
+    <h2>{% if page is defined %}{{page.contact}}{% else %}나에게 맞는 멤버십,<br>직접 안내해 드립니다{% endif %}</h2>
+  </div>
+  <article class="businessCard" aria-labelledby="managerName">
+    <div class="cardIdentity">
+      <img src="{{asset('logo.svg')}}" alt="퍼시픽링스 코리아">
+      <p>수도권지사</p><h3 id="managerName">강현식 <span>지사장</span></h3>
+      <a href="tel:01047342000">{{icon('phone')}}010-4734-2000</a>
+      <img class="cardPortrait" src="{{asset('manager.png')}}" alt="" loading="lazy">
+    </div>
+    <div class="namecardTools">
+      <a download="강현식-지사장.vcf" href="{{asset('kang-branch.vcf')}}">{{icon('down')}}연락처 저장</a>
+      <button type="button" data-open="namecard" aria-haspopup="dialog">명함 원본 보기 {{icon('diag')}}</button>
+    </div>
+  </article>
+  <div class="contactActions">{{consult('상담 및 자료 요청','btn white')}}<a {{dest('https://pf.kakao.com/_xbHxkQs/chat')}} class="btn kakao">{{icon('bubble')}}카카오톡 상담</a></div>
 </div></section>
 </main>
-<footer><div class="wrap"><div class="footlogo splitline"><a href="{{root|default('') or '#top'}}"><img src="{{asset('logo-white.svg')}}" alt="퍼시픽링스 코리아"></a><div><a {{dest('https://www.instagram.com/pacificlinks_/')}}>{{icon('insta')}} @pacificlinks_ {{icon('diag')}}</a><a {{dest('https://blog.naver.com/gssemgroup')}}>지사 블로그 {{icon('diag')}}</a><details class="family"><summary>패밀리 사이트 {{icon('up')}}</summary><div>{% for name,link in family %}<a {{dest(link)}}>{{name}} {{icon('diag')}}</a>{% endfor %}</div></details></div></div>
-<div class="footnav">{% for name,key,sub in menus %}<div><a href="{{url('#'+key)}}">{{name}}</a>{% for txt,link in sub %}<a {{dest(link)}}>{{txt}}</a>{% endfor %}</div>{% endfor %}</div>
-<div class="footcontact"><b>수도권지사 강현식 지사장 <a href="tel:01047342000">010-4734-2000</a></b><span>예약 <a href="tel:15229980">1522-9980</a></span><span>여행 <a href="tel:15221621">1522-1621</a></span></div>
-<div class="business"><div><a {{dest('/privacy')}}><strong>개인정보처리방침</strong></a> &nbsp; <a {{dest('/membership/rule')}}>이용관리규정</a>
-<p>퍼시픽링스코리아 유한책임회사 &nbsp; 대표 장옥영 &nbsp; 사업자등록번호 481-88-03349<br>서울특별시 강남구 역삼로 235 위너스빌딩 &nbsp; 통신판매업 신고 제2024-서울강남-06189호</p>
-<small>© PACIFICLINKS KOREA &nbsp; · &nbsp; 수도권지사</small></div>
-<div class="awards"><img alt="웹어워드 코리아" src="{{asset('award-webaward-46.webp')}}"><span>2018 웹어워드 코리아<br>서비스업 부문 최우수상</span><img alt="스타브랜드 대상" src="{{asset('award-starbrand-70.webp')}}"><span>2022 스타브랜드 대상<br>골프멤버십 2년 연속</span></div></div></div></footer>
+<footer><div class="wrap">
+  <div class="footlogo">
+    <a href="{{root|default('') or '#top'}}"><img src="{{asset('logo-white.svg')}}" alt="퍼시픽링스 코리아"></a>
+    <div class="footSocial">
+      <a {{dest(social_urls.instagram)}}>{{icon('insta')}} @pacificlinks_ {{icon('diag')}}</a>
+      <a {{dest(social_urls.blog)}}>지사 블로그 {{icon('diag')}}</a>
+    </div>
+    <details class="family"><summary>패밀리 사이트 {{icon('up')}}</summary>
+      <div>{% for name,link in family %}<a {{dest(link)}}>{{name}} {{icon('diag')}}</a>{% endfor %}</div>
+    </details>
+  </div>
+  <div class="footcontact">
+    {% for glyph,label,number in [('phone','수도권지사 강현식 지사장','010-4734-2000'),('flag','골프장 예약','1522-9980'),('globe','골프 여행','1522-1621')] %}
+    <a href="tel:{{number|replace('-','')}}">{{icon(glyph)}}<span>{{label}}</span><b>{{number}}</b></a>
+    {% endfor %}
+  </div>
+  <details class="siteMap" open>
+    <summary>전체 메뉴 {{icon('down')}}</summary>
+    <nav class="footnav" aria-label="하단 메뉴">{% for name,key,sub in menus %}
+      <div><a href="{{url('#'+key)}}">{{name}}</a>
+        {% for txt,link in sub if link not in ['/membership/rule',social_urls.blog] %}<a {{dest(link)}}>{{txt}}</a>{% endfor %}
+      </div>
+    {% endfor %}</nav>
+  </details>
+  <div class="business">
+    <div class="legal">
+      <div><a {{dest('/privacy')}}><strong>개인정보처리방침</strong></a><a {{dest('/membership/rule')}}>이용관리규정</a></div>
+      <p><span>퍼시픽링스코리아 유한책임회사</span><span>대표 장옥영</span><span>사업자등록번호 481-88-03349</span></p>
+      <p><span>서울특별시 강남구 역삼로 235 위너스빌딩</span><span>통신판매업 신고 제2024-서울강남-06189호</span></p>
+    </div>
+    <div class="awards">
+      <div><img alt="" src="{{asset('award-webaward-46.webp')}}"><span>2018 웹어워드 코리아<br>서비스업 부문 최우수상</span></div>
+      <div><img alt="" src="{{asset('award-starbrand-70.webp')}}"><span>2022 스타브랜드 대상<br>골프멤버십 2년 연속</span></div>
+    </div>
+  </div>
+  <small class="copyright">© PACIFICLINKS KOREA &nbsp; · &nbsp; 수도권지사</small>
+</div></footer>
 
 <aside class="float" aria-label="빠른 메뉴"><div class="floatCta"><span>퍼시픽링스 수도권지사</span><button data-contact="">상담 신청 {{icon('arrow')}}</button></div><div class="tools"><a href="#top" class="sq" aria-label="맨 위로">{{icon('up')}}</a><button data-open="alerts" aria-label="알림 모아보기">알림 보기 <b>3</b></button></div></aside>
 <nav class="mobilebar" aria-label="안내서와 상담">
@@ -64,6 +110,11 @@
 <a class="kakao" {{dest('https://pf.kakao.com/_xbHxkQs/chat')}}>{{icon('bubble')}}카톡 상담</a>
 </nav>
 <a href="#top" class="mobileTop sq" aria-label="맨 위로">{{icon('up')}}</a>
+<dialog id="namecard" aria-labelledby="namecardTitle">
+  <div class="dialog-head"><b id="namecardTitle">강현식 지사장 명함</b>{{close()}}</div>
+  <img src="{{asset('branch-namecard.jpg')}}" width="1012" height="529" loading="lazy" alt="퍼시픽링스 코리아 강현식 지사장, 010-4734-2000, earnie@pacificlinks.co.kr">
+  <a class="textlink" href="{{asset('branch-namecard.jpg')}}" {% if portable|default(false) %}download="강현식-지사장.jpg">명함 이미지 저장 {{icon('down')}}{% else %}target="_blank" rel="noopener">원본 크기로 새 창에서 보기 {{icon('diag')}}{% endif %}</a>
+</dialog>
 {% block dialogs %}{% if page is defined %}{% include 'leaflet/guide.jinja' %}{% endif %}{% endblock %}
 {% endif %}
 {% include 'install.jinja' %}

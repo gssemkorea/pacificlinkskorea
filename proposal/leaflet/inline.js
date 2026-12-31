@@ -41,6 +41,7 @@ function renderInline(p,i){
   }
 }
 function markGroup(){
+  if(at('products').hidden)return;
   const bounds=guideJump.getBoundingClientRect();
   document.body.classList.toggle('inGuides',bounds.top<innerHeight-56&&bounds.bottom>at('header').offsetHeight);
   const edge=bounds.bottom+24;

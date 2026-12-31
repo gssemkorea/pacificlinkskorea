@@ -1,0 +1,44 @@
+#channels{background:linear-gradient(160deg,#f1fbff,var(--tint))}
+.channelCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.channelCard{display:flex;flex-direction:column;background:white;border-radius:var(--r);overflow:hidden;box-shadow:0 12px 36px #02384f12;isolation:isolate}
+.channelCover{position:relative;overflow:hidden;aspect-ratio:2/1;isolation:isolate;background:var(--navy)}
+.channelScene{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;transition:transform .45s;z-index:-1}
+.channelArt{position:absolute;bottom:-24%;height:120%;right:13%}
+.channelCard.blog .channelArt{width:50%;height:auto;bottom:20%;right:11%;transform:rotate(-8deg);filter:drop-shadow(0 8px 15px #00233866)}
+.channelCover:after{position:absolute;inset:0;content:"";background:linear-gradient(35deg,#011f38b0,transparent 65%);pointer-events:none}
+.channelCopy{padding:0 25px 24px;display:flex;flex-direction:column;flex:1}
+.channelMark{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:16px;margin:-27px 0 16px;color:white;box-shadow:0 0 0 4px white;z-index:2}
+.channelMark svg{width:64%;height:64%;stroke-width:2}
+.youtube .channelMark{background:#e91021}
+.blog .channelMark{background:#03b95a;font:1000 28px/1 Arial,sans-serif}
+.instagram .channelMark{background:linear-gradient(40deg,#ffb134,#ef275a 42%,#843cca)}
+.channelCard h3{font-size:24px;letter-spacing:-.035em}
+.channelCard p{font-size:16px;color:var(--soft);line-height:1.65;margin:8px 0 25px;flex:1}
+.channelAction{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:15px;border-top:1px solid #deebef;font-size:16px;font-weight:750;color:var(--blue)}
+.channelAction svg{width:20px;height:20px}
+.channelCard:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+  .channelCard:is(:hover,:focus-visible) .channelScene{transform:scale(1.055)}
+}
+@media(max-width:950px){
+  .channelCards{gap:14px}
+  .channelCopy{padding:0 17px 17px}
+  .channelCard h3{font-size:21px}
+  .channelCard p{font-size:15px}
+}
+@media(max-width:767px){
+  #channels{padding-block:44px}
+  .channelCards{grid-template-columns:1fr;max-width:500px;margin:auto}
+  .channelCard{display:grid;grid-template-columns:32% 1fr}
+  .channelCover{aspect-ratio:auto}
+  .channelCopy{padding:17px 14px 16px;display:grid;grid-template-columns:26px 1fr;column-gap:8px;align-items:center}
+  .channelMark{width:26px;height:26px;border-radius:7px;margin:0;box-shadow:none}
+  .blog .channelMark{font-size:16px}
+  .channelCard p,.channelAction{grid-column:1/-1}
+  .channelArt{height:auto;width:104%;max-width:none;right:-2%;bottom:-2%}
+  .channelCard.blog .channelArt{width:82%;bottom:26%;right:9%}
+  .channelCard h3{font-size:19px}
+  .channelCard p{font-size:14px;margin:4px 0 11px}
+  .channelAction{padding:0;border:none;font-size:14px}
+  .channelAction svg{width:17px}
+}

@@ -109,7 +109,7 @@ function update(){
   const shown=at('stats').getBoundingClientRect().bottom<innerHeight*.58;
   const listing=at('products').getBoundingClientRect();
   document.body.classList.toggle('readingProducts',listing.top<innerHeight-32&&listing.bottom>innerHeight-100);
-  document.body.classList.toggle('managerVisible',hero.getBoundingClientRect().bottom<130&&at('manager').getBoundingClientRect().bottom>160);
+  document.body.classList.toggle('managerVisible',hero.getBoundingClientRect().bottom<130&&at('stats').getBoundingClientRect().bottom>100);
   document.body.classList.toggle('scrolled',scrollY>30);
   document.body.classList.toggle('showTools',shown);
   document.body.classList.toggle('ending',at('contact').getBoundingClientRect().top<innerHeight*.89);
@@ -121,12 +121,37 @@ addEventListener('resize',measure);document.fonts.ready.then(measure);
 at('closeNotice').onclick=()=>{at('notice').hidden=true;measure()};
 measure();
 
+const catalogue=at('products'),catalogueToggle=at('toggleProducts');
+function showCatalogue(open){
+  catalogue.hidden=!open;
+  catalogueToggle.setAttribute('aria-expanded',String(open));
+  $('span',catalogueToggle).textContent=open?'멤버십 상품 접기':'멤버십 상품 전체 보기';
+  if(!open){
+    document.body.classList.remove('inGuides','readingProducts');
+    if(/^#(products$|p-|guide-)/.test(location.hash)||items.some(p=>'#'+p.id===location.hash.split('/')[0])){
+      history.replaceState(null,'','#membership');
+    }
+  }
+  queue();
+}
+catalogueToggle.onclick=()=>{
+  const open=catalogue.hidden;
+  showCatalogue(open);
+  if(open)chooseGroup('0');
+  catalogueToggle.closest('.productActions').scrollIntoView({block:'start'});
+};
+at('foldProducts').onclick=()=>{
+  showCatalogue(false);
+  catalogueToggle.focus({preventScroll:true});
+  catalogueToggle.scrollIntoView({block:'center',behavior:'instant'});
+};
 function chooseGroup(number){
   selectBtn('[data-filter]', $('[data-filter="'+number+'"]'));
   $$('.product').forEach(card=>card.hidden=number!=='0'&&card.dataset.group!==number);
   queue();
 }
 function visitProducts(group,id){
+  showCatalogue(true);
   const list=$('.inlineGuides');
   if(list && list.offsetWidth){
     const target=id?at('guide-'+id):$('.inlineGuide[data-group="'+group+'"]',list);
@@ -200,9 +225,19 @@ $$('.listen').forEach(button=>{
 });
 addEventListener('pagehide',stopRead);
 function hashProduct(){
- if(!location.hash.startsWith('#p-'))return;
- const el=at(location.hash.slice(1));if(el)visitProducts('0',el.id.slice(2));
+ if(location.hash==='#products'){
+   visitProducts('0');
+   return;
+ }
+ const match=location.hash.match(/^#(?:p-|guide-)(.+)$/);
+ if(match&&items.some(p=>p.id===match[1]))visitProducts('0',match[1]);
 }
+// Make the anchor visible before following a menu or hero link, including repeat clicks.
+for(const link of $$('a[href="#products"]'))link.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  showCatalogue(true);
+  chooseGroup('0');
+});
 hashProduct();addEventListener('hashchange',hashProduct);
 
 // The hero already follows scroll position. Each subsequent element enters only once.
@@ -215,8 +250,8 @@ function initSectionMotion(){
     '#membership .actions.center','#golf .actions.center','#travel .actions.center'
   ];
   const groups=[
-    '.manager','.years','.brands','.snaps','.benefits','.categories','.productList',
-    '.golf','.tiles','.lifefoot','.news','#galleryWall','.questions','#contact .wrap'
+    '.manager','.stats','.years','.brands','.snaps','.benefits','.categories','.productList',
+    '.golf','.tiles','.lifefoot','.news','#galleryWall','.channelCards','.questions','#contact .wrap'
   ];
   const candidates=$$(singles.join(',')).map(el=>[el,0]);
   for(const group of $$(groups.join(','))){

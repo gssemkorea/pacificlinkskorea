@@ -33,16 +33,16 @@ body[data-entry=branch] main{overflow:visible}
 #overview .head .intro,#cases .intro,#prepare .intro{margin-left:0;text-wrap:pretty}
 #overview .head .tag,#cases .tag,#prepare .tag,#answers .tag{letter-spacing:.17em}
 #overview,#prepare,#cases,#answers{padding-block:clamp(64px,6vw,96px)}
-.process,.services,.caseGrid,.destinationGrid,.prepGrid,.fields,.regionGrid,.regionButtons,.placeDetail{display:grid;gap:20px}
+.process,.services,.caseGrid,.destinationGrid,.prepGrid,.fields,.regionGrid,.placeDetail{display:grid;gap:20px}
 .process,.services{grid-template-columns:repeat(5,minmax(0,1fr))}
 .process li{position:relative}
 .process li:not(:last-child):after{position:absolute;content:"";left:67px;top:25px;right:-6px;height:1px;background:var(--line)}
 .process b,.services i{display:grid;place-items:center;width:51px;height:51px;border-radius:50%;font-size:18px;color:var(--blue);border:2px solid var(--blue)}
-.process li:first-child b,.regionButtons [aria-pressed=true]{background:var(--blue);color:#fff}
+.process li:first-child b{background:var(--blue);color:#fff}
 .process h3,.services h3{margin:20px 0 9px;font-size:20px}
 .process p,.services p,.placeCopy p,.choiceText span,.regionInfo p,#placeInfo,#requestSummary,.joinResult,.checkItems li{color:var(--soft);line-height:1.75}
 .process p{padding-right:10px}
-.services article,.choice,.destination,.prepGrid,.placeDetail,.regionGrid{border:1px solid #cfe1ec;border-radius:var(--r);box-shadow:var(--shadow);background:white}
+.services article,.choice,.destination,.prepGrid,.placeDetail{border:1px solid #cfe1ec;border-radius:var(--r);box-shadow:var(--shadow);background:white}
 .services article{padding:24px 20px}
 .services i{font-size:22px;background:var(--tint);border:none;border-radius:15px}
 .caseGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -64,16 +64,44 @@ body[data-entry=branch] main{overflow:visible}
 .placeDetail .actions,.regionBody .actions{margin-top:20px}
 .placeDetail h3,.regionInfo h3,.prepAside h3{font-size:clamp(22px,2vw,28px);margin:6px 0 10px}
 #placeSub{letter-spacing:.09em}
-.regionGrid{grid-template-columns:43% 1fr;gap:52px;align-items:center;padding:28px 46px 28px 28px}
-.regionMap{position:relative;isolation:isolate;background:#eff9ff;border-radius:calc(var(--r) - 6px)}
-.regionMap svg{width:100%;display:block}
-.regionMap button{position:absolute;transform:translate(-50%,-50%);font-size:15px;padding:8px 14px;border-radius:24px;background:white;box-shadow:0 4px 14px #17345220;font-weight:750;color:var(--deep)}
-.regionMap button[aria-pressed=true]{background:var(--blue);color:white}
-.regionMap small{position:absolute;bottom:12px;right:16px;color:var(--soft)}
-.regionButtons{grid-template-columns:repeat(3,1fr);gap:9px}
-.regionButtons button{min-height:48px;border-radius:12px;font-weight:700;border:1px solid var(--line)}
-.regionInfo{padding:26px 0 0;min-height:168px}
-.regionInfo small{gap:6px;color:var(--blue);font-weight:700}
+body[data-page=korea] #overview .head{text-align:center}
+body[data-page=korea] #overview .intro{margin-inline:auto}
+.regionGrid{grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,4vw,62px)}
+.regionMap{width:100%;max-width:590px;justify-self:center;position:relative;container-type:inline-size}
+.regionMap>svg{display:block;width:100%;height:auto}
+.regionMap path{cursor:pointer;fill:var(--zone);transition:fill .2s}
+.regionMap [data-zone="수도권"]{--zone:#1981ac}
+.regionMap [data-zone="강원·춘천권"]{--zone:#8fcdda}
+.regionMap [data-zone="충청권"]{--zone:#abdcea}
+.regionMap [data-zone="영남권"]{--zone:#125982}
+.regionMap [data-zone="호남권"]{--zone:#57aecb}
+.regionMap [data-zone="제주"]{--zone:#157d89}
+.regionMap .highlight{fill:color-mix(in srgb,var(--zone),var(--navy) 15%)}
+.regionMap path.selected{fill:var(--deep)}
+.regionMap button{
+ position:absolute;transform:translate(-50%,-50%);width:17.5%;aspect-ratio:1;
+ display:grid;place-items:center;background:#fffffff5;color:var(--deep);border-radius:50%;
+ box-shadow:0 0 0 .9cqw #ffffff61,0 0 0 1.6cqw #ffffff32,0 7px 24px #05374d26;
+ font-weight:800;font-size:clamp(13px,3.65cqw,20px);letter-spacing:-.04em;
+ line-height:1.2;transition:box-shadow .2s,background .2s
+}
+.regionMap button[data-map="강원·춘천권"]{font-size:clamp(11px,2.82cqw,16px)}
+.regionMap button.highlight,.regionMap button:focus-visible{box-shadow:0 0 0 1cqw #fffc,0 0 0 1.8cqw #65d6ff80,0 8px 24px #05374d38}
+.regionMap button:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.regionMap button[aria-pressed=true]{color:white;background:var(--blue);box-shadow:0 0 0 .58cqw white,0 0 0 1.65cqw #80d8f26b,0 8px 24px #05374d38}
+.regionMap button .ic{display:none}
+.regionMap button[aria-pressed=true] .ic{display:block;position:absolute;right:0;top:0;color:var(--navy);background:var(--ice);border:2px solid white;border-radius:50%;width:30%;height:30%;padding:4%;stroke-width:3}
+.regionTotals{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin:0}
+.regionTotals>div{padding:clamp(16px,2vw,28px);border:1px solid var(--fade);border-radius:var(--r);box-shadow:var(--shadow)}
+.regionTotals>div:first-child{color:white;background:var(--navy)}
+.regionTotals dt{font-weight:670;font-size:16px}
+.regionTotals dd{font-size:clamp(34px,3.8vw,50px);font-weight:800;margin:10px 0 0;letter-spacing:-.04em;line-height:1.2;color:var(--blue)}
+.regionTotals>div:first-child dd{color:white}
+.regionTotals small{font-size:.48em;letter-spacing:-.03em;margin-left:4px}
+.regionInfo{padding:30px 0 0;min-height:166px}
+.regionInfo small{gap:6px;color:var(--blue);font-size:15px;font-weight:700}
+.regionBody .actions{flex-wrap:wrap;gap:10px}
+.regionBody .btn{min-height:50px;font-size:16px;padding:12px 20px}
 .softBand{background:#f6fafc}
 .prepGrid{grid-template-columns:1.22fr 1fr;gap:0;overflow:hidden}
 .prepBody,.prepAside{padding:clamp(24px,3.2vw,44px)}
@@ -112,7 +140,8 @@ body[data-entry=branch] main{overflow:visible}
  .services{gap:10px}.services article{padding:20px 14px}
  .destinationGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .placePhoto img{aspect-ratio:2}
- .regionGrid{gap:28px;padding:20px}
+ .regionGrid{gap:15px}
+ .regionBody .btn{padding-inline:14px;font-size:15px}
  .regionBody .actions{gap:10px}
  .process h3{font-size:18px}
  .prepGrid{grid-template-columns:1fr 1fr}
@@ -159,13 +188,14 @@ body[data-entry=branch] main{overflow:visible}
  .placePhoto span{left:7px;bottom:7px;font-size:11px;padding:3px 8px}
  .placeDetail{padding:16px;gap:18px}
  .placeDetail img{aspect-ratio:1.9;min-height:0;height:auto}
- .regionGrid{padding:14px;gap:20px}
- .regionMap{max-width:360px;width:100%;margin:auto}
- .regionMap button{font-size:13px;padding:8px 10px}
- .regionMap small{font-size:12px}
- .regionButtons{gap:6px}
- .regionButtons button{font-size:14px}
- .regionInfo{min-height:0;padding-top:18px}
+ .regionGrid{gap:24px;max-width:520px;margin:auto}
+ .regionMap{max-width:410px}
+ .regionTotals{gap:10px}
+ .regionTotals dt,.regionInfo small{font-size:14px}
+ .regionTotals dd{margin-top:4px;font-size:32px}
+ .regionInfo{padding-top:22px;min-height:0}
+ .regionBody .actions{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+ .regionBody .btn{font-size:clamp(13px,3.8vw,16px);padding:10px 3px;gap:4px}
  .prepAside,.prepBody{padding:20px}
  .prepAside{border:0;border-top:1px solid var(--line)}
  .prepAside .btn{width:100%}
@@ -178,7 +208,7 @@ body[data-entry=branch] main{overflow:visible}
  .branchNav a{font-size:13px}
  .branchNav .wrap{gap:6px}
  .branchHero .btn{font-size:14px;padding-inline:13px}
- .regionButtons button{font-size:13px}
+ .regionBody .btn .ic{display:none}
  .placeCopy{padding:12px 9px}
  .placeCopy h3{font-size:15px}
 }
