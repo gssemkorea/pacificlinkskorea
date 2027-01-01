@@ -39,6 +39,9 @@ addEventListener('hashchange',followOldSection);
 {% endif %}
 </head>
 {% set card_photos={'life-30':'bg-tee.jpg','life-50':'bg-iron.jpg','premium-expire':'bg-dusk.jpg','premium-gold':'bg-warm.jpg','refund-5':'bg-hole.jpg','refund-30':'bg-driver.jpg','lotus-valley':'golf-global-1200.webp','wgl-699':'bg-macro.jpg'} %}
+{% set appStores=[
+  ('apple','아이폰','App Store','https://apps.apple.com/kr/app/id1596031504'),
+  ('google','안드로이드','Google Play','https://play.google.com/store/apps/details?id=kr.co.pacificlinks.mapp')] %}
 {% macro icon(key) %}<svg class="ic" aria-hidden="true"><use href="#ic-{{key}}"></use></svg>{% endmacro %}
 {% macro dest(path) %}href="{{url(path)}}"{% if path=='/app' %} data-open="install" aria-haspopup="dialog"{% elif not local(path) %} target="_blank" rel="noopener"{% endif %}{% endmacro %}
 {% macro heading(tag,title,lead='') %}<div class="head"><p class="tag">{{tag}}</p><h2>{{title}}</h2>{% if lead %}<p class="intro">{{lead}}</p>{% endif %}</div>{% endmacro %}

@@ -19,7 +19,7 @@
 .primary:hover,.firstCopy .primary:hover{background:var(--deep);box-shadow:0 10px 25px color-mix(in srgb,var(--deep) 22%,transparent)}
 .outline,.sideCompare{border-color:var(--dim)}
 .filters button,.tabs button,label,.feeCell span,.specRow dd span,.rate small,.guideNotes,.segments button,.guideNav button span{color:var(--soft)}
-.filters button[aria-pressed=true],.rate.chosen,.corp-banner,.tourlinks,.amount,.feeCell+.feeCell,.compareBy button[aria-pressed=true]{background-color:var(--pale);color:var(--deep)}
+.filters button[aria-pressed=true],.rate.chosen,.corp-banner,.amount,.feeCell+.feeCell,.compareBy button[aria-pressed=true]{background-color:var(--pale);color:var(--deep)}
 .filters button[aria-pressed=true]{border-color:var(--blue)}
 .fees{background:var(--pale);border-color:var(--line)}
 .feeCell+.feeCell,.rateTable{border-color:var(--line)}

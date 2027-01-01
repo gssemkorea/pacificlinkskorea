@@ -5,9 +5,7 @@
     <h3>예약부터 이용 내역까지</h3>
     <p>회원 전용 앱에서 골프장을 찾고 예약 현황을 확인하세요.</p>
     <div class="storeGrid">
-    {% for platform,device,store,link in [
-      ('apple','아이폰','App Store','https://apps.apple.com/kr/app/id1596031504'),
-      ('google','안드로이드','Google Play','https://play.google.com/store/apps/details?id=kr.co.pacificlinks.mapp')] %}
+    {% for platform,device,store,link in appStores %}
       <a {{dest(link)}} aria-label="{{device}} {{store}}에서 설치하기 (새 창)">
         <b>{{device}}</b><img alt="{{store}} 설치 QR 코드" width="152" height="152" src="{{asset('app-'+platform+'.png')}}">
         <span>{{store}} {{icon('diag')}}</span>

@@ -99,19 +99,83 @@ header{position:sticky;top:0;background:#fffffff5;backdrop-filter:blur(16px);box
 .statSplit{font-size:14px;color:var(--soft);display:block;margin-top:3px}
 
 .years{display:grid;grid-template-columns:repeat(6,1fr);margin:60px 0 58px}.years li{text-align:center;position:relative;padding:29px 9px 0}.years li:after{content:"";position:absolute;left:50%;top:0;transform:translate(-50%,-50%);background:white;border:3px solid var(--blue);border-radius:50%;width:11px;height:11px}.years li:not(:last-child):before{content:"";position:absolute;left:50%;width:100%;height:2px;background:#b8cee2;top:-1px}.years b{font-size:23px;display:block;color:var(--blue);font-weight:800}.years span{font-size:14px;color:var(--soft)}
+.brandIntro{text-align:center}
+.brandIntro p{margin-top:8px;color:var(--soft);font-size:16px;text-wrap:balance}
+.brands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 12px;margin-top:24px;padding:32px 22px;background:white;border-radius:var(--r);box-shadow:var(--shadow);text-align:center}
+.brands img{width:148px;height:54px;object-fit:contain;margin:0 auto 6px}
+.brands img[src*="brand-mall-"],.brands img[src*="brand-gmk-"]{width:108px}
+.brands img[src*="brand-wgl-"]{width:72px}
+.brands strong,.brands small{display:block;font-size:15px}
+.brands small{font-size:14px;margin-top:4px;color:var(--soft)}
+@media(max-width:760px){
+ .brands{grid-template-columns:repeat(2,minmax(0,1fr));padding:24px 12px;gap:24px 8px}
+ .brands img{width:118px;height:48px}
+ .brands strong{font-size:14px}
+ .brands small{font-size:13px}
+}
 .film{display:block;border-radius:var(--r);overflow:hidden;position:relative;background:var(--navy);aspect-ratio:16/8.4}.film img,.photo img,.golf img{object-fit:cover;width:100%;height:100%;transition:transform .55s}.film:after{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#001b3499)}.film:hover img,.tiles a:hover img,.golf a:hover img{transform:scale(1.045)}.playCircle{background:white;color:var(--blue);transition:transform .24s;z-index:1}.film:hover .playCircle{transform:translate(-50%,-50%) scale(1.09)}.filmLabel{position:absolute;left:4%;bottom:6%;color:white;font-weight:750;font-size:clamp(21px,2.3vw,32px);z-index:1}.filmLabel small{display:block;letter-spacing:.18em;font-size:11px}
 #film .splitline{color:var(--soft);margin:16px 0 32px}.snaps a{text-align:center;font-size:17px;font-weight:700}.snaps img{border-radius:15px;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:15px}.snaps .ic{color:var(--blue);width:16px}.snaps a:hover{color:var(--blue)}
-.benefits{gap:16px}.benefits article,.categories>button,.product,.tiles>a,.lifefoot>a,.news>*{border:1px solid #e4edf2;border-radius:var(--r);background:white;box-shadow:var(--shadow);padding:26px;transition:box-shadow .2s,border-color .2s,transform .2s}.benefits i,.lifefoot i{display:grid;place-items:center;font-size:21px;background:#edf6f9;color:var(--blue);width:48px;height:48px;border-radius:15px;margin-bottom:14px;flex:none}.benefits p,.tileTxt p,.lifefoot p,.selectHeadline p,.corp-banner p,.tourlinks p{color:var(--soft);margin-top:6px;font-size:16px}
-.selectHeadline{text-align:center;margin:46px 0 26px}.selectHeadline img{width:205px;margin:0 auto 22px;transform:rotate(-4deg);filter:drop-shadow(0 13px 18px #0a1f3326)}.categories{gap:16px}.categories button{text-align:left;display:grid;justify-items:start}.categories strong{font-size:21px;margin:4px 0 10px}.categories span{margin:3px 0;color:#384c61}.categories span .ic,.point .ic{color:var(--green);margin-right:9px}.categories .textlink{margin-top:12px}.categories>button:hover,.tiles>a:hover,.lifefoot>a:hover,.news>*:hover,.product:hover{border-color:#a0bddc;box-shadow:0 14px 26px #0e447414;transform:translateY(-3px)}
+.benefits{gap:16px}.benefits article,.categories>button,.product,.tiles>a,.lifefoot>*,.news>*{border:1px solid #e4edf2;border-radius:var(--r);background:white;box-shadow:var(--shadow);padding:26px;transition:box-shadow .2s,border-color .2s,transform .2s}.benefits i,.lifefoot i{display:grid;place-items:center;font-size:21px;background:#edf6f9;color:var(--blue);width:48px;height:48px;border-radius:15px;margin-bottom:14px;flex:none}.benefits p,.tileTxt p,.lifefoot p,.selectHeadline p,.corp-banner p,.tourlinks p{color:var(--soft);margin-top:6px;font-size:16px}
+.selectHeadline{text-align:center;margin:46px 0 26px}.selectHeadline img{width:205px;margin:0 auto 22px;transform:rotate(-4deg);filter:drop-shadow(0 13px 18px #0a1f3326)}.categories{gap:16px}.categories button{text-align:left;display:grid;justify-items:start}.categories strong{font-size:21px;margin:4px 0 10px}.categories span{margin:3px 0;color:#384c61}.categories span .ic,.point .ic{color:var(--green);margin-right:9px}.categories .textlink{margin-top:12px}.categories>button:hover,.tiles>a:hover,.lifefoot>a:hover,.lifefoot>article:focus-within,.news>*:hover,.product:hover{border-color:#a0bddc;box-shadow:0 14px 26px #0e447414;transform:translateY(-3px)}
 #products{margin-top:72px;padding-top:66px;border-top:1px solid #d7e5f0}#products .head{margin-bottom:32px}.filterrow{margin-bottom:22px}.filterrow .textlink{white-space:nowrap}
 .filters,.tabs{display:flex;gap:8px;flex-wrap:wrap}.filters button,.tabs button{font-weight:680;font-size:15px;color:#405568;border:1px solid #ccdae9;background:white;border-radius:30px;min-height:43px;padding:8px 16px;line-height:1.35}.filters small{margin-left:6px;font-weight:750;font-size:13px}.filters button:hover,.tabs button:hover{background:var(--ice)}.filters button[aria-pressed=true]{color:var(--blue);background:#e6f2fe;border-color:var(--blue);box-shadow:0 0 0 1px inset var(--blue)}
 .productList{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{display:flex;flex-direction:column;min-width:0;padding:25px 20px 20px}.product h3{margin:6px 0;font-size:23px}.period{color:var(--soft);font-size:15px}
 .amount{border-radius:14px;padding:16px;background:var(--tint);margin:18px 0;display:grid;gap:3px;color:var(--deep)}.amount strong{font-size:24px;font-weight:800;line-height:1.35}.amount span{font-size:13px;font-weight:650;color:var(--soft)}.amount small,.caption{color:var(--soft);font-size:13px}.point{font-size:14.5px;display:flex;align-items:flex-start;line-height:1.5;margin-bottom:7px}.point .ic{margin-top:3px;width:16px}.caption{margin-top:auto;padding-top:10px}.productBtns{display:flex;gap:8px;justify-content:space-between;align-items:center;padding-top:19px;margin-top:17px;border-top:1px solid var(--line);font-size:15px}
-.corp-banner,.tourlinks{background:#e8f2fb;padding:25px 32px;border-radius:var(--r);display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:24px}.corp-banner .btn{box-shadow:none}.tourlinks{background:white;border:1px solid var(--line);margin-top:34px}
+.corp-banner{background:#e8f2fb;padding:25px 32px;border-radius:var(--r);display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:24px}.corp-banner .btn{box-shadow:none}
 .golf>a{display:flex;position:relative;align-items:flex-end;border-radius:var(--r);overflow:hidden;min-height:345px;padding:32px;color:white}.golf img,.golf a:after{position:absolute;inset:0}.golf a:after{content:"";background:linear-gradient(180deg,transparent 25%,#001426d9)}.golf div{z-index:1}.golf h3{font-size:26px;margin:8px 0}.golf p{font-size:17px}.golf b{display:flex;align-items:center;gap:9px;margin-top:12px}.golf .tag{color:white}
 #finder{display:grid;grid-template-columns:1fr minmax(150px,.92fr) 2fr auto;gap:22px;align-items:end;border:1px solid var(--line);background:var(--tint);border-radius:var(--r);padding:28px 32px;margin-top:24px}
 #finder h3{align-self:center}label{display:grid;gap:7px;font-size:15px;font-weight:700;color:#2f4259}input,select,textarea{background:white;color:var(--navy);font-weight:500;font-size:16px;line-height:1.5;min-height:52px;border-radius:13px;padding:11px 15px;border:1px solid #8693a0;min-width:0;width:100%}textarea{resize:vertical}#featured{margin:50px 0 20px}
-.tiles>a{overflow:hidden;padding:0;display:flex;flex-direction:column}.photo{overflow:hidden;aspect-ratio:16/10;position:relative}.tileTxt{padding:21px;display:flex;flex:1;flex-direction:column;align-items:flex-start}.tileTxt small,.news small{font-weight:700;color:var(--blue);margin-bottom:8px}.tiles h3{font-size:19px}.four .tileTxt p,.news span{font-size:14px;color:var(--soft)}.three.tiles h3{font-size:23px}.three.tiles .tileTxt{padding:25px}.tileTxt .textlink{margin-top:auto;padding-top:21px}.lifefoot{margin-top:var(--gap)}.lifefoot a{display:flex;align-items:center;gap:18px}.lifefoot a>.ic{margin-left:auto;color:var(--blue)}.lifefoot i{margin:0}
+.tiles>a{overflow:hidden;padding:0;display:flex;flex-direction:column}.photo{overflow:hidden;aspect-ratio:16/10;position:relative}.tileTxt{padding:21px;display:flex;flex:1;flex-direction:column;align-items:flex-start}.tileTxt small,.news small{font-weight:700;color:var(--blue);margin-bottom:8px}.tiles h3{font-size:19px}.four .tileTxt p,.news span{font-size:14px;color:var(--soft)}.three.tiles h3{font-size:23px}.three.tiles .tileTxt{padding:25px}.tileTxt .textlink{margin-top:auto;padding-top:21px}
+.tourlinks{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px 24px;margin-top:32px;padding:24px 32px;background:white;border:1px solid #e1eaf3;border-radius:var(--r)}
+.tourlinks p{margin:0;font-size:14px;line-height:1.6}
+.serviceButtons,.tourGuides{display:flex;align-items:center;gap:8px}
+.serviceButtons .btn{min-height:46px;padding:9px 15px;font-size:15px;gap:7px}
+.tourGuides{gap:24px}
+.tourGuides .textlink,.lifefoot .textlink{min-height:42px;font-size:16px}
+.lifefoot{margin-top:var(--gap)}
+.lifefoot>*{display:flex;gap:16px;align-items:flex-start;padding:24px}
+.lifefoot i{margin:0;width:56px;height:56px;font-size:23px}
+.lifefoot h3{font-size:20px}
+.lifefoot p{font-size:15px;margin-top:4px}
+.lifefoot .textlink,.lifefoot .serviceButtons{margin-top:12px}
+.lifefoot .serviceButtons .btn{min-height:42px}
+.lifefoot button:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1110px){
+ .tourlinks{grid-template-columns:1fr auto;padding:20px 24px}
+ .tourlinks p{grid-row:2;grid-column:1/-1}
+ .tourGuides{gap:16px}
+}
+@media(max-width:930px){
+ .lifefoot>*{gap:12px;padding:20px}
+ .lifefoot i{width:44px;height:44px;font-size:20px}
+ .lifefoot .serviceButtons .btn{padding-inline:12px;font-size:14px}
+}
+@media(max-width:800px){
+ .tourlinks{grid-template-columns:1fr;text-align:center;justify-items:center;gap:10px;padding:20px 16px;margin-top:22px}
+ .tourGuides{border-top:1px solid #e1eaf3;width:100%;justify-content:center;padding-top:8px}
+ .tourlinks p{max-width:100%;text-wrap:balance}
+ .two.lifefoot{grid-template-columns:1fr}
+ .lifefoot>*{padding:20px 16px}
+ .serviceButtons .btn{min-height:44px;padding-inline:12px;font-size:14px;gap:5px}
+ .tourGuides .textlink{font-size:15px}
+ .lifefoot h3{font-size:19px}
+ .lifefoot .serviceButtons .btn{min-height:44px}
+}
+@media(max-width:470px){
+ .lifefoot>article{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
+ .lifefoot article>div{display:contents}
+ .lifefoot article i{grid-row:1/3}
+ .lifefoot article p{margin:0}
+ .lifefoot .serviceButtons{grid-column:1/-1}
+ .serviceButtons{display:grid;width:100%;grid-template-columns:1fr 1fr}
+ .serviceButtons .btn,.lifefoot .serviceButtons .btn{padding-inline:6px}
+ .tourGuides{gap:8px;justify-content:space-around}
+ .tourGuides .textlink{gap:4px;font-size:14px;min-height:44px}
+}
+@media(max-width:354px){
+ .tourGuides{flex-direction:column;gap:0}
+ .serviceButtons{grid-template-columns:1fr}
+}
 .tabs{justify-content:center;margin:0 0 26px}.tabs button{padding:10px 24px}.tabs button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
 .questions{
  display:grid;gap:12px;max-width:800px;margin-inline:auto;
@@ -224,7 +288,7 @@ dialog{padding:0;color:var(--ink);background:white;border-radius:24px;box-shadow
 #inquiry textarea{font-weight:430}#copy,.copyStatus{font-size:14px}.copyStatus{color:var(--green);margin-left:15px}.explainer{font-size:14px;margin:10px 0 18px}.contactButtons{display:grid;grid-template-columns:1fr 1fr;gap:10px}.contactButtons .btn{padding:12px}
 .detailPrice{background:var(--tint);border-radius:15px;padding:17px 19px;margin:16px 0 20px}.detailPrice>p{font-size:14px}.detailPrice strong{display:block;color:var(--deep);font-size:28px;font-weight:800}.detailPrice b{font-size:15px;color:var(--deep)}.detailPrice small{display:block;margin:4px 0;color:var(--soft)}.specs{margin:12px 0 16px}.specs li{display:flex;gap:9px;align-items:center;margin:7px 0;font-weight:620}.specs .ic{color:var(--green)}.detailDesc{font-size:15px}.detailTag{color:var(--blue);font-weight:700;margin-bottom:18px}
 @media(max-width:1240px){.telephone{display:none}.productList{grid-template-columns:repeat(3,1fr)}.nav{gap:12px}.desktop{gap:22px}.manager{grid-template-columns:1.12fr 1fr}.mc{padding-top:65px}.mb{padding-bottom:65px}.person{padding-top:0}.firstCopy .btn{padding:11px 15px;font-size:15px}}
-@media(max-width:1023px){:root{--bar:66px;--gap:16px;--section:72px;--top:44px}.navcta{gap:8px}.utility,.desktop{display:none}.wrap{width:min(100% - 40px,920px)}.mobile{display:flex}.logo img{width:175px}.mobile-title .language{font-size:14px}.manager{grid-template-columns:1fr 42%}.mc p{font-size:17px}.offer b{font-size:61px}.offer span{font-size:17px}.offer span small{font-size:10px}.mb .actions{gap:13px}.mb .btn{padding-inline:18px}.offer{gap:12px}.offer span{padding-left:11px}.fine br{display:none}.person figcaption{bottom:18px;right:0}.stats b{font-size:36px}.years{margin:54px 0 44px}.years li{padding-inline:6px}.benefits article,.categories>button,.news>*{padding:21px}.productList,.four{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{gap:6px}.filterrow{align-items:flex-start;flex-direction:column;gap:9px}.tourlinks,.corp-banner{padding:24px;flex-wrap:wrap}.lifefoot a{gap:12px;padding:20px}.three.tiles .tileTxt{padding:20px}.golf>a{min-height:280px;padding:24px}#finder{grid-template-columns:1fr 2fr auto}#finder h3{grid-column:1/-1}.tools button{display:none}}
+@media(max-width:1023px){:root{--bar:66px;--gap:16px;--section:72px;--top:44px}.navcta{gap:8px}.utility,.desktop{display:none}.wrap{width:min(100% - 40px,920px)}.mobile{display:flex}.logo img{width:175px}.mobile-title .language{font-size:14px}.manager{grid-template-columns:1fr 42%}.mc p{font-size:17px}.offer b{font-size:61px}.offer span{font-size:17px}.offer span small{font-size:10px}.mb .actions{gap:13px}.mb .btn{padding-inline:18px}.offer{gap:12px}.offer span{padding-left:11px}.fine br{display:none}.person figcaption{bottom:18px;right:0}.stats b{font-size:36px}.years{margin:54px 0 44px}.years li{padding-inline:6px}.benefits article,.categories>button,.news>*{padding:21px}.productList,.four{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{gap:6px}.filterrow{align-items:flex-start;flex-direction:column;gap:9px}.corp-banner{padding:24px;flex-wrap:wrap}.three.tiles .tileTxt{padding:20px}.golf>a{min-height:280px;padding:24px}#finder{grid-template-columns:1fr 2fr auto}#finder h3{grid-column:1/-1}.tools button{display:none}}
 @media(max-width:860px),(max-height:560px){
 #hero{height:auto}.cinema{height:auto;position:relative;top:0;min-height:0}.cue,.ambient,.cinema:before{display:none}.movie{box-shadow:none;position:relative;transform:none!important;width:100%!important}.controls{position:static;justify-content:flex-end;padding:10px 16px 0;transform:none!important}.controls button{min-height:32px;padding-inline:10px;font-size:12px}.firstCopy{display:grid;position:relative;transform:none;opacity:1;left:0;width:100%;padding:20px 20px 32px;gap:14px}.firstCopy h1{font-size:28px}.firstCopy h1 span{display:inline}.firstCopy .tag{font-size:12px}.firstCopy p{font-size:15px}.moviePlay,.playCircle{width:64px;height:64px;font-size:25px}
 }
@@ -243,15 +307,15 @@ dialog{padding:0;color:var(--ink);background:white;border-radius:24px;box-shadow
 .years{grid-template-columns:1fr;margin:30px auto 38px;max-width:440px}.years li{display:flex;align-items:center;gap:14px;text-align:left;padding:8px 0 8px 34px}.years b{font-size:19px}.years li:after{left:11px;top:50%;width:9px;height:9px}.years li:not(:last-child):before{width:2px;left:10px;top:50%;height:100%}.years span{font-size:15px}
 .film{aspect-ratio:1.64}.filmLabel{bottom:13px;font-size:16px}.filmLabel small{font-size:9px}.playCircle{width:52px;height:52px;font-size:19px}#film .splitline{font-size:13px;margin:7px 0 21px}#film .textlink{font-size:13px;white-space:nowrap}.snaps{grid-template-columns:repeat(3,1fr);gap:10px}.snaps a{font-size:13px;line-height:1.45}.snaps img{aspect-ratio:1.16;border-radius:11px;margin-bottom:8px}.snaps .ic{display:none}
 .benefits article{display:grid;grid-template-columns:42px 1fr;gap:0 14px;padding:20px}.benefits i{width:42px;height:42px;grid-row:span 2;font-size:19px}.benefits h3,.tileTxt h3,h3{font-size:19px}.benefits p,.corp-banner p,.tourlinks p,.tileTxt p,.lifefoot p{font-size:15px;line-height:1.6}.selectHeadline img{width:160px}.categories>button{grid-template-columns:1fr auto;align-items:center;gap:2px 4px}.categories strong{font-size:19px}.categories .tag,.categories span{grid-column:1/-1;font-size:14px}.categories .tag{font-size:11px}.categories .textlink{grid-column:2;grid-row:2;margin:0;padding:0 0 6px;font-size:14px}
-#products{margin-top:48px;padding-top:46px}#products .head{margin-bottom:24px}.filters button{font-size:13.5px;min-height:39px;padding-inline:11px}.filterrow{margin-bottom:12px}.productList{gap:13px}.product{padding:20px 16px}.product h3{font-size:20px}.amount{padding:12px;margin:12px 0}.amount strong{font-size:21px}.productBtns{margin-top:13px;padding-top:13px}.productBtns .btn{font-size:13px;min-height:38px;padding:7px 12px}.productBtns .textlink{font-size:14px}.corp-banner,.tourlinks{padding:22px;gap:16px}.note{font-size:13px}.corp-banner .btn{width:100%}.golf>a{min-height:234px}.golf h3{font-size:23px}.golf p{font-size:16px}
-#finder{grid-template-columns:1fr;gap:14px;padding:21px}#featured{margin:36px 0 17px}.four{gap:12px}.four .tileTxt{padding:15px}.tileTxt small{font-size:13px}.four h3{font-size:17px}.four .tileTxt p{font-size:13px}.photo{aspect-ratio:1.5}.three.tiles .photo{aspect-ratio:1.9}.tourlinks .actions{gap:9px}.tourlinks .btn{padding:10px 13px;font-size:14px;min-height:43px}.lifefoot .ic{font-size:18px}.lifefoot i{width:42px;height:42px}.lifefoot p{font-size:14px}
+#products{margin-top:48px;padding-top:46px}#products .head{margin-bottom:24px}.filters button{font-size:13.5px;min-height:39px;padding-inline:11px}.filterrow{margin-bottom:12px}.productList{gap:13px}.product{padding:20px 16px}.product h3{font-size:20px}.amount{padding:12px;margin:12px 0}.amount strong{font-size:21px}.productBtns{margin-top:13px;padding-top:13px}.productBtns .btn{font-size:13px;min-height:38px;padding:7px 12px}.productBtns .textlink{font-size:14px}.corp-banner{padding:22px;gap:16px}.note{font-size:13px}.corp-banner .btn{width:100%}.golf>a{min-height:234px}.golf h3{font-size:23px}.golf p{font-size:16px}
+#finder{grid-template-columns:1fr;gap:14px;padding:21px}#featured{margin:36px 0 17px}.four{gap:12px}.four .tileTxt{padding:15px}.tileTxt small{font-size:13px}.four h3{font-size:17px}.four .tileTxt p{font-size:13px}.photo{aspect-ratio:1.5}.three.tiles .photo{aspect-ratio:1.9}
 .tabs{gap:6px}.tabs button{font-size:14px;padding:8px 16px}
 .dialog-head{padding:12px 15px 12px 20px;font-size:20px}.dialog-inner{padding:20px}.dialog-inner .actions.center{flex-direction:column}.dialog-inner .btn{width:100%}.dialog-inner .contactButtons .btn{padding:11px 7px;font-size:14px}.dialog-inner .note{font-size:14px}
 }
 @media(max-width:579px){
 .productList{grid-template-columns:1fr}.product{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;padding:20px}.product .tag,.product h3,.product .period{grid-column:1}.amount{grid-column:2;grid-row:1/4;margin:0;align-self:start;text-align:right;padding:0;background:none}.amount span,.amount small{font-size:12px}.amount strong{font-size:19px}.product h3{margin:5px 0 3px;font-size:19px}.product .tag{font-size:11px}.product .period{font-size:13px}.point,.caption,.productBtns{grid-column:span 2}.product strong.point{padding-top:14px;border-top:1px solid var(--line);margin-top:14px}.point{margin-bottom:4px}.caption{padding-top:6px}.productBtns .textlink{font-size:15px}.productBtns .btn{font-size:14px}.firstCopy{padding:20px 16px 29px}.firstCopy h1{font-size:26px}.firstCopy .btn{font-size:15px}.mc h2{font-size:35px}.manager .actions{flex-direction:column;gap:10px}.mb .btn{width:100%}.offer{gap:10px}.offer b{font-size:46px}.offer span{padding-left:10px;font-size:15px}.offer span small{font-size:9px}.person{max-width:280px}.mb .fine br{display:none}.mc p{font-size:15.5px}.offer>div{gap:2px}.offer>div small{font-size:10px}.snaps a{font-size:12px}
 }
-@media(max-width:405px){.logo span{display:none}.navcta .btn{font-size:13px;min-height:38px}.logo img{width:44vw}.firstCopy .btn{padding:11px 14px;font-size:14px}.four .tileTxt{padding:13px}.four .tileTxt h3{font-size:16px}.tourlinks .btn{padding:9px 10px;gap:6px;font-size:13px}.offer b{font-size:42px}.product{padding:16px}.amount strong{font-size:17px}.product h3{font-size:17px}}
+@media(max-width:405px){.logo span{display:none}.navcta .btn{font-size:13px;min-height:38px}.logo img{width:44vw}.firstCopy .btn{padding:11px 14px;font-size:14px}.four .tileTxt{padding:13px}.four .tileTxt h3{font-size:16px}.offer b{font-size:42px}.product{padding:16px}.amount strong{font-size:17px}.product h3{font-size:17px}}
 @media(max-width:354px){.wrap{width:calc(100% - 32px)}.four{grid-template-columns:1fr}.tabs button{font-size:13px;padding:8px 13px}.categories .textlink{font-size:13px}.firstCopy .actions{gap:7px}.firstCopy .btn{padding:11px 10px}.firstCopy .tag{letter-spacing:.1em}.offer span{font-size:13px}.offer b{font-size:36px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}#hero{height:auto}}
 
@@ -989,7 +1053,7 @@ footer :focus-visible{outline:2px solid var(--ice);outline-offset:3px}
 .primary:hover,.firstCopy .primary:hover{background:var(--deep);box-shadow:0 10px 25px color-mix(in srgb,var(--deep) 22%,transparent)}
 .outline,.sideCompare{border-color:var(--dim)}
 .filters button,.tabs button,label,.feeCell span,.specRow dd span,.rate small,.guideNotes,.segments button,.guideNav button span{color:var(--soft)}
-.filters button[aria-pressed=true],.rate.chosen,.corp-banner,.tourlinks,.amount,.feeCell+.feeCell,.compareBy button[aria-pressed=true]{background-color:var(--pale);color:var(--deep)}
+.filters button[aria-pressed=true],.rate.chosen,.corp-banner,.amount,.feeCell+.feeCell,.compareBy button[aria-pressed=true]{background-color:var(--pale);color:var(--deep)}
 .filters button[aria-pressed=true]{border-color:var(--blue)}
 .fees{background:var(--pale);border-color:var(--line)}
 .feeCell+.feeCell,.rateTable{border-color:var(--line)}
@@ -1672,7 +1736,45 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
 <section class="section tint" id="company"><div class="wrap">
 <div class="head"><p class="tag">COMPANY</p><h2>북미에서 아시아로 넓어진 골프 네트워크</h2></div>
 <ol class="years"><li><b>2009</b><span>퍼시픽링스 창립</span></li><li><b>2013</b><span>PGA 투어 TPC 코스와 제휴</span></li><li><b>2017</b><span>한국 법인 설립</span></li><li><b>2022</b><span>KLPGA 정규 대회 개최</span></li><li><b>2024</b><span>TEAM PLK 창단</span></li><li><b>2025</b><span>미국 AJGA와 파트너십 체결</span></li></ol>
-<div class="actions center"><a class="textlink" href="company/">회사 소개 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><a class="textlink" href="company/business/">사업 영역 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><a class="textlink" href="company/networks/">오시는 길 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div>
+<div class="brandIntro">
+  <h3 id="brandTitle">3개국 · 8개 브랜드</h3>
+  <p>골프 멤버십에서 여행·쇼핑·레슨·미디어까지, 골프 라이프 전반을 잇습니다.</p>
+</div>
+<ul class="brands" aria-labelledby="brandTitle">
+  <li>
+    <img loading="lazy" alt="" src="proposal/media/brand-plk-360.webp">
+    <strong>퍼시픽링스 코리아</strong><small>한국 · 골프 멤버십</small>
+  </li>
+  <li>
+    <img loading="lazy" alt="" src="proposal/media/brand-plj-360.webp">
+    <strong>PLJ</strong><small>퍼시픽링스 일본</small>
+  </li>
+  <li>
+    <img loading="lazy" alt="" src="proposal/media/brand-plt-360.webp">
+    <strong>PLT</strong><small>퍼시픽링스 태국</small>
+  </li>
+  <li>
+    <img loading="lazy" alt="" src="proposal/media/brand-tourlinks-360.webp">
+    <strong>투어링스</strong><small>골프 여행</small>
+  </li>
+  <li>
+    <img loading="lazy" alt="" src="proposal/media/brand-mall-360.webp">
+    <strong>PLK Mall</strong><small>쇼핑</small>
+  </li>
+  <li>
+    <img loading="lazy" alt="" src="proposal/media/brand-lounge-360.webp">
+    <strong>PLK Lounge</strong><small>골프 스튜디오</small>
+  </li>
+  <li>
+    <img loading="lazy" alt="" src="proposal/media/brand-wgl-360.webp">
+    <strong>WGL</strong><small>영 커뮤니티</small>
+  </li>
+  <li>
+    <img loading="lazy" alt="" src="proposal/media/brand-gmk-360.webp">
+    <strong>골프매거진코리아</strong><small>미디어</small>
+  </li>
+</ul>
+<div class="actions center"><a class="textlink" href="company/">회사 소개 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div>
 </div></section>
 
 <section id="film" class="section"><div class="wrap">
@@ -1983,15 +2085,40 @@ body.readingGallery .float,body.readingGallery .mobilebar{display:none}
     <div class="tileTxt"><small>프랑스 · 에비앙</small><h3>아문디 에비앙 챔피언십</h3><span class="duration">8박 10일</span></div>
   </a>
 </div>
-<div class="tourlinks"><div><h3>투어링스 골프 여행</h3><p>국내외 여행 상품과 예약은 투어링스에서 운영합니다.</p></div><div class="actions">
-<a class="btn outline" href="https://tourlinks.co.kr/overseas/index/4250" target="_blank" rel="noopener">해외 골프 여행 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a class="btn outline" href="https://tourlinks.co.kr/overseas/index/4261" target="_blank" rel="noopener">국내 골프 여행 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
-</div></div><div class="actions center"><a class="textlink" href="travel/major/">직관 투어 전체 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><a class="textlink" href="concierge/">컨시어지 서비스 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div>
+<div class="tourlinks">
+  <div class="serviceButtons">
+    <a class="btn outline" href="https://tourlinks.co.kr/overseas/index/4250" target="_blank" rel="noopener">해외 골프 여행 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+    <a class="btn outline" href="https://tourlinks.co.kr/overseas/index/4261" target="_blank" rel="noopener">국내 골프 여행 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+  </div>
+  <p>국내외 골프 여행은 투어링스(TOURLINKS)에서 예약하세요.</p>
+  <div class="tourGuides">
+    <a class="textlink" href="travel/major/">직관 투어 전체 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
+    <a class="textlink" href="concierge/">컨시어지 서비스 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
+  </div>
+</div>
 </div></section>
 
 <section id="life" class="section"><div class="wrap">
 <div class="head"><p class="tag">PLK LIFE</p><h2>라운드 밖에서도 이어지는 골프 라이프</h2><p class="intro">프라이빗 레슨, 회원 전용 쇼핑, 주니어 골프 대회까지 함께합니다.</p></div>
-<div class="three tiles"><a href="life/lounge/"><div class="photo"><img alt="" loading="lazy" src="proposal/media/life-lounge-800.webp"></div><div class="tileTxt"><h3>PLK Lounge</h3><p>프라이빗 레슨부터 스크린 연습, 클럽 피팅까지 만나보세요.</p><span class="textlink">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></div></a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener"><div class="photo"><img alt="" loading="lazy" src="proposal/media/life-mall-800.webp"></div><div class="tileTxt"><h3>PLK Mall</h3><p>라운드에 필요한 골프용품과 웨어, PLK 굿즈를 회원 전용가로 만나세요.</p><span class="textlink">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></div></a><a href="life/sports/#junior"><div class="photo"><img alt="" loading="lazy" src="proposal/media/life-junior-1200.webp"></div><div class="tileTxt"><h3>Junior PLK CUP</h3><p>미국 주니어 무대로 이어지는 꿈나무들의 도전을 응원합니다.</p><span class="textlink">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></div></a></div>
-<div class="two lifefoot"><a href="life/sports/#team"><i><svg class="ic" aria-hidden="true"><use href="#ic-trophy"></use></svg></i><div><h3>대회·스폰서십</h3><p>선수 후원과 대회 소식을 확인하세요.</p></div><svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><a href="#install" data-open="install" aria-haspopup="dialog"><i><svg class="ic" aria-hidden="true"><use href="#ic-mobile"></use></svg></i><div><h3>퍼시픽링스 앱</h3><p>App Store · Google Play에서 다운로드</p></div><svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div>
+<div class="three tiles"><a href="life/lounge/"><div class="photo"><img alt="" loading="lazy" src="proposal/media/life-lounge-800.webp"></div><div class="tileTxt"><h3>PLK Lounge</h3><p>프라이빗 레슨부터 스크린 연습, 클럽 피팅까지 만나보세요.</p><span class="textlink">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></div></a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener"><div class="photo"><img alt="" loading="lazy" src="proposal/media/life-mall-800.webp"></div><div class="tileTxt"><h3>PLK Mall</h3><p>라운드에 필요한 골프용품과 웨어, PLK 굿즈를 회원 전용가로 만나세요.</p><span class="textlink">바로가기 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></span></div></a><a href="life/sports/#junior"><div class="photo"><img alt="" loading="lazy" src="proposal/media/life-junior-1200.webp"></div><div class="tileTxt"><h3>Junior PLK CUP</h3><p>미국 주니어 무대로 이어지는 꿈나무들의 도전을 응원합니다.</p><span class="textlink">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span></div></a></div>
+<div class="two lifefoot">
+  <a href="life/sports/#team">
+    <i><svg class="ic" aria-hidden="true"><use href="#ic-trophy"></use></svg></i>
+    <div><h3>대회·스폰서십</h3><p>후원 선수와 주요 대회 기록을 만나보세요.</p>
+      <span class="textlink">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></span>
+    </div>
+  </a>
+  <article>
+    <i><svg class="ic" aria-hidden="true"><use href="#ic-mobile"></use></svg></i>
+    <div><h3><button type="button" data-open="install" aria-haspopup="dialog" aria-label="퍼시픽링스 앱 설치 안내">퍼시픽링스 앱</button></h3>
+      <p>앱에서 골프장을 예약하고 이용 내역을 확인하세요.</p>
+      <div class="serviceButtons">
+        <a class="btn outline" href="https://apps.apple.com/kr/app/id1596031504" target="_blank" rel="noopener" aria-label="아이폰 App Store에서 설치하기 (새 창)">App Store <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+        <a class="btn outline" href="https://play.google.com/store/apps/details?id=kr.co.pacificlinks.mapp" target="_blank" rel="noopener" aria-label="안드로이드 Google Play에서 설치하기 (새 창)">Google Play <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
+      </div>
+    </div>
+  </article>
+</div>
 </div></section>
 
 <section class="section tint" id="news"><div class="wrap">
@@ -3122,12 +3249,12 @@ function initSectionMotion(){
   if(reduced.matches || !('IntersectionObserver' in window))return;
   // Keep filter controls stationary for clicks immediately after a section jump.
   const singles=[
-    'main .head','#company h3','#filmMedia','#film .splitline','.selectHeadline',
+    'main .head','.brandIntro','#filmMedia','#film .splitline','.selectHeadline',
     '.corp-banner','#finder','#featured','.tourlinks','.gallery-head > div:first-child',
-    '#membership .actions.center','#golf .actions.center','#travel .actions.center'
+    '#membership .actions.center','#golf .actions.center'
   ];
   const groups=[
-    '.manager','.stats','.years','.snaps','.benefits','.categories','.productList',
+    '.manager','.stats','.years','.brands','.snaps','.benefits','.categories','.productList',
     '.golf','.tiles','.lifefoot','.news','#galleryWall','.channelCards','.questions','#contact .wrap'
   ];
   const candidates=$$(singles.join(',')).map(el=>[el,0]);

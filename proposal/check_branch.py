@@ -76,6 +76,7 @@ def editorial(key):
         for item in p.locator('.newsEntry').all():
             item.locator('summary').click()
             assert item.locator('.newsBody').is_visible()
+            p.wait_for_url(base+'news/#'+item.get_attribute('id'))
         p.goto(base+'news/#article-10361',wait_until='commit')
         p.wait_for_selector('#faq-10361[open]')
         load(base+'news/')
@@ -343,6 +344,22 @@ def check_root():
             assert group.locator('.menuLinks').is_visible()
         p.keyboard.press('Escape')
         assert not p.locator('.dropdown:visible').count()
+    brands=p.locator('#company .brands')
+    brands.scroll_into_view_if_needed()
+    assert brands.locator('li img').count()==8 and not brands.locator('a').count()
+    assert brands.evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")==(2 if mobile else 4)
+    for logo in brands.locator('img').all():
+        logo.evaluate("el=>el.decode()")
+        assert logo.is_visible()
+    assert p.locator('#company .actions a').evaluate('a=>a.href')==base+'company/'
+    assert p.locator('.tourlinks a[target="_blank"]').count()==2
+    assert p.locator('.tourGuides a').evaluate_all('links=>links.map(a=>a.href)')==[base+'travel/major/',base+'concierge/']
+    assert p.locator('.lifefoot > a').evaluate('a=>a.href')==base+'life/sports/#team'
+    stores=p.locator('.lifefoot .serviceButtons a[target="_blank"]').evaluate_all('links=>links.map(a=>a.href)')
+    assert len(stores)==2 and stores==p.locator('#install .storeGrid a').evaluate_all('links=>links.map(a=>a.href)')
+    p.locator('.lifefoot [data-open=install]').click()
+    p.wait_for_selector('#install[open]')
+    p.keyboard.press('Escape')
     p.locator('.benefits').scroll_into_view_if_needed()
     photos=p.locator('.benefitPhoto')
     assert photos.count()==4

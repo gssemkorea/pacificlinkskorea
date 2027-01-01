@@ -230,12 +230,12 @@ function initSectionMotion(){
   if(reduced.matches || !('IntersectionObserver' in window))return;
   // Keep filter controls stationary for clicks immediately after a section jump.
   const singles=[
-    'main .head','#company h3','#filmMedia','#film .splitline','.selectHeadline',
+    'main .head','.brandIntro','#filmMedia','#film .splitline','.selectHeadline',
     '.corp-banner','#finder','#featured','.tourlinks','.gallery-head > div:first-child',
-    '#membership .actions.center','#golf .actions.center','#travel .actions.center'
+    '#membership .actions.center','#golf .actions.center'
   ];
   const groups=[
-    '.manager','.stats','.years','.snaps','.benefits','.categories','.productList',
+    '.manager','.stats','.years','.brands','.snaps','.benefits','.categories','.productList',
     '.golf','.tiles','.lifefoot','.news','#galleryWall','.channelCards','.questions','#contact .wrap'
   ];
   const candidates=$$(singles.join(',')).map(el=>[el,0]);

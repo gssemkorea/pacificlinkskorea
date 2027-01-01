@@ -37,7 +37,27 @@
 <section class="section tint" id="company"><div class="wrap">
 {{heading('COMPANY','북미에서 아시아로 넓어진 골프 네트워크')}}
 <ol class="years">{% for yr,milestone in years %}<li><b>{{yr}}</b><span>{{milestone}}</span></li>{% endfor %}</ol>
-<div class="actions center">{% for title,path in [('회사 소개','/company'),('사업 영역','/company/business'),('오시는 길','/company/networks')] %}<a class="textlink" {{dest(path)}}>{{title}} {{icon('arrow')}}</a>{% endfor %}</div>
+<div class="brandIntro">
+  <h3 id="brandTitle">3개국 · 8개 브랜드</h3>
+  <p>골프 멤버십에서 여행·쇼핑·레슨·미디어까지, 골프 라이프 전반을 잇습니다.</p>
+</div>
+<ul class="brands" aria-labelledby="brandTitle">
+  {% for code,name,description in [
+    ('plk','퍼시픽링스 코리아','한국 · 골프 멤버십'),
+    ('plj','PLJ','퍼시픽링스 일본'),
+    ('plt','PLT','퍼시픽링스 태국'),
+    ('tourlinks','투어링스','골프 여행'),
+    ('mall','PLK Mall','쇼핑'),
+    ('lounge','PLK Lounge','골프 스튜디오'),
+    ('wgl','WGL','영 커뮤니티'),
+    ('gmk','골프매거진코리아','미디어')] %}
+  <li>
+    <img loading="lazy" alt="" src="{{asset('brand-'+code+'-360.webp')}}">
+    <strong>{{name}}</strong><small>{{description}}</small>
+  </li>
+  {% endfor %}
+</ul>
+<div class="actions center"><a class="textlink" {{dest('/company')}}>회사 소개 보기 {{icon('arrow')}}</a></div>
 </div></section>
 
 <section id="film" class="section"><div class="wrap">
@@ -113,15 +133,41 @@
   </a>
 {% endfor %}
 </div>
-<div class="tourlinks"><div><h3>투어링스 골프 여행</h3><p>국내외 여행 상품과 예약은 투어링스에서 운영합니다.</p></div><div class="actions">
-<a class="btn outline" {{dest('https://tourlinks.co.kr/overseas/index/4250')}}>해외 골프 여행 {{icon('diag')}}</a><a class="btn outline" {{dest('https://tourlinks.co.kr/overseas/index/4261')}}>국내 골프 여행 {{icon('diag')}}</a>
-</div></div><div class="actions center"><a class="textlink" {{dest('/travel')}}>직관 투어 전체 보기 {{icon('arrow')}}</a><a class="textlink" {{dest('/concierge')}}>컨시어지 서비스 {{icon('arrow')}}</a></div>
+<div class="tourlinks">
+  <div class="serviceButtons">
+    <a class="btn outline" {{dest('https://tourlinks.co.kr/overseas/index/4250')}}>해외 골프 여행 {{icon('diag')}}</a>
+    <a class="btn outline" {{dest('https://tourlinks.co.kr/overseas/index/4261')}}>국내 골프 여행 {{icon('diag')}}</a>
+  </div>
+  <p>국내외 골프 여행은 투어링스(TOURLINKS)에서 예약하세요.</p>
+  <div class="tourGuides">
+    <a class="textlink" {{dest('/travel')}}>직관 투어 전체 보기 {{icon('arrow')}}</a>
+    <a class="textlink" {{dest('/concierge')}}>컨시어지 서비스 보기 {{icon('arrow')}}</a>
+  </div>
+</div>
 </div></section>
 
 <section id="life" class="section"><div class="wrap">
 {{heading('PLK LIFE','라운드 밖에서도 이어지는 골프 라이프','프라이빗 레슨, 회원 전용 쇼핑, 주니어 골프 대회까지 함께합니다.')}}
-<div class="three tiles">{% for img,name,txt,path in life %}<a {{dest(path)}}><div class="photo"><img alt="" loading="lazy" src="{{asset('life-'+img+'-800.webp' if img!='junior' else 'life-junior-1200.webp')}}"></div><div class="tileTxt"><h3>{{name}}</h3><p>{{txt}}</p><span class="textlink">자세히 보기 {{icon('arrow')}}</span></div></a>{% endfor %}</div>
-<div class="two lifefoot"><a {{dest('/media/sponsorship')}}><i>{{icon('trophy')}}</i><div><h3>대회·스폰서십</h3><p>선수 후원과 대회 소식을 확인하세요.</p></div>{{icon('arrow')}}</a><a {{dest('/app')}}><i>{{icon('mobile')}}</i><div><h3>퍼시픽링스 앱</h3><p>App Store · Google Play에서 다운로드</p></div>{{icon('arrow')}}</a></div>
+<div class="three tiles">{% for img,name,txt,path in life %}<a {{dest(path)}}><div class="photo"><img alt="" loading="lazy" src="{{asset('life-'+img+'-800.webp' if img!='junior' else 'life-junior-1200.webp')}}"></div><div class="tileTxt"><h3>{{name}}</h3><p>{{txt}}</p><span class="textlink">{% if img=='mall' %}바로가기 {{icon('diag')}}{% else %}자세히 보기 {{icon('arrow')}}{% endif %}</span></div></a>{% endfor %}</div>
+<div class="two lifefoot">
+  <a {{dest('/media/sponsorship')}}>
+    <i>{{icon('trophy')}}</i>
+    <div><h3>대회·스폰서십</h3><p>후원 선수와 주요 대회 기록을 만나보세요.</p>
+      <span class="textlink">자세히 보기 {{icon('arrow')}}</span>
+    </div>
+  </a>
+  <article>
+    <i>{{icon('mobile')}}</i>
+    <div><h3><button type="button" data-open="install" aria-haspopup="dialog" aria-label="퍼시픽링스 앱 설치 안내">퍼시픽링스 앱</button></h3>
+      <p>앱에서 골프장을 예약하고 이용 내역을 확인하세요.</p>
+      <div class="serviceButtons">
+        {% for platform,device,store,link in appStores %}
+        <a class="btn outline" {{dest(link)}} aria-label="{{device}} {{store}}에서 설치하기 (새 창)">{{store}} {{icon('diag')}}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </article>
+</div>
 </div></section>
 
 <section class="section tint" id="news"><div class="wrap">
