@@ -36,6 +36,7 @@ else if(!routeId && document.body.dataset.entry==='guide')detail('refund-5');
         portable=variant=='portable'
         root='https://pacificlinkskorea.gssem.kr/' if portable else '../' if variant=='guide' else ''
         data.update(branch_pages.navigation(home,root,standalone=True))
+        data['share_url']='https://pacificlinkskorea.gssem.kr/' if variant=='site' else ''
         prefix='proposal/media/' if variant=='site' else 'media/'
         asset=home.src if portable else lambda name:prefix+name
         data.update(asset=asset,portable=portable,style=css.replace('@symbols-url',asset('club-symbols.ttf')))
