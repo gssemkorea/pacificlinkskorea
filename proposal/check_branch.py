@@ -12,6 +12,8 @@ def load(url):
     assert (response.ok if response else p.url==url and '#' in url), url
     p.evaluate("document.fonts.ready")
     assert not errors, errors
+    assert not p.locator('.listen, [data-listen]').count()
+    assert all(term not in p.content() for term in ('답변 듣기','speechSynthesis','1522-9980','1522-1621','280여'))
     assert '본사' not in p.content() and 'pacificlinks.korea_official' not in p.content()
     assert not p.locator('a[hreflang], a[lang]').count()
     assert not p.evaluate("Array.from(document.links).some(a=>/pacificlinks[.]co[.]kr[/](en|ja|zh|th)[/]/.test(a.href))")
@@ -70,23 +72,17 @@ def check_app():
 
 def editorial(key):
     if key=='press':
-        assert p.locator('.newsEntry').count()==9
+        assert p.locator('.newsEntry').count()==3
         for item in p.locator('.newsEntry').all():
             item.locator('summary').click()
             assert item.locator('.newsBody').is_visible()
-        load(base+'news/#article-10361')
-        p.reload()
-        p.wait_for_selector('#article-10361[open]')
-        p.locator('#article-10361 [data-contact]').click()
-        assert '홈페이지' in p.input_value('#message')
-        p.keyboard.press('Escape')
+        p.goto(base+'news/#article-10361',wait_until='commit')
+        p.wait_for_selector('#faq-10361[open]')
+        load(base+'news/')
     elif key=='lounge':
-        p.locator('[data-studio="광주점"]').click()
-        p.select_option('[data-answer="프로그램"]',label='클럽 피팅')
-        p.fill('[data-answer="희망 일시"]','토요일 오전')
-        p.locator('#prepare [data-contact]').click()
-        assert all(v in p.input_value('#message') for v in ['광주점','클럽 피팅','토요일 오전'])
-        p.keyboard.press('Escape')
+        assert not p.locator('[data-studio],#prepare,a[href*="plklounge.com"]').count()
+        assert p.locator('#studio article').count()==3
+        assert p.locator('#benefits a[href$="membership/"]').count()==1
     elif key=='sports':
         assert not p.locator(':is(#junior,#team,#championship) a, .branchHero [data-contact], #interest option[value=branch]').count()
         assert p.locator('#team figure').count()==2
@@ -100,7 +96,7 @@ def editorial(key):
     p.locator('#contact [data-contact]').click()
     assert p.locator('#inquiry').is_visible()
     if key=='sports':
-        assert '상품 선택 상담' in p.input_value('#message') and '대회' not in p.input_value('#message')
+        assert '멤버십 가입 상담' in p.input_value('#message') and '대회' not in p.input_value('#message')
     p.keyboard.press('Escape')
     assert not errors, errors
     print(width,key,'OK',flush=True)
@@ -109,7 +105,7 @@ def check_company(key):
     assert p.locator('.companyNav a[aria-current=page]').evaluate('a=>a.href')==p.url
     if key=='company':
         assert p.locator('.corpNumbers dd').count()==4
-        assert '280' in p.inner_text('.corpNumbers')
+        assert '300' in p.inner_text('.corpNumbers')
         assert p.locator('.eras li').count()>=14
         p.locator('.eras summary').last.click()
         assert p.locator('.eras ol').last.is_visible()
@@ -120,6 +116,7 @@ def check_company(key):
         load(base+paths[key])
     elif key=='business':
         assert p.locator('#business .serviceIndex a').count()==8
+        assert not p.locator('#business a[href^="http"]:not([href*="plkmall.co.kr"])').count()
         assert p.locator('.serviceRow').count()==8
         for link in p.locator('.serviceIndex a').all():
             link.click()
@@ -131,8 +128,7 @@ def check_company(key):
         assert p.locator('.mainOffice a[href="tel:01047342000"]').count()==1
     p.locator('#contact [data-contact]').click()
     assert p.is_visible('#inquiry[open]')
-    if key=='networks':
-        assert '수도권지사 방문' in p.input_value('#message')
+    assert '멤버십 가입 상담' in p.input_value('#message')
     p.keyboard.press('Escape')
     next_key={'company':'business','business':'networks','networks':'company'}[key]
     p.locator('.companyNav a').nth(['company','business','networks'].index(next_key)).click()
@@ -195,8 +191,8 @@ def check_directory(key):
         p.wait_for_url(base+'news/')
         p.locator('.newsEntry summary').nth(1).click()
         p.locator('.newsEntry[open] .actions a').click()
-        p.wait_for_url(base+'news/detail/?id=10361')
-        p.wait_for_selector('[data-story="10361"]')
+        p.wait_for_url(base+'news/detail/?id=10255')
+        p.wait_for_selector('[data-story="10255"]')
     assert not errors, errors
     print(width,key,'OK',flush=True)
 
@@ -225,6 +221,10 @@ def check_branch(key):
         p.keyboard.press('Escape')
         print(width,key,'OK',flush=True)
         return
+    assert not p.locator('dialog[open]').count()
+    p.locator('header [data-contact]').first.click()
+    assert p.input_value('#message')=='안녕하세요, 강현식 지사장님. 퍼시픽링스 멤버십 가입 상담과 자료를 요청드립니다.',key
+    p.keyboard.press('Escape')
     check_app()
     if key in ('company','business','networks'):
         check_company(key)
@@ -234,6 +234,20 @@ def check_branch(key):
         return
     if 'sections' in PAGES[key]:
         editorial(key)
+        return
+    if key in ('concierge','major'):
+        assert not p.locator('#prepare,[href="#prepare"],[data-answer]').count()
+        p.locator('.branchTitle a[href="#overview"]').click()
+        if key=='concierge':
+            p.locator('.branchNav a[href="#cases"]').click()
+            assert p.locator('.caseGrid article').count()==3
+        else:
+            for a in p.locator('.destination').all():
+                a.click()
+                p.wait_for_function("n=>document.getElementById('placeName').textContent===n",arg=a.get_attribute('data-name'))
+        p.click('#answers summary')
+        assert p.is_visible('#answers details[open] p') and not errors,errors
+        print(width,key,'OK',flush=True)
         return
     p.locator('.branchTitle a[href="#prepare"]').click()
     p.wait_for_function("Math.abs(document.querySelector('#prepare').getBoundingClientRect().top-document.querySelector('.branchNav').getBoundingClientRect().bottom)<24")
@@ -262,6 +276,9 @@ def check_branch(key):
         assert p.eval_on_selector('#joinOption','e=>e.selectedIndex')==2
         expected='라이프 50'
     elif key=='korea':
+        assert p.input_value('#selectedRegion')==''
+        p.locator('.regionBody a[href="#prepare"]').click()
+        assert p.input_value('#selectedRegion')=='수도권'
         for b in p.locator('[data-map]').all():
             b.click()
             expected=b.get_attribute('data-map')
@@ -273,17 +290,12 @@ def check_branch(key):
         assert p.locator('[data-map][aria-pressed=true]').get_attribute('data-map')=='수도권'
         expected=p.input_value('#selectedRegion')
         assert expected in p.inner_text('#regionTitle')
-    elif key=='concierge':
-        for b in p.locator('[data-purpose]').all():
-            b.click()
-            assert p.input_value('#purpose')==b.get_attribute('data-purpose')
-            assert p.locator('.extras input:checked').count()
-        expected='제주 여행'
-        p.fill('input[data-answer="여행지"]',expected)
-        assert expected in p.inner_text('#requestSummary')
     else:
         links=p.locator('.destination').all()
         assert len(links)==4
+        assert p.input_value('#destination')==''
+        p.locator('#placeDetail a[href="#prepare"]').click()
+        assert p.input_value('#destination')==p.inner_text('#placeName')
         for link in links:
             expected=link.get_attribute('data-name')
             link.click()
@@ -346,6 +358,15 @@ def check_root():
     load(base)
     check_namecard()
     check_app()
+    assert p.is_visible('#gallery') and p.locator('#galleryWall .album:visible').count()
+    p.locator('#galleryWall .album').first.click()
+    assert p.is_visible('#galleryViewer[open]')
+    p.keyboard.press('Escape')
+    p.locator('[data-news="1"]').click()
+    p.locator('#newsPanel1 button[data-event]').first.click()
+    assert 'PLK 정기 라운드' in p.input_value('#message')
+    p.keyboard.press('Escape')
+    p.locator('[data-news="0"]').click()
     cards=p.locator('#gallery ~ #channels a.channelCard')
     assert cards.count()==4 and p.locator('#channels + #faq').count()==1
     assert not p.locator('#news a[href*="instagram.com"]').count()
@@ -357,7 +378,7 @@ def check_root():
         'https://band.us/n/afaabb4egdT3g'
     ]
     assert p.locator('.stats>div').count()==3
-    assert '1,280' in p.inner_text('#stats')
+    assert '1,300' in p.inner_text('#stats')
     p.locator('footer .copyright').scroll_into_view_if_needed()
     p.wait_for_function("""()=>[...document.querySelectorAll('.tools,.mobileTop,.floatCta,.mobilebar')].every(el=>
         !el.checkVisibility({visibilityProperty:true}))""")
@@ -371,7 +392,7 @@ def check_root():
     p.click('footer a[href$="#faq"]')
     p.wait_for_url(base+'#faq')
     assert not p.locator('#faq a[href^="tel:"], #faq .listen, #memberSupport').count()
-    assert '답변 듣기' not in p.inner_text('#faq')
+    assert '답변 듣기' not in p.content() and 'speechSynthesis' not in p.content()
     assert p.locator('#faqList details:visible').count()==4
     p.locator('#faqList summary').first.click()
     assert p.is_visible('#faqList details[open] p')

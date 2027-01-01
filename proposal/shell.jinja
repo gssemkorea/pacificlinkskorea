@@ -44,8 +44,9 @@ addEventListener('hashchange',followOldSection);
 {% macro heading(tag,title,lead='') %}<div class="head"><p class="tag">{{tag}}</p><h2>{{title}}</h2>{% if lead %}<p class="intro">{{lead}}</p>{% endif %}</div>{% endmacro %}
 {% macro faqList(entries, preview=false) %}
 <div class="questions" id="faqList">
-  {% for question,answer in entries %}
-  <details name="faq" {% if preview and loop.index>4 %}class="extra" hidden{% endif %}>
+  {% set rows=entries + (faq_guides.values()|list if preview else []) %}
+  {% for question,answer in rows %}
+  <details name="faq" {% if loop.index>entries|length %}id="faq-{{(faq_guides|list)[loop.index0-entries|length]}}" {% endif %}{% if preview and loop.index>4 %}class="extra" hidden{% endif %}>
     <summary>{{question}}{{icon('down')}}</summary>
     <div><p>{{answer}}</p></div>
   </details>
@@ -172,12 +173,22 @@ addEventListener('hashchange',followOldSection);
 {% for pid,label,t in [('lotus-valley','로터스 밸리','태국에서 즐기는 골프와 5년간의 리조트 혜택'),('life-50','라이프 50','법인 프로모션과 개인·1+1 구성 알아보기'),('refund-30','5년 반환형 30','전국·영남권·호남권별 입회금 확인하기')] %}<button class="alertitem" data-detail="{{pid}}"><b>{{label}}</b><span>{{t}}</span>{{icon('next')}}</button>{% endfor %}</div></dialog>
 <dialog id="inquiry" aria-labelledby="it"><div class="dialog-head"><b id="it">지사장 상담 및 자료 요청</b>{{close()}}</div><div class="dialog-inner">
 <div class="adviser"><img src="{{asset('manager.png')}}" alt=""><div><small>퍼시픽링스 코리아 수도권지사</small><h3>강현식 지사장</h3><a class="textlink" href="tel:01047342000">010-4734-2000</a></div></div>
-<label>관심 상품<select id="interest"><option value="">상품 선택 상담</option>{% if page is defined and key not in ['product','sports'] %}<option value="branch">{{'수도권지사 방문' if key=='networks' else page.title}} 상담</option>{% endif %}{% for p in products %}<option value="{{p.id}}">{{p.name}}</option>{% endfor %}<option value="corp">법인 상담</option><option value="golf">수도권 골프장</option><option value="event">지사 행사</option></select></label>
+<label>관심 상품<select id="interest"><option value="">상품 선택 상담</option>{% if page is defined and key in ['networks','korea','featured','global','join'] %}<option value="branch">{{ {'networks':'수도권지사 방문','korea':'국내 골프장 이용','featured':'해외 코스 이용','global':'해외 골프장 이용','join':'멤버십 입회'}[key] }} 상담</option>{% endif %}{% for p in products %}<option value="{{p.id}}">{{p.name}}</option>{% endfor %}<option value="corp">법인 상담</option><option value="golf">수도권 골프장</option><option value="event">지사 행사</option></select></label>
 <label id="pickLabel">가입 구성<select id="pick"></select></label>
 <label>상담 내용<textarea rows="3" id="message"></textarea></label>
 <button class="textlink" id="copy">{{icon('copy')}}내용 복사</button><span class="copyStatus" role="status"></span>
 <p class="explainer">카카오톡이 열리면 복사한 내용을 대화창에 붙여 넣고 직접 전송해 주세요.</p>
 <div class="contactButtons"><a class="btn primary" href="tel:01047342000">{{icon('phone')}}전화 상담</a><a class="btn kakao" id="copyChat" {{dest('https://pf.kakao.com/_xbHxkQs/chat')}}>{{icon('bubble')}}복사 후 카톡 열기</a></div></div></dialog>
+{% if key|default('') in ['press','article'] %}
+<script>
+function followOldGuide(){
+  const guideId={% if key=='article' %}new URLSearchParams(location.search).get('id'){% else %}location.hash.match(/^#article-(\d+)$/)?.[1]{% endif %};
+  if({{faq_guides|list|tojson}}.includes(guideId))location.replace('{{root}}'+(location.protocol==='file:'?'index.html':'')+'#faq-'+guideId);
+}
+followOldGuide();
+{% if key=='press' %}addEventListener('hashchange',followOldGuide);{% endif %}
+</script>
+{% endif %}
 <script id="products-data" type="application/json">{{products|tojson}}</script>
 {% if portable %}<script type="application/octet-stream" id="movieData">{{asset('cf-1080.mp4')}}</script>{% endif %}
 <script>{% include 'shared.js' %}

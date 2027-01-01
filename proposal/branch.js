@@ -32,11 +32,12 @@ if(smooth && 'IntersectionObserver' in window){
       reveal.unobserve(target);
     }
   },{threshold:.02});
-  for(const node of $$('.process li,.services article,.caseGrid button,.destination,.regionGrid,.prepGrid,.questions,.storyGrid article,.newsEntry,.brandStory,.locationGrid article,.corpSplit,.corpCards>a,.eras details')){
+  for(const node of $$('.process li,.services article,.caseGrid article,.destination,.regionGrid,.prepGrid,.questions,.storyGrid article,.newsEntry,.brandStory,.locationGrid article,.corpSplit,.corpCards>a,.eras details')){
     if(node.getBoundingClientRect().top>innerHeight)reveal.observe(node);
   }
 }
 
+let joinType='';
 const product=at('joinProduct'),option=at('joinOption');
 function selectedProduct(){return items.find(p=>p.id===product?.value)}
 function joinChecklist(type){
@@ -117,6 +118,7 @@ if(product){
   });
   for(const button of $$('[data-type]'))button.onclick=()=>{
     const type=button.dataset.type;
+    joinType=type;
     const index=selectedProduct()?.options.findIndex(([name])=>name===type);
     if(index>=0){option.selectedIndex=index;showPrice()}
     else joinChecklist(type);
@@ -125,45 +127,24 @@ if(product){
 
 const fields=$$('[data-answer]');
 function answers(){
-  const lines=fields.filter(el=>el.value.trim()).map(el=>el.dataset.answer+' · '+el.value.trim());
-  const services=$$('.extras input:checked').map(el=>el.value);
-  if(services.length)lines.push('필요한 서비스 · '+services.join(', '));
-  return lines;
+  return fields.filter(el=>el.value.trim()).map(el=>el.dataset.answer+' · '+el.value.trim());
 }
 function refreshSummary(){
   if(at('requestSummary'))at('requestSummary').textContent=answers().join('\n')||'아직 정하지 않은 항목은 비워 두셔도 됩니다.';
 }
 function branchMessage(){
   if(branch==='networks')return '안녕하세요, 강현식 지사장님. 수도권지사 방문 상담 일정을 정하고 싶습니다.';
-  const title=$('.branchTitle h1').textContent;
-  const details=product?[$('[data-type][aria-pressed=true]').dataset.type+' 입회 준비']:answers();
-  if(branch==='press'){
-    const article=$('.newsEntry[open] h3');
-    if(article)details.push('관심 소식 · '+article.textContent);
-  }
-  return '안녕하세요, 강현식 지사장님. '+title+' 상담을 요청드립니다.'+(details.length?'\n'+details.join('\n'):'');
+  const topic=interest.selectedOptions[0].text;
+  const details=answers();
+  if(branch==='join'&&joinType)details.push('가입 유형 · '+joinType);
+  return ['안녕하세요, 강현식 지사장님. '+topic+'을 요청드립니다.',...details].join('\n');
 }
 function branchInquiry(){
   const p=selectedProduct();
   if(p)inquiry(p.id,option.selectedIndex);
-  else inquiry(branch==='sports' ? '' : 'branch');
+  else inquiry(answers().length || joinType ? 'branch' : '');
 }
 at('prepare')?.addEventListener('input',refreshSummary);
-if(branch==='concierge'){
-  function changePurpose(){
-    const active=$$('[data-purpose]').find(el=>el.dataset.purpose===at('purpose').value);
-    selectBtn('[data-purpose]',active);
-    const wanted=active?active.dataset.services.split(','):[];
-    for(const box of $$('.extras input'))box.checked=wanted.includes(box.value);
-    refreshSummary();
-  }
-  at('purpose').onchange=changePurpose;
-  for(const btn of $$('[data-purpose]'))btn.onclick=()=>{
-    at('purpose').value=btn.dataset.purpose;
-    changePurpose();
-    at('prepare').scrollIntoView();
-  };
-}
 if(branch==='korea'){
   const map=$('.regionMap');
   const pins=$$('[data-map]',map);
@@ -187,15 +168,16 @@ if(branch==='korea'){
     node.onpointerleave=()=>pair.forEach(el=>el.classList.remove('highlight'));
   }
   at('selectedRegion').onchange=e=>region(e.target.value);
+  $('.regionBody a[href="#prepare"]').onclick=()=>region($('[data-map][aria-pressed=true]',map).dataset.map);
   region(at('selectedRegion').value);
 }
 const places=$$('.destination');
 if(places.length){
   const list=at('destination');
-  for(const place of places)list.add(new Option(place.dataset.name,place.dataset.name));
-  function pickPlace(place,move=false){
+  if(list)for(const place of places)list.add(new Option(place.dataset.name,place.dataset.name));
+  function pickPlace(place,move=false,selected=move){
     const data=place.dataset;
-    list.value=data.name;
+    if(list)list.value=selected?data.name:'';
     for(const el of places)el.setAttribute('aria-current',String(el===place));
     at('placeImg').src=$('img',place).src;
     at('placeName').textContent=data.name;
@@ -215,9 +197,11 @@ if(places.length){
   for(const el of places)el.addEventListener('click',e=>{
     if(el.hash===location.hash){e.preventDefault();pickPlace(el,true)}
   });
-  list.onchange=()=>{
-    const place=places[list.selectedIndex];
-    pickPlace(place);
+  if(list)$('#placeDetail a[href="#prepare"]').onclick=()=>pickPlace(places.find(el=>el.getAttribute('aria-current')==='true'),false,true);
+  if(list)list.onchange=()=>{
+    const place=places.find(el=>el.dataset.name===list.value);
+    if(!place){history.replaceState(null,'',location.pathname+location.search);pickPlace(places[0]);return}
+    pickPlace(place,false,true);
     history.replaceState(null,'',place.hash);
   };
   addEventListener('hashchange',followHash);
@@ -226,12 +210,6 @@ if(places.length){
 }
 refreshSummary();
 
-if(branch==='lounge'){
-  for(const link of $$('[data-studio]'))link.addEventListener('click',()=>{
-    at('studioChoice').value=link.dataset.studio;
-    refreshSummary();
-  });
-}
 if(branch==='press'){
   function followArticle(){
     const post=at(location.hash.slice(1));

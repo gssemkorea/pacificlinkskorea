@@ -203,6 +203,13 @@ expand.onclick=()=>{
   if(!open)at('faq').scrollIntoView();
 };
 function hashProduct(){
+ const answer=at(location.hash.slice(1));
+ if(answer?.matches('#faqList details.extra')){
+   if(expand.getAttribute('aria-expanded')!=='true')expand.click();
+   answer.open=true;
+   answer.scrollIntoView({block:'center'});
+   return;
+ }
  if(location.hash==='#products'){
    visitProducts('0');
    return;

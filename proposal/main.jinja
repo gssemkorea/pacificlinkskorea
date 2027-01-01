@@ -29,7 +29,7 @@
 <div class="actions">{{consult()}}<a class="textlink" href="#products">멤버십 8개 상품 보기 {{icon('arrow')}}</a></div></div>
 </div></section>
 <section id="stats" aria-label="퍼시픽링스 주요 수치"><div class="wrap stats">
-<div><b><span class="stat-value"><span>1,280</span></span><small>여 개</small></b><p>국내외 제휴 골프장</p><span class="statSplit">국내 280 · 해외 1,000</span></div>
+<div><b><span class="stat-value"><span>1,300</span></span><small>여 개</small></b><p>국내외 제휴 골프장</p><span class="statSplit">국내 300 · 해외 1,000</span></div>
 <div><b><span class="stat-value"><span>99.9</span></span><small>%</small></b><p>부킹 성공률</p></div>
 <div><b>2009<small>년</small></b><p>퍼시픽링스 창립</p></div>
 </div></section>
@@ -90,8 +90,8 @@
 <div class="actions center"><button class="textlink" id="foldProducts" type="button" aria-controls="products">상품 목록 접기 {{icon('up')}}</button></div>
 </div></section>
 <section class="section" id="golf"><div class="wrap">
-{{heading('GOLF COURSES','어디에서 라운드하고 싶으세요?','국내 280여 개, 해외 50여 개국 1,000여 개 제휴 골프장을 만나보세요.')}}
-<div class="two golf">{% for img,tag,name,desc,path,go in [('korea','KOREA','국내 골프장','280여 개 · 6개 권역','/golf/korea','국내 골프장 보기'),('global','GLOBAL','해외 골프장','50여 개국 · 1,000여 개','/golf/global','해외 골프장 찾기')] %}
+{{heading('GOLF COURSES','어디에서 라운드하고 싶으세요?','국내 300여 개, 해외 50여 개국 1,000여 개 제휴 골프장을 만나보세요.')}}
+<div class="two golf">{% for img,tag,name,desc,path,go in [('korea','KOREA','국내 골프장','300여 개 · 6개 권역','/golf/korea','국내 골프장 보기'),('global','GLOBAL','해외 골프장','50여 개국 · 1,000여 개','/golf/global','해외 골프장 찾기')] %}
 <a {{dest(path)}}><img alt="" src="{{asset('golf-'+img+'-1200.webp')}}" loading="lazy"><div><small class="tag">{{tag}}</small><h3>{{name}}</h3><p>{{desc}}</p><b>{{go}}{{icon('arrow')}}</b></div></a>{% endfor %}</div>
 <form id="finder" action="{{url('/golf/global')}}" method="get">
 <h3>해외 골프장 찾기</h3>
@@ -128,13 +128,13 @@
 <div class="newsHead">
   {{heading('NEWS','수도권지사 소식')}}
   <div class="tabs" role="group" aria-label="지사 소식 선택">
-    {% for tab in ['지사 소식','공지사항','지사 행사','뉴스레터'] %}
+    {% for tab in ['지사 소식','지사 행사'] %}
     <button data-news="{{loop.index0}}" aria-pressed="{{'true' if loop.first else 'false'}}" aria-controls="newsPanel{{loop.index0}}">{{tab}}</button>
     {% endfor %}
   </div>
 </div>
 {% for anchor,caption,path,entries in news %}
-{% set panel=3 if anchor=='letters' else loop.index0 %}
+{% set panel=loop.index0 %}
 <div class="news-group" id="newsPanel{{panel}}" data-news-list="{{panel}}" {% if panel %}hidden{% endif %}>
   <div class="three news">
     {% for id,label,title,summary in entries %}
@@ -144,7 +144,7 @@
   <div class="actions"><a class="textlink" {{dest(path)}}>{{caption}} 전체 보기 {{icon('arrow')}}</a></div>
 </div>
 {% endfor %}
-<div class="news-group" id="newsPanel2" data-news-list="2" hidden><div class="three news">{% for title,desc in [('PLK 정기 라운드','수도권 회원들과 함께하는 정기 라운드'),('PLK 부부모임 골프','부부 회원을 위한 동반 라운드'),('수도권지사배 골프대회','대회 참가 자격과 일정 안내')] %}<button data-contact="event" data-event="{{title}}"><small>{{title}}</small><h3>{{desc}}</h3><span>참가 일정 상담 {{icon('arrow')}}</span></button>{% endfor %}</div>
+<div class="news-group" id="newsPanel1" data-news-list="1" hidden><div class="three news">{% for title,desc in [('PLK 정기 라운드','수도권 회원들과 함께하는 정기 라운드'),('PLK 부부모임 골프','부부 회원을 위한 동반 라운드'),('수도권지사배 골프대회','대회 참가 자격과 일정 안내')] %}<button data-contact="event" data-event="{{title}}"><small>{{title}}</small><h3>{{desc}}</h3><span>참가 일정 상담 {{icon('arrow')}}</span></button>{% endfor %}</div>
 <div class="actions"><a class="textlink" {{dest(social_urls.blog)}}>지사 블로그 {{icon('diag')}}</a></div></div>
 </div></section>
 

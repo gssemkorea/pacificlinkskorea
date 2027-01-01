@@ -35,7 +35,7 @@
 </div></section>
 <section class="section corporate corpNumbers"><div class="wrap">
   <h2>숫자로 보는 퍼시픽링스 코리아</h2>
-  <dl>{% for value,unit,label in [('2009','년','퍼시픽링스 창립'),('280','여 개','국내 제휴 골프장'),('1,000','여 개','해외 제휴 골프장'),('50','여 개국','해외 이용 국가')] %}
+  <dl>{% for value,unit,label in [('2009','년','퍼시픽링스 창립'),('300','여 개','국내 제휴 골프장'),('1,000','여 개','해외 제휴 골프장'),('50','여 개국','해외 이용 국가')] %}
     <div><dt>{{label}}</dt><dd>{{value}}<small>{{unit}}</small></dd></div>
   {% endfor %}</dl>
 </div></section>
@@ -74,7 +74,7 @@
     <div>
       <p class="tag"><span>0{{loop.index}}</span> {{en}}</p><h2>{{name}}</h2><p>{{desc}}</p>
       <ul>{% for feature in features %}<li>{{icon('check')}}{{feature}}</li>{% endfor %}</ul>
-      <a class="btn primary sm" {{dest(target)}}>{{action}}{{icon('arrow' if local(target) else 'diag')}}</a>
+      {% if target %}<a class="btn primary sm" {{dest(target)}}>{{action}}{{icon('arrow' if local(target) else 'diag')}}</a>{% endif %}
     </div>
   </article>
   {% endfor %}

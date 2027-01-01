@@ -15,10 +15,10 @@
       <p class="tag">{{page.en}}</p>
       <h1>{{page.title}}</h1>
       <p class="lead">{{page.intro}}</p>
-      {% if not corporate and key!='sports' %}
+      {% if not corporate and page.sections is not defined %}
       <div class="actions"><a class="btn {{'white' if page.photo is defined else 'primary'}}" href="#{{page.start|default(page.sections[0][0] if page.sections is defined else 'prepare')}}">{{page.action}}{{icon('down')}}</a>
       {% if key=='concierge' %}<a class="btn outline" href="#cases">이용 사례</a>
-      {% else %}{{consult('상담 신청','btn '+('ghost' if page.photo is defined else 'outline'))}}{% endif %}</div>
+      {% elif key!='major' %}{{consult('상담 신청','btn '+('ghost' if page.photo is defined else 'outline'))}}{% endif %}</div>
       {% endif %}
     </div>
   </div>
@@ -37,7 +37,7 @@
   {% else %}
   <a href="#overview"  aria-current="location">{{'서비스' if key=='concierge' else names[key]}}</a>
   {% if key=='concierge' %}<a href="#cases">이용 사례</a>{% endif %}
-  <a href="#prepare">{{'상품 선택' if key=='join' else '상담 준비'}}</a>
+  {% if key not in ['major','concierge'] %}<a href="#prepare">{{'상품 선택' if key=='join' else '상담 준비'}}</a>{% endif %}
   <a href="#answers">{{'FAQ' if key=='concierge' else '자주 묻는 질문'}}</a>
   {% endif %}
   {% if key!='sports' %}<a href="#contact">지사 상담</a>{% endif %}
@@ -63,10 +63,10 @@
 {% endfor %}
 </div></div></section>
 <section class="section tint" id="cases"><div class="wrap">
-{{heading('TRAVEL IDEAS','목적에 맞춘 이용 사례','상담을 위한 예시 일정입니다. 원하는 여행을 선택하면 아래에 필요한 항목이 표시됩니다.')}}
+{{heading('TRAVEL IDEAS','목적에 맞춘 이용 사례','여행 목적에 따라 라운드와 이동 시간을 어떻게 맞추는지 살펴보세요.')}}
 <div class="caseGrid">
-{% for label,txt,photo,services in [('가족 여행','오전에는 라운드를 즐기고 오후에는 가족과 함께 관광과 식사를 계획합니다.','major-evian-1170.webp','골프,숙박,식사·관광'),('출장 중 라운드','업무가 끝나는 시각과 복귀 항공편에 맞춰 코스와 이동 수단을 조율합니다.','life-lounge-800.webp','골프,이동'),('동반 라운드','일행의 출발지와 도착 시간을 맞추고 같은 숙소에서 코스까지 함께 이동합니다.','golf-korea-1200.webp','골프,항공,이동,숙박')] %}
-<button class="choice" data-purpose="{{label}}" data-services="{{services}}" aria-pressed="false"><img src="{{asset(photo)}}" alt="" loading="lazy"><span class="choiceText"><b>{{label}}</b><span>{{txt}}</span><strong>이 일정으로 상담 준비 {{icon('arrow')}}</strong></span></button>
+{% for label,txt,photo in [('가족 여행','오전에는 라운드를 즐기고 오후에는 가족과 함께 관광과 식사를 계획합니다.','major-evian-1170.webp'),('출장 중 라운드','업무가 끝나는 시각과 복귀 항공편에 맞춰 코스와 이동 수단을 조율합니다.','life-lounge-800.webp'),('동반 라운드','일행의 출발지와 도착 시간을 맞추고 같은 숙소에서 코스까지 함께 이동합니다.','golf-korea-1200.webp')] %}
+<article class="choice"><img src="{{asset(photo)}}" alt="" loading="lazy"><div class="choiceText"><h3>{{label}}</h3><p>{{txt}}</p></div></article>
 {% endfor %}
 </div></div></section>
 {% elif key=='korea' %}
@@ -77,7 +77,7 @@
 {% include 'regions.jinja' %}
 <div class="regionBody">
 <dl class="regionTotals">
-  <div><dt>국내 제휴 골프장</dt><dd>280<small>여 개</small></dd></div>
+  <div><dt>국내 제휴 골프장</dt><dd>300<small>여 개</small></dd></div>
   <div><dt>이용 권역</dt><dd>6<small>개</small></dd></div>
 </dl>
 <div id="regionInfo" class="regionInfo" aria-live="polite"><small>{{icon('pin')}} <span id="regionArea">{{regions[0][1]}}</span></small><h3 id="regionTitle">수도권 라운드</h3><p id="regionText">{{regions[0][2]}}</p></div>
@@ -97,7 +97,7 @@
 ("U.S. Women's Open",'미국 여자 메이저 대회를 관람하고 주변 코스를 둘러보는 일정입니다. 희망하는 연도와 관람 일수를 정해 보세요.'),
 ('The Amundi Evian Championship','에비앙에서 대회를 관람하고 호숫가에서 휴식을 즐기는 일정입니다. 동반자의 관광 계획도 함께 알려주세요.')] %}
 <section class="section" id="overview"><div class="wrap">
-{% if isTour %}{{heading('MAJOR CHAMPIONSHIPS','대회별 직관 투어','대회를 선택해 관람과 라운드 일정을 준비하세요. 여행 기간은 예시이며 개최지와 일정은 연도별로 달라집니다.')}}
+{% if isTour %}{{heading('MAJOR CHAMPIONSHIPS','대회별 직관 투어','대회별 특징과 인근 코스를 살펴보세요. 여행 기간은 예시이며 개최지와 일정은 연도별로 달라집니다.')}}
 {% else %}{{heading('SELECTED COURSES','네 곳의 해외 명문 코스','코스를 선택해 특징과 라운드 전에 확인할 사항을 살펴보세요.')}}{% endif %}
 <div class="destinationGrid">
 {% for entry in (tours if isTour else courses) %}
@@ -105,15 +105,15 @@
 {% set sub,info=(majors if isTour else features)[loop.index0] %}
 <a href="#{{code}}" class="destination" data-code="{{code}}" data-name="{{name}}" data-sub="{{sub}}" data-info="{{info}}">
 <div class="placePhoto"><img alt="" src="{{asset('major-'+code+'-1170.webp' if isTour else 'course-'+code+'-370.webp')}}">{% if isTour %}<span>{{txt}} 예시</span>{% endif %}</div>
-<div class="placeCopy"><small>{{area}}</small><h3>{{name}}</h3>{% if not isTour %}<p>{{txt}}</p>{% endif %}<strong>{{'관람 일정' if isTour else '코스 정보'}} {{icon('next')}}</strong></div></a>
+<div class="placeCopy"><small>{{area}}</small><h3>{{name}}</h3>{% if not isTour %}<p>{{txt}}</p>{% endif %}<strong>{{'관람 정보' if isTour else '코스 정보'}} {{icon('next')}}</strong></div></a>
 {% endfor %}
 </div>
 <article class="placeDetail" id="placeDetail" aria-live="polite" tabindex="-1">
-<img alt="" id="placeImg"><div><p class="tag" id="placeSub"></p><h3 id="placeName"></h3><p id="placeInfo"></p><div class="actions"><a href="#prepare" class="btn primary">선택한 {{'대회' if isTour else '코스'}} 상담 준비 {{icon('down')}}</a></div></div>
+<img alt="" id="placeImg"><div><p class="tag" id="placeSub"></p><h3 id="placeName"></h3><p id="placeInfo"></p>{% if not isTour %}<div class="actions"><a href="#prepare" class="btn primary">선택한 코스 상담 준비 {{icon('down')}}</a></div>{% endif %}</div>
 </article>
 </div></section>
 {% endif %}
-{% include 'prepare.jinja' %}
+{% if key not in ['major','concierge'] %}{% include 'prepare.jinja' %}{% endif %}
 <section class="section" id="answers"><div class="wrap">
 {{heading('FAQ','자주 묻는 질문')}}
 {{faqList(questions)}}

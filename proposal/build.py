@@ -44,7 +44,7 @@ menus=[
 ('골프장','golf',[('해외 골프장 찾기','/golf/global'),('국내 골프장','/golf/korea'),('추천 명문 코스','/golf/featured')]),
 ('골프 여행','travel',[('메이저 대회 투어','#travel'),('해외 골프 여행','https://tourlinks.co.kr/overseas/index/4250'),('국내 골프 여행','https://tourlinks.co.kr/overseas/index/4261'),('컨시어지','/concierge'),('이용 사례','/concierge/cases')]),
 ('PLK 라이프','life',[('PLK Lounge','/life/lounge'),('PLK Mall','https://plkmall.co.kr/shop/list.php?ca_id=001'),('Junior PLK CUP','/life/junior-cup'),('대회·스폰서십','/media/sponsorship'),('앱 다운로드','/app')]),
-('소식','news',[('지사 소식','/media/news'),('뉴스레터','/media/newsletter'),('공지사항','/support/notice'),('지사 갤러리','#gallery'),('소셜 채널','#channels'),('지사 블로그',social_urls['blog']),('자주 묻는 질문','#faq')]),
+('소식','news',[('지사 소식','/media/news'),('지사 갤러리','#gallery'),('소셜 채널','#channels'),('지사 블로그',social_urls['blog']),('자주 묻는 질문','#faq')]),
 ('회사소개','company',[('수도권지사장 소개','#manager'),('퍼시픽링스 코리아','#company'),('브랜드 필름','#film'),('사업 영역','/company/business'),('오시는 길','/company/networks')])]
 years=[('2009','퍼시픽링스 창립'),('2013','PGA 투어 TPC 코스와 제휴'),('2017','한국 법인 설립'),('2022','KLPGA 정규 대회 개최'),('2024','TEAM PLK 창단'),('2025','미국 AJGA와 파트너십 체결')]
 highlights=[('klpga','KLPGA 정규 투어 개최'),('team-plk','강채연 프로 후원'),('ajga','AJGA 주니어 챔피언십')]
@@ -52,13 +52,13 @@ benefits=[('flag','라운드 횟수에 맞춘 평생형','라이프 멤버십은
 lineup=[('LIFE','라이프 평생형','개인부터 법인까지','연 30회 또는 50회'),('PREMIUM','프리미엄 소멸형','이용 기간에 맞춘 선택','4인 면제형 또는 골드'),('REFUNDABLE','5년 반환형','입회금 전액 또는 보증금 반환','연 30회, 50회, 60회')]
 courses=[('tpc-scottsdale','Arizona, USA','TPC Scottsdale','스타디움 코스의 갤러리석으로 유명한 16번 홀'),('tpc-sawgrass','Florida, USA','TPC Sawgrass','17번 홀 아일랜드 그린을 만나는 코스'),('le-golf-national','Paris, France','Le Golf National','파리 근교에서 만나는 챔피언십 코스'),('yas-links','Abu Dhabi, UAE','Yas Links Abu Dhabi','해안선을 따라 펼쳐지는 링크스 코스')]
 tours=[('masters','03','미국 · 조지아','마스터스 토너먼트','6박 8일'),('the-open','09','영국 · 머지사이드','디 오픈 챔피언십','7박 9일'),('us-womens-open','08','미국 · 캘리포니아','US여자오픈','7박 9일'),('evian','10','프랑스 · 에비앙','아문디 에비앙 챔피언십','8박 10일')]
-life=[('lounge','PLK Lounge','강남과 광주에서 프라이빗 레슨, 스크린 골프와 클럽 피팅을 경험하세요.','/life/lounge'),('mall','PLK Mall','라운드에 필요한 골프용품과 웨어, PLK 굿즈를 회원 전용가로 만나세요.','https://plkmall.co.kr/shop/list.php?ca_id=001'),('junior','Junior PLK CUP','미국 주니어 무대로 이어지는 꿈나무들의 도전을 응원합니다.','/life/junior-cup')]
+life=[('lounge','PLK Lounge','프라이빗 레슨부터 스크린 연습, 클럽 피팅까지 만나보세요.','/life/lounge'),('mall','PLK Mall','라운드에 필요한 골프용품과 웨어, PLK 굿즈를 회원 전용가로 만나세요.','https://plkmall.co.kr/shop/list.php?ca_id=001'),('junior','Junior PLK CUP','미국 주니어 무대로 이어지는 꿈나무들의 도전을 응원합니다.','/life/junior-cup')]
 news=sections.NEWS
 faq=[
 ('퍼시픽링스 코리아는 어떤 회사인가요?','여러 골프장에서 함께 쓸 수 있는 골프 멤버십을 운영합니다. 라운드 예약 외에도 골프 여행, 컨시어지, 스튜디오와 쇼핑 서비스를 제공합니다. 수도권지사에서는 강현식 지사장이 상품 선택과 입회를 안내합니다.'),
 ('일반 골프장 회원권과 어떤 차이가 있나요?','퍼시픽링스 멤버십은 상품에서 정한 횟수와 조건에 맞춰 국내외 여러 제휴 코스를 예약하는 서비스입니다. 자주 가는 지역과 동반 인원, 주말 이용 빈도에 따라 상품을 선택할 수 있습니다.'),
 ('멤버십으로 어떤 혜택을 받을 수 있나요?','상품에 따라 정산 그린피 할인, 면제 또는 회원 요금이 적용됩니다. 컨시어지 상담으로 항공과 숙소를 함께 준비할 수 있고 PLK 라운지와 몰도 이용할 수 있습니다.'),
-('이용할 수 있는 골프장은 몇 곳인가요?','국내 280여 개, 해외 50여 개국 1,000여 개 제휴 골프장이 있습니다. 상품에 따라 이용 가능한 지역과 코스가 다릅니다.'),
+('이용할 수 있는 골프장은 몇 곳인가요?','국내 300여 개, 해외 50여 개국 1,000여 개 제휴 골프장이 있습니다. 상품에 따라 이용 가능한 지역과 코스가 다릅니다.'),
 ('라이프 30과 50은 어떻게 다른가요?','라이프 30은 연 30회와 추가 해외 5회, 라이프 50은 연 50회와 추가 해외 10회를 이용합니다. 기본 월 한도는 각각 3회와 5회입니다.'),
 ('5년 후에는 얼마를 돌려받나요?','5년 반환형 50회와 올그린 60회는 만기 시 입회금 전액을 반환합니다. 5년 반환형 30은 총 입회금 중 보증금 1억원을 반환합니다.'),
 ('기명과 무기명은 무엇인가요?','기명은 이용할 회원을 지정하는 방식입니다. 무기명은 정해진 이용 규정 안에서 동반자 등을 지정할 수 있는 구성입니다. 기명 회원의 동행 여부와 위임 가능 횟수는 상품마다 다릅니다.'),
@@ -68,6 +68,7 @@ faq=[
 env=Environment(loader=FileSystemLoader(str(ROOT)),undefined=StrictUndefined,autoescape=True,trim_blocks=True,lstrip_blocks=True)
 env.filters['price']=price
 env.globals['social_urls']=social_urls
+env.globals['faq_guides']=sections.FAQ_GUIDES
 gallery=json.loads(read('gallery.json'))
 albums=gallery['albums'] or gallery['examples']
 for album in albums:

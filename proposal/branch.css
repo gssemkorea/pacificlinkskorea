@@ -6,7 +6,7 @@ body[data-entry=branch] main{overflow:visible}
 .branchHero .panorama,.branchHero:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .branchHero:before{content:"";z-index:-1}
 .branchHero .wrap{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding-block:40px 58px;min-height:385px;gap:52px}
-.crumb,.branchNav .wrap,.branchNav a,.regionInfo small,.placeCopy strong,.choiceText strong{display:flex;align-items:center}
+.crumb,.branchNav .wrap,.branchNav a,.regionInfo small,.placeCopy strong{display:flex;align-items:center}
 .crumb{font-size:14px;gap:10px;color:var(--soft)}
 .crumb .ic{font-size:11px;opacity:.7}
 .crumb a:hover{text-decoration:underline}
@@ -38,7 +38,7 @@ body[data-entry=branch] main{overflow:visible}
 .process b,.services i{display:grid;place-items:center;width:51px;height:51px;border-radius:50%;font-size:18px;color:var(--blue);border:2px solid var(--blue)}
 .process li:first-child b{background:var(--blue);color:#fff}
 .process h3,.services h3{margin:20px 0 9px;font-size:20px}
-.process p,.services p,.placeCopy p,.choiceText span,.regionInfo p,#placeInfo,#requestSummary,.joinResult,.checkItems li{color:var(--soft);line-height:1.75}
+.process p,.services p,.placeCopy p,.choiceText p,.regionInfo p,#placeInfo,#requestSummary,.joinResult,.checkItems li{color:var(--soft);line-height:1.75}
 .process p{padding-right:10px}
 .services article,.choice,.destination,.prepGrid,.placeDetail{border:1px solid #cfe1ec;border-radius:var(--r);box-shadow:var(--shadow);background:white}
 .services article{padding:24px 20px}
@@ -46,16 +46,16 @@ body[data-entry=branch] main{overflow:visible}
 .caseGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .destinationGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .choice,.destination{overflow:hidden;text-align:left;transition:transform .2s,border-color .2s;display:flex;flex-direction:column;min-width:0}
-.choice:is(:hover,[aria-pressed=true]),.destination:is(:hover,[aria-current=true]){border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),0 12px 32px #00345614}
-@media(hover:hover){.choice:hover,.destination:hover{transform:translateY(-4px)}}
+.destination:is(:hover,[aria-current=true]){border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),0 12px 32px #00345614}
+@media(hover:hover){.destination:hover{transform:translateY(-4px)}}
 .placePhoto{position:relative}
 .placePhoto img,.choice img{width:100%;aspect-ratio:1.6;object-fit:cover}
 .choice img{aspect-ratio:2}
 .placePhoto span{position:absolute;left:14px;bottom:12px;background:#072b42e6;color:#fff;font-size:13px;border-radius:22px;padding:4px 12px;font-weight:700}
 .choiceText,.placeCopy{padding:21px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;flex:1}
-.choiceText b,.placeCopy h3{font-size:20px;line-height:1.35}
-.placeCopy small,.choiceText strong,.placeCopy strong{color:var(--blue);font-weight:750}
-.choiceText strong,.placeCopy strong{margin-top:auto;padding-top:10px;gap:6px;font-size:15px}
+.choiceText h3,.placeCopy h3{font-size:20px;line-height:1.35}
+.placeCopy small,.placeCopy strong{color:var(--blue);font-weight:750}
+.placeCopy strong{margin-top:auto;padding-top:10px;gap:6px;font-size:15px}
 .placeDetail{grid-template-columns:34% 1fr;align-items:center;gap:36px;margin-top:28px;padding:22px 30px 22px 22px;background:linear-gradient(120deg,#fff,var(--tint));box-shadow:none}
 .placeDetail:focus{outline:none}
 .placeDetail img{object-fit:cover;width:100%;height:100%;max-height:270px;min-height:230px;border-radius:calc(var(--r) - 6px)}
@@ -121,11 +121,6 @@ body[data-entry=branch] main{overflow:visible}
 .checkItems li:before{content:'✓';position:absolute;left:1px;top:0;color:var(--blue);font-weight:bold}
 .prepAside .textlink{margin-top:15px}
 #requestSummary{white-space:pre-line;overflow-wrap:anywhere}
-.extras{border:0;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 14px}
-.extras legend{font-weight:750;padding:0;margin-bottom:12px}
-.extras small{color:var(--soft);font-weight:500}
-.extras label{display:flex;align-items:center;min-height:40px;cursor:pointer}
-.extras input{width:21px;height:21px;min-height:0;accent-color:var(--blue);margin:0;padding:0}
 @media(prefers-reduced-motion:no-preference){
  .arrived{animation:branchEnter .52s ease-out both}
  .arrived:nth-child(2){animation-delay:.06s}.arrived:nth-child(3){animation-delay:.12s}.arrived:nth-child(4){animation-delay:.18s}
@@ -166,7 +161,7 @@ body[data-entry=branch] main{overflow:visible}
  .process li b{position:absolute;left:0;top:0;width:42px;height:42px;font-size:16px}
  .process li:not(:last-child):after{width:1px;left:20px;top:48px;bottom:6px;height:auto}
  .process h3{margin:2px 0 6px}
- .process p,.services p,.choiceText span,.placeCopy p{font-size:15px}
+ .process p,.services p,.choiceText p,.placeCopy p{font-size:15px}
  .services{grid-template-columns:1fr}
  .services article{padding:17px;display:grid;grid-template-columns:44px 1fr;gap:3px 14px;align-items:center}
  .services i{grid-row:1/3;width:44px;height:44px}
