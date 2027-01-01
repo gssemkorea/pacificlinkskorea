@@ -1,0 +1,128 @@
+{% macro maps(place,address) %}
+<div class="mapLinks">
+  {% for label,provider in [('네이버 지도','https://map.naver.com/p/search/'),('카카오맵','https://map.kakao.com/?q='),('구글 지도','https://www.google.com/maps/search/?api=1&query=')] %}
+    <a {{dest(provider+(address.split(',')[0]|urlencode))}} aria-label="{{place}} {{label}} 새 창">{{label}}{{icon('diag')}}</a>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro more(items) %}
+<div class="corpCards">
+  {% for glyph,en,name,desc,path in items %}
+  <a {{dest(path)}}><i>{{icon(glyph)}}</i><p class="tag">{{en}}</p><h3>{{name}} {{icon('arrow')}}</h3><p>{{desc}}</p></a>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% if key=='company' %}
+<section class="section corporate" id="philosophy"><div class="wrap">
+  <div class="corpSplit">
+    <img src="{{asset('company-office-800.webp')}}" alt="퍼시픽링스 코리아 사옥" width="800" height="600">
+    <div>
+      <p class="tag">PHILOSOPHY</p><h2>하나의 멤버십으로 세계를 라운드하다</h2>
+      <p>주말에는 집 가까운 골프장에서, 휴가에는 평소 꿈꾸던 해외 코스에서. 퍼시픽링스는 한 장의 회원카드로 다양한 골프장을 이용할 수 있도록 북미에서 골프장 제휴를 시작했습니다.</p>
+      <p>2017년 한국 법인을 설립한 뒤 국내 제휴 코스와 지역별 회원 서비스를 넓혀 왔습니다. 해외 라운드에 필요한 항공과 숙박, 현지 이동도 전담 컨시어지와 함께 준비할 수 있습니다.</p>
+    </div>
+  </div>
+  <div class="corpSignature"><span><img src="{{asset('logo.svg')}}" alt=""></span></div>
+  <p class="corpMotto">어디에서 누구와 라운드하든,<br>회원에게 맞는 골프 여행을 함께 설계합니다.</p>
+</div></section>
+<section class="section softBand corporate" id="vision"><div class="wrap">
+  {{heading('VISION','골프, 그 이상의 라이프','코스를 고르고 일정을 짜는 순간부터 여행을 마칠 때까지 함께합니다.')}}
+  {{more([('flag','GOLF','골프','지역과 이용 조건을 살펴보고 나에게 맞는 제휴 골프장을 찾아보세요.','/golf/korea'),
+          ('globe','TRAVEL','여행','메이저 대회를 현장에서 관람하고 인근 코스에서 라운드하는 여행을 준비하세요.','/travel'),
+          ('concierge','CONCIERGE','컨시어지','가족 여행부터 비즈니스 일정까지 항공, 숙소, 차량과 식사를 한 번에 상담하세요.','/concierge')])}}
+</div></section>
+<section class="section corporate corpNumbers"><div class="wrap">
+  <h2>숫자로 보는 퍼시픽링스 코리아</h2>
+  <dl>{% for value,unit,label in [('2009','년','퍼시픽링스 창립'),('280','여 개','국내 제휴 골프장'),('1,000','여 개','해외 제휴 골프장'),('50','여 개국','해외 이용 국가')] %}
+    <div><dt>{{label}}</dt><dd>{{value}}<small>{{unit}}</small></dd></div>
+  {% endfor %}</dl>
+</div></section>
+<section class="section softBand corporate" id="history"><div class="wrap">
+  {{heading('HISTORY','주요 연혁','북미에서 시작한 골프장 제휴가 한국과 아시아로 이어진 과정을 소개합니다.')}}
+  <div class="eras">
+    {% for period,name,events in history %}
+    <details {% if loop.first %}open{% endif %}>
+      <summary><span>{{period}}</span><strong>{{name}}</strong>{{icon('down')}}</summary>
+      <ol>{% for year,event in events %}<li><time datetime="{{year}}">{{year}}</time><p>{{event}}</p></li>{% endfor %}</ol>
+    </details>
+    {% endfor %}
+  </div>
+</div></section>
+<section class="corpDirector"><div class="wrap">
+  <div><p class="tag">SEOUL BRANCH</p><h2>수도권지사 강현식 지사장</h2>
+  <p>자주 찾는 지역과 라운드 횟수, 함께하는 분들을 알려주세요. 개인과 법인에 맞는 가입 구성과 이용 방법을 직접 안내해 드립니다.</p>
+  <div class="actions">{{consult('지사장 상담 신청')}}<a class="textlink" href="{{url('#film')}}">브랜드 필름 보기 {{icon('play')}}</a></div></div>
+  <img src="{{asset('manager.png')}}" loading="lazy" width="760" height="929" alt="멤버십 카드를 든 강현식 지사장">
+</div></section>
+<section class="section corporate"><div class="wrap">
+  {{heading('MORE','퍼시픽링스 코리아 더 알아보기')}}
+  {{more([('book','BUSINESS','사업 영역','골프와 여행, 일상에서 만나는 8개 브랜드','/company/business'),
+          ('globe','NETWORKS','국내외 네트워크','수도권지사와 전국 지사, 해외 거점 안내','/company/networks'),
+          ('flag','MEMBERSHIP','멤버십 소개','이용 기간과 라운드 횟수별 멤버십 혜택','/membership')])}}
+</div></section>
+
+{% elif key=='business' %}
+<section class="section corporate" id="business"><div class="wrap">
+  {{heading('BRAND PORTFOLIO','3개국 · 8개 브랜드','한국·일본·태국의 퍼시픽링스와 골프 여행, 라운지, 쇼핑, 커뮤니티, 미디어 브랜드입니다.')}}
+  <div class="brands">{% for id,name,txt in brands %}<div><img loading="lazy" src="{{asset('brand-'+id+'-360.webp')}}" alt=""><strong>{{name}}</strong><small>{{txt}}</small></div>{% endfor %}</div>
+</div></section>
+<section class="section softBand corporate" id="services"><div class="wrap">
+  {{heading('WHAT WE DO','골프와 함께하는 여덟 가지 사업','원하는 분야를 선택하면 해당 서비스로 바로 이동합니다.')}}
+  <nav class="serviceIndex" aria-label="사업 분야 바로가기">
+    {% for item in businesses %}<a href="#{{item[0]}}">{{item[2]}}</a>{% endfor %}
+  </nav>
+  {% for code,en,label,name,photo,desc,features,target,action in businesses %}
+  <article class="corpSplit serviceRow" id="{{code}}" tabindex="-1">
+    <img src="{{asset(photo)}}" loading="lazy" alt="">
+    <div>
+      <p class="tag"><span>0{{loop.index}}</span> {{en}}</p><h3>{{name}}</h3><p>{{desc}}</p>
+      <ul>{% for feature in features %}<li>{{icon('check')}}{{feature}}</li>{% endfor %}</ul>
+      <a class="btn primary sm" {{dest(target)}}>{{action}}{{icon('arrow' if local(target) else 'diag')}}</a>
+    </div>
+  </article>
+  {% endfor %}
+</div></section>
+
+{% elif key=='networks' %}
+<section id="networks" class="section corporate"><div class="wrap corpSplit mainOffice">
+  <img src="{{asset(office_photo)}}" alt="퍼시픽링스 코리아 사옥 간판">
+  <div>
+    <p class="tag">SEOUL</p><h2>수도권지사 오시는 길</h2>
+    <p>서울 · 수도권지사 강현식 지사장</p>
+    <dl>
+      <div><dt>주소</dt><dd>{{seoul}}</dd></div>
+      <div><dt>직통 전화</dt><dd><a href="tel:01047342000">{{icon('phone')}}010-4734-2000</a></dd></div>
+    </dl>
+    {{maps('수도권지사',seoul)}}
+  </div>
+</div></section>
+<section id="korea" class="section softBand corporate officeSection"><div class="wrap">
+  {{heading('KOREA','전국 지사','방문할 지사의 주소와 위치를 지도에서 확인하세요.')}}
+  <div class="officeGrid">
+    {% for en,place,address in offices %}
+    <article><p class="tag">{{en}}</p><h3>{{place}} 지사</h3>
+    {% if address %}
+      <p>{{address}}</p>{{maps(place+' 지사',address)}}
+    {% else %}
+      <p>울산 지역은 방문 전에 장소와 일정을 확인해 주세요.</p>
+      <button class="textlink" data-contact="" data-office="{{place}} 지사">방문 일정 상담 {{icon('arrow')}}</button>
+    {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</div></section>
+<section id="global" class="section corporate officeSection"><div class="wrap">
+  {{heading('GLOBAL','해외 거점','일본과 태국에서의 라운드와 여행을 준비하세요.')}}
+  <div class="officeGrid international">
+    {% for code,en,country,name in [('plj','JAPAN · PLJ','JP','일본'),('plt','THAILAND · PLT','TH','태국')] %}
+    <article>
+      <img src="{{asset('brand-'+code+'-360.webp')}}" loading="lazy" alt="">
+      <p class="tag">{{en}}</p><h3>퍼시픽링스 {{name}}</h3>
+      <a class="textlink" href="{{url('/golf/global')}}?country={{country}}#results">{{name}} 제휴 골프장 보기 {{icon('arrow')}}</a>
+    </article>
+    {% endfor %}
+  </div>
+</div></section>
+{% endif %}

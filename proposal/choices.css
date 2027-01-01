@@ -1,0 +1,124 @@
+/* Shared select surface. The product preview has its own combobox and listbox. */
+#top select:not([aria-hidden]){
+  --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%23005877' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --arrow-gap:14px;
+  --arrow-size:20px;
+  --reserve:calc(var(--arrow-gap) + var(--arrow-size) + 4px);
+  appearance:none;
+  background-image:var(--chevron);
+  background-repeat:no-repeat;
+  background-position:right var(--arrow-gap) center;
+  background-size:var(--arrow-size);
+  padding-inline:var(--reserve);
+  text-align:center;
+  text-align-last:center;
+  min-width:0;
+  min-height:44px;
+  cursor:pointer;
+  text-overflow:ellipsis;
+  scroll-margin-block:12px 80px;
+  touch-action:manipulation;
+}
+#top :is(.fields,#finder,.courseFields,#inquiry) select{min-height:52px;border-color:#aecbd8}
+#top .courseFields select{--arrow-gap:10px;--arrow-size:18px}
+@media(min-width:921px){
+  #top .courseFields{grid-template-columns:minmax(260px,1.25fr) minmax(142px,.8fr) 1.7fr auto auto}
+}
+@media(max-width:650px){
+  #top .courseFields label{grid-column:1/-1}
+}
+@media(min-width:1024px){
+  #top #finder{grid-template-columns:1fr minmax(230px,.95fr) 1.8fr auto}
+}
+@media(min-width:768px) and (max-width:1023px){
+  #top #finder{grid-template-columns:minmax(230px,1fr) 1.4fr auto}
+}
+#top .guideSelect select{--arrow-gap:8px;--arrow-size:16px;padding-left:8px;text-align:left;text-align-last:left}
+#top .inlineGuide .inlineSelect select{--reserve:30px}
+#top .inlineGuide .inlineSelect select:not([aria-hidden]){background-image:none}
+#top .guideSelect .ic{display:none}
+#top .inlineSelect>.ic{pointer-events:none;right:12px;font-size:17px}
+#top .miniPick select,#top .planPick select{--arrow-gap:10px;--arrow-size:18px}
+#top select:not([aria-hidden]):hover{border-color:var(--blue)}
+#top select:not([aria-hidden]):focus-visible,
+#top :is(.fields,.courseFields,#finder,#inquiry) :is(input,textarea):focus-visible{
+  outline:2px solid var(--blue);
+  outline-offset:0;
+  box-shadow:0 0 0 4px #00749818;
+}
+#top .inlineGuide select:not([aria-hidden]):is(:hover,:focus-visible){border-color:var(--metal);outline-color:var(--metal)}
+#top select:disabled{cursor:default;opacity:.65}
+#top :is(.fields,.courseFields) label{min-width:0}
+
+/* Enhance native pickers where supported, keeping native keyboard and touch handling. */
+@supports (appearance:base-select) and selector(select::picker(select)){
+  #top select:not([aria-hidden]), #top select:not([aria-hidden])::picker(select){appearance:base-select}
+  #top select:not([aria-hidden]){
+    align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;
+  }
+  #top .guideSelect select{justify-content:flex-start}
+  #top select:not([aria-hidden])::picker-icon{display:none}
+  #top select:not([aria-hidden]):open{
+    border-color:var(--blue);outline:0;box-shadow:0 0 0 3px #00749820;
+    --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 12 5-5 5 5' fill='none' stroke='%23005877' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  #top .inlineGuide .inlineSelect select:open{border-color:var(--metal);box-shadow:0 0 0 2px var(--metal)}
+  #top .inlineSelect select:open+.ic{transform:translateY(-50%) rotate(180deg)}
+  #top select:not([aria-hidden])::picker(select){
+    box-sizing:border-box;
+    min-width:anchor-size(width);
+    width:anchor-size(width);
+    max-height:min(42dvh,340px);
+    position-try-order:normal;
+    margin-block:6px;
+    padding:5px;
+    background:#fff;color:var(--navy);
+    border:1px solid #bfd7e2;border-radius:14px;
+    box-shadow:0 10px 30px #052b4126,0 2px 6px #052b410c;
+    scrollbar-width:thin;scrollbar-color:#b3cdd8 transparent;
+    overscroll-behavior:contain;
+  }
+  #top .inlineGuide select:not([aria-hidden])::picker(select){min-width:max(198px,anchor-size(width))}
+  #top select:not([aria-hidden]) option{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    padding:9px 24px;min-height:44px;line-height:1.45;
+    border-radius:9px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+    font-size:16px;font-weight:550;letter-spacing:-.025em;text-align:center;
+    background:white;color:var(--navy);
+  }
+  #top select:not([aria-hidden]) option:hover{background:#f0f7fa}
+  #top select:not([aria-hidden]) option:checked{background:#def3fa;color:#004e68;font-weight:750}
+  #top select:not([aria-hidden]) option::checkmark{position:absolute;right:10px;color:currentColor}
+  #top select:not([aria-hidden]) option:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+  @media(prefers-reduced-motion:no-preference){
+    #top select:not([aria-hidden])::picker(select){transition:opacity .15s}
+    @starting-style{ #top select:not([aria-hidden]):open::picker(select){opacity:0} }
+  }
+}
+.currentLanguage{display:inline-flex;align-items:center;gap:6px;font-weight:650;color:var(--blue)}
+#top .family a{min-height:44px;padding:9px 13px;gap:12px}
+#top .family a .ic{font-size:16px;color:var(--blue)}
+#top .family>summary .ic{font-size:16px}
+#top .family[open]>summary .ic{transform:rotate(180deg)}
+#top .menuGroup summary{padding-inline-end:8px}
+@media(prefers-reduced-motion:no-preference){
+  #top :is(.family,.menuGroup)>summary .ic:last-child,#top .inlineSelect>.ic{transition:transform .16s ease}
+}
+@media(max-width:480px){
+  #top .courseFields select{--arrow-gap:6px;--arrow-size:16px}
+  #top .planPick select{--arrow-gap:8px;--arrow-size:16px}
+}
+@container(max-width:435px){
+  #top .inlineSelect>.ic{right:8px;font-size:15px}
+  #top .inlineGuide .inlineSelect select{--reserve:23px}
+}
+@container(max-width:345px){
+  #top .inlineSelect>.ic{right:6px;font-size:14px}
+  #top .inlineGuide .inlineSelect select{--reserve:18px;letter-spacing:-.05em}
+  #top .inlineGuide [data-club="premium-expire"] .inlineSelect select{padding-left:8px;padding-right:24px}
+}
+@media(forced-colors:active){
+  #top select:not([aria-hidden]){appearance:auto;background-image:none;padding-inline:6px}
+  #top select:not([aria-hidden])::picker(select){appearance:auto}
+  #top .inlineGuide .inlineSelect>.ic{display:none}
+}

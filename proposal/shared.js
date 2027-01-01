@@ -57,7 +57,7 @@ at('copy').onclick=copyInquiry;
 at('copyChat').onclick=copyInquiry;
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');
-  $$('details.language[open],details.family[open]').forEach(el=>{if(!el.contains(e.target))el.open=false});
+  $$('details.family[open]').forEach(el=>{if(!el.contains(e.target))el.open=false});
   if(!b)return;
   const d=b.dataset;
   if(b.matches('[data-dismiss]'))b.closest('dialog').close();
@@ -67,7 +67,7 @@ document.addEventListener('click',e=>{
   }
   else if(b.closest('#menu')&&b.tagName==='A')at('menu').close();
   else if('contact'in d){
-    if(document.body.dataset.entry==='branch'&&!d.contact)branchInquiry();
+    if(document.body.dataset.entry==='branch'&&!d.contact)branchInquiry(d.office);
     else inquiry(d.contact,storedPlans.get(d.contact)??0,d.event||'');
   }
   else if(d.detail){
@@ -86,7 +86,7 @@ $$('.desktop>div').forEach(group=>{
 });
 document.addEventListener('keydown',e=>{
  if(e.key!=='Escape')return;
- $$('details.language[open],details.family[open]').forEach(el=>el.open=false);
+ $$('details.family[open]').forEach(el=>el.open=false);
  for(const group of $$('.desktop>div:is(:focus-within,:hover)'))group.classList.add('suppress');
  if(document.activeElement.closest('.desktop'))document.activeElement.blur();
 });

@@ -13,7 +13,10 @@ def load(url):
     p.evaluate("document.fonts.ready")
     assert not errors, errors
     assert '본사' not in p.content() and 'pacificlinks.korea_official' not in p.content()
+    assert not p.locator('a[hreflang], a[lang]').count()
+    assert not p.evaluate("Array.from(document.links).some(a=>/pacificlinks[.]co[.]kr[/](en|ja|zh|th)[/]/.test(a.href))")
     if not p.locator('main.productPage').count():
+        assert [s.strip() for s in p.locator('.currentLanguage').all_text_contents()]==['한국어','한국어']
         assert p.locator('a[href="https://www.instagram.com/pacificlinks_/"]').count() == (1 if url==base else 0)
         blogs=p.locator('a[href*="blog.naver.com"]')
         assert blogs.count()==(4 if url==base else 2)
@@ -82,9 +85,6 @@ def editorial(key):
         p.locator('#prepare [data-contact]').click()
         assert all(v in p.input_value('#message') for v in ['광주점','클럽 피팅','토요일 오전'])
         p.keyboard.press('Escape')
-    elif key=='company':
-        assert p.locator('#business .brands>div').count()==8
-        assert p.locator('#networks a[href^="https://map.naver"]').count()==6
     elif key=='sports':
         assert p.locator('#junior a[href="https://plkcup.com/"]').count()
         assert p.locator('#team figure').count()==2
@@ -95,6 +95,47 @@ def editorial(key):
     assert p.locator('#inquiry').is_visible()
     p.keyboard.press('Escape')
     assert not errors, errors
+    print(width,key,'OK',flush=True)
+
+def check_company(key):
+    assert p.locator('.companyNav a[aria-current=page]').evaluate('a=>a.href')==p.url
+    if key=='company':
+        assert p.locator('.corpNumbers dd').count()==4
+        assert '280' in p.inner_text('.corpNumbers')
+        assert p.locator('.eras li').count()>=14
+        p.locator('.eras summary').last.click()
+        assert p.locator('.eras ol').last.is_visible()
+        for name in ('business','networks'):
+            p.goto(base+'company/#'+name,wait_until='commit')
+            p.wait_for_url(base+paths[name])
+            assert p.inner_text('h1')==PAGES[name]['title']
+        load(base+paths[key])
+    elif key=='business':
+        assert p.locator('#business .brands>div').count()==8
+        assert p.locator('.serviceRow').count()==8
+        for link in p.locator('.serviceIndex a').all():
+            link.click()
+            assert p.evaluate('document.querySelector(":target").classList.contains("serviceRow")')
+    else:
+        assert p.locator('#korea article').count()==6
+        assert p.locator('.mapLinks a').count()==18
+        assert p.locator('.mapLinks a[target=_blank][rel~=noopener]').count()==18
+        p.click('[data-office]')
+        assert '울산 지사' in p.input_value('#message')
+        p.keyboard.press('Escape')
+        for country in ['JP','TH']:
+            p.click('.international a[href*="country='+country+'"]')
+            p.wait_for_url('**/golf/global/?country='+country+'#results')
+            assert p.get_attribute('.countryGrid button[value="'+country+'"]','aria-pressed')=='true'
+            assert p.locator('.courseGrid article').count()
+            load(base+paths[key])
+    p.locator('#contact [data-contact]').click()
+    assert p.is_visible('#inquiry[open]')
+    p.keyboard.press('Escape')
+    next_key={'company':'business','business':'networks','networks':'company'}[key]
+    p.locator('.companyNav a').nth(['company','business','networks'].index(next_key)).click()
+    p.wait_for_url(base+paths[next_key])
+    assert not errors,errors
     print(width,key,'OK',flush=True)
 
 def check_directory(key):
@@ -183,6 +224,9 @@ def check_branch(key):
         print(width,key,'OK',flush=True)
         return
     check_app()
+    if key in ('company','business','networks'):
+        check_company(key)
+        return
     if key in ('intro','catalog','global','article'):
         check_directory(key)
         return

@@ -32,7 +32,7 @@ if(smooth && 'IntersectionObserver' in window){
       reveal.unobserve(target);
     }
   },{threshold:.02});
-  for(const node of $$('.process li,.services article,.caseGrid button,.destination,.regionGrid,.prepGrid,.questions,.storyGrid article,.newsEntry,.brandStory,.locationGrid article')){
+  for(const node of $$('.process li,.services article,.caseGrid button,.destination,.regionGrid,.prepGrid,.questions,.storyGrid article,.newsEntry,.brandStory,.locationGrid article,.corpSplit,.corpCards>a,.eras details,.officeGrid article')){
     if(node.getBoundingClientRect().top>innerHeight)reveal.observe(node);
   }
 }
@@ -142,10 +142,11 @@ function branchMessage(){
   }
   return '안녕하세요, 강현식 지사장님. '+title+' 상담을 요청드립니다.'+(details.length?'\n'+details.join('\n'):'');
 }
-function branchInquiry(){
+function branchInquiry(office){
   const p=selectedProduct();
   if(p)inquiry(p.id,option.selectedIndex);
   else inquiry('branch');
+  if(office)msg.value='안녕하세요, 강현식 지사장님. '+office+' 방문 장소와 일정을 확인하고 싶습니다.';
 }
 at('prepare')?.addEventListener('input',refreshSummary);
 if(branch==='concierge'){

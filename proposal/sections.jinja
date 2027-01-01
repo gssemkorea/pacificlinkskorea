@@ -64,37 +64,6 @@
   </div>
 </div></section>
 
-{% elif key=='company' %}
-<section id="history" class="section editorial"><div class="wrap">
-  <div class="brandStory">
-    {{picture('company-office-800.webp','퍼시픽링스 코리아 사옥')}}
-    <div><p class="tag">OUR STORY</p><h2>골프를 통해 이어지는 세계</h2>
-    <p>2009년 시작한 퍼시픽링스는 2017년 한국 법인을 설립했습니다. 국내외 제휴 골프장에서의 라운드부터 골프 여행과 레슨까지 회원의 일정을 함께 준비합니다.</p>
-    <div class="actions"><a class="btn primary sm" {{dest('/membership/join')}}>입회 안내 {{icon('arrow')}}</a>
-    <a class="textlink" {{dest('/golf/korea')}}>국내 골프장 {{icon('arrow')}}</a></div></div>
-  </div>
-  <ol class="years">{% for yr,milestone in years %}<li><b>{{yr}}</b><span>{{milestone}}</span></li>{% endfor %}</ol>
-</div></section>
-<section id="business" class="section softBand editorial"><div class="wrap">
-  {{heading('OUR BRANDS','사업 영역','한국·일본·태국의 멤버십과 여행, 스튜디오, 골프 미디어를 만나보세요.')}}
-  <div class="brands">{% for id,name,txt in brands %}<div>{{picture('brand-'+id+'-360.webp')}}<strong>{{name}}</strong><small>{{txt}}</small></div>{% endfor %}</div>
-  <div class="actions center"><a class="textlink" {{dest('/life/lounge')}}>PLK 라운지 {{icon('arrow')}}</a><a class="textlink" {{dest('/travel')}}>메이저 대회 투어 {{icon('arrow')}}</a><a class="textlink" {{dest('/app')}}>앱 설치 {{icon('mobile')}}</a></div>
-</div></section>
-<section id="networks" class="section editorial"><div class="wrap">
-  {{heading('NETWORK','국내외 네트워크')}}
-  <div class="officeLead">
-    {{picture('manager.png','강현식 지사장')}}
-    <div><p class="tag">SEOUL</p><h3>수도권지사 강현식 지사장</h3><p>서울특별시 강남구 역삼로 235 위너스빌딩</p>
-    <div class="actions"><a class="btn primary sm" href="tel:01047342000">{{icon('phone')}}010-4734-2000</a>{{maplink('서울 강남구 역삼로 235')}}</div></div>
-  </div>
-  <div class="networkList">
-  {% for place,area in [('충청','대전광역시 유성구 엑스포로151번길 19, 2층'),('영남','부산광역시 해운대구 센텀1로 9, E동 206호'),('대구','대구광역시 수성구 동대구로 36, 5층'),('호남','광주광역시 광산구 흑석동 117-9'),('전북','전북특별자치도 전주시 완산구 홍산로 237, 3층'),('울산','울산 지역 방문 일정은 사전에 확인해 주세요.') ] %}
-  <div><b>{{place}} 지사</b><span>{{area}}</span>{% if not loop.last %}{{maplink(area.split(',')[0])}}{% endif %}</div>
-  {% endfor %}
-  <div><b>해외 거점</b><span>퍼시픽링스 일본 · 퍼시픽링스 태국</span><a class="textlink" {{dest('/concierge')}}>여행 상담 {{icon('arrow')}}</a></div>
-  </div>
-</div></section>
-
 {% elif key=='sports' %}
 <section id="junior" class="section editorial"><div class="wrap">
   <div class="brandStory">

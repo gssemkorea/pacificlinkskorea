@@ -8,10 +8,15 @@ PAGES = {
         intro='스윙을 점검하는 시간부터 라운드 후의 휴식까지, 강남과 광주에서 만나는 골프 스튜디오입니다.',
         sections=[('studio','시설 안내'),('locations','지점 안내'),('prepare','방문 상담')],
         action='지점 선택',start='locations',contact='가까운 라운지의 이용 방법을 안내해 드립니다'),
-    'company': dict(path='company', group='company', parent='회사소개', title='퍼시픽링스 코리아', en='PACIFICLINKS KOREA',
-        intro='하나의 멤버십으로 국내외 골프장과 여행, 일상의 골프 서비스를 연결합니다.',
-        photo='company-hero-1920.webp',sections=[('history','회사 소개'),('business','사업 영역'),('networks','네트워크')],
-        action='국내외 네트워크',start='networks',contact='수도권지사 강현식 지사장이 직접 안내합니다'),
+    'company': dict(path='company', group='company', parent='회사소개', title='퍼시픽링스 코리아', en='ABOUT US',
+        intro='2009년 북미에서 시작해 한국과 세계의 골프장을 하나의 멤버십으로 잇습니다.',
+        photo='company-hero-1920.webp',contact='수도권지사 강현식 지사장이 직접 안내합니다'),
+    'business': dict(path='company/business',group='company',parent='회사소개',title='사업 영역',en='BUSINESS',
+        intro='멤버십과 여행, 레슨과 쇼핑까지 골프와 함께하는 8개 브랜드를 만나보세요.',
+        contact='관심 있는 서비스와 멤버십을 안내합니다'),
+    'networks': dict(path='company/networks',group='company',parent='회사소개',title='국내외 네트워크',en='NETWORKS',
+        intro='서울 수도권지사와 전국 지사, 일본과 태국의 해외 거점을 소개합니다.',
+        contact='가까운 지사와 방문 일정을 안내합니다'),
     'sports': dict(path='life/sports', group='life', parent='PLK 라이프', title='대회와 스폰서십', en='GOLF & SPONSORSHIP',
         intro='주니어 선수의 첫 국제 대회부터 프로 선수의 투어 도전까지, 퍼시픽링스가 함께합니다.',
         photo='life-junior-hero-1920.webp',sections=[('junior','주니어 대회'),('team','선수 후원'),('championship','대회 기록')],
@@ -46,8 +51,7 @@ NEWS = [
 ]
 
 def routes(news):
-    links={'/company/business':'company/#business','/company/networks':'company/#networks',
-           '/life/junior-cup':'life/sports/#junior','/media/sponsorship':'life/sports/#team',
+    links={'/life/junior-cup':'life/sports/#junior','/media/sponsorship':'life/sports/#team',
            '/app':'#install'}
     for key,label,path,entries in news:
         links[path]='news/'+('#'+key if key!='press' else '')

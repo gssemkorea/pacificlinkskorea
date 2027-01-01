@@ -391,7 +391,290 @@
  .sheet .clubCard:after{display:none}
 }
 </style>
-<link rel="stylesheet" href="../proposal/style.css"><link rel="stylesheet" href="../proposal/selected-style.css"><link rel="stylesheet" href="../proposal/branch.css"></head>
+<link rel="stylesheet" href="../proposal/style.css"><link rel="stylesheet" href="../proposal/selected-style.css"><link rel="stylesheet" href="../proposal/branch.css"><style>/* Shared select surface. The product preview has its own combobox and listbox. */
+#top select:not([aria-hidden]){
+  --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%23005877' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --arrow-gap:14px;
+  --arrow-size:20px;
+  --reserve:calc(var(--arrow-gap) + var(--arrow-size) + 4px);
+  appearance:none;
+  background-image:var(--chevron);
+  background-repeat:no-repeat;
+  background-position:right var(--arrow-gap) center;
+  background-size:var(--arrow-size);
+  padding-inline:var(--reserve);
+  text-align:center;
+  text-align-last:center;
+  min-width:0;
+  min-height:44px;
+  cursor:pointer;
+  text-overflow:ellipsis;
+  scroll-margin-block:12px 80px;
+  touch-action:manipulation;
+}
+#top :is(.fields,#finder,.courseFields,#inquiry) select{min-height:52px;border-color:#aecbd8}
+#top .courseFields select{--arrow-gap:10px;--arrow-size:18px}
+@media(min-width:921px){
+  #top .courseFields{grid-template-columns:minmax(260px,1.25fr) minmax(142px,.8fr) 1.7fr auto auto}
+}
+@media(max-width:650px){
+  #top .courseFields label{grid-column:1/-1}
+}
+@media(min-width:1024px){
+  #top #finder{grid-template-columns:1fr minmax(230px,.95fr) 1.8fr auto}
+}
+@media(min-width:768px) and (max-width:1023px){
+  #top #finder{grid-template-columns:minmax(230px,1fr) 1.4fr auto}
+}
+#top .guideSelect select{--arrow-gap:8px;--arrow-size:16px;padding-left:8px;text-align:left;text-align-last:left}
+#top .inlineGuide .inlineSelect select{--reserve:30px}
+#top .inlineGuide .inlineSelect select:not([aria-hidden]){background-image:none}
+#top .guideSelect .ic{display:none}
+#top .inlineSelect>.ic{pointer-events:none;right:12px;font-size:17px}
+#top .miniPick select,#top .planPick select{--arrow-gap:10px;--arrow-size:18px}
+#top select:not([aria-hidden]):hover{border-color:var(--blue)}
+#top select:not([aria-hidden]):focus-visible,
+#top :is(.fields,.courseFields,#finder,#inquiry) :is(input,textarea):focus-visible{
+  outline:2px solid var(--blue);
+  outline-offset:0;
+  box-shadow:0 0 0 4px #00749818;
+}
+#top .inlineGuide select:not([aria-hidden]):is(:hover,:focus-visible){border-color:var(--metal);outline-color:var(--metal)}
+#top select:disabled{cursor:default;opacity:.65}
+#top :is(.fields,.courseFields) label{min-width:0}
+
+/* Enhance native pickers where supported, keeping native keyboard and touch handling. */
+@supports (appearance:base-select) and selector(select::picker(select)){
+  #top select:not([aria-hidden]), #top select:not([aria-hidden])::picker(select){appearance:base-select}
+  #top select:not([aria-hidden]){
+    align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;
+  }
+  #top .guideSelect select{justify-content:flex-start}
+  #top select:not([aria-hidden])::picker-icon{display:none}
+  #top select:not([aria-hidden]):open{
+    border-color:var(--blue);outline:0;box-shadow:0 0 0 3px #00749820;
+    --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 12 5-5 5 5' fill='none' stroke='%23005877' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  #top .inlineGuide .inlineSelect select:open{border-color:var(--metal);box-shadow:0 0 0 2px var(--metal)}
+  #top .inlineSelect select:open+.ic{transform:translateY(-50%) rotate(180deg)}
+  #top select:not([aria-hidden])::picker(select){
+    box-sizing:border-box;
+    min-width:anchor-size(width);
+    width:anchor-size(width);
+    max-height:min(42dvh,340px);
+    position-try-order:normal;
+    margin-block:6px;
+    padding:5px;
+    background:#fff;color:var(--navy);
+    border:1px solid #bfd7e2;border-radius:14px;
+    box-shadow:0 10px 30px #052b4126,0 2px 6px #052b410c;
+    scrollbar-width:thin;scrollbar-color:#b3cdd8 transparent;
+    overscroll-behavior:contain;
+  }
+  #top .inlineGuide select:not([aria-hidden])::picker(select){min-width:max(198px,anchor-size(width))}
+  #top select:not([aria-hidden]) option{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    padding:9px 24px;min-height:44px;line-height:1.45;
+    border-radius:9px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+    font-size:16px;font-weight:550;letter-spacing:-.025em;text-align:center;
+    background:white;color:var(--navy);
+  }
+  #top select:not([aria-hidden]) option:hover{background:#f0f7fa}
+  #top select:not([aria-hidden]) option:checked{background:#def3fa;color:#004e68;font-weight:750}
+  #top select:not([aria-hidden]) option::checkmark{position:absolute;right:10px;color:currentColor}
+  #top select:not([aria-hidden]) option:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+  @media(prefers-reduced-motion:no-preference){
+    #top select:not([aria-hidden])::picker(select){transition:opacity .15s}
+    @starting-style{ #top select:not([aria-hidden]):open::picker(select){opacity:0} }
+  }
+}
+.currentLanguage{display:inline-flex;align-items:center;gap:6px;font-weight:650;color:var(--blue)}
+#top .family a{min-height:44px;padding:9px 13px;gap:12px}
+#top .family a .ic{font-size:16px;color:var(--blue)}
+#top .family>summary .ic{font-size:16px}
+#top .family[open]>summary .ic{transform:rotate(180deg)}
+#top .menuGroup summary{padding-inline-end:8px}
+@media(prefers-reduced-motion:no-preference){
+  #top :is(.family,.menuGroup)>summary .ic:last-child,#top .inlineSelect>.ic{transition:transform .16s ease}
+}
+@media(max-width:480px){
+  #top .courseFields select{--arrow-gap:6px;--arrow-size:16px}
+  #top .planPick select{--arrow-gap:8px;--arrow-size:16px}
+}
+@container(max-width:435px){
+  #top .inlineSelect>.ic{right:8px;font-size:15px}
+  #top .inlineGuide .inlineSelect select{--reserve:23px}
+}
+@container(max-width:345px){
+  #top .inlineSelect>.ic{right:6px;font-size:14px}
+  #top .inlineGuide .inlineSelect select{--reserve:18px;letter-spacing:-.05em}
+  #top .inlineGuide [data-club="premium-expire"] .inlineSelect select{padding-left:8px;padding-right:24px}
+}
+@media(forced-colors:active){
+  #top select:not([aria-hidden]){appearance:auto;background-image:none;padding-inline:6px}
+  #top select:not([aria-hidden])::picker(select){appearance:auto}
+  #top .inlineGuide .inlineSelect>.ic{display:none}
+}</style>
+<style>/* Company pages use the branch shell and the same type, spacing and palette as the homepage. */
+.softHero .wrap{min-height:318px}
+.softHero:before{background:radial-gradient(circle,#59889d14 .8px,transparent 1px) top right/26px 26px,linear-gradient(165deg,#eaf7fc,#fcfdfd 70%)}
+.scenic .wrap{min-height:440px}
+.branchTitle{max-width:750px}
+.companyNav .wrap{gap:32px}
+.corporate{padding-block:clamp(72px,6.7vw,100px)}
+.corporate h2,.corpDirector h2{letter-spacing:-.04em;line-height:1.35;text-wrap:balance}
+.corporate h3{line-height:1.4;letter-spacing:-.035em}
+.corporate p:not(.tag),.corpDirector p:not(.tag){line-height:1.8;color:var(--soft);text-wrap:pretty}
+.corpSplit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4.5vw,72px);align-items:center}
+.corpSplit img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);box-shadow:var(--shadow)}
+.corpSplit .tag,.corpDirector .tag{margin-bottom:12px}
+.corpSplit p:not(.tag),.corpDirector p:not(.tag){font-size:17px;margin-top:16px}
+.corpSignature{max-width:860px;margin:64px auto 28px;display:flex;align-items:center;gap:22px}
+.corpSignature:before,.corpSignature:after{content:"";height:1px;background:#dbe8ed;flex:1}
+.corpSignature span{width:74px;overflow:hidden}
+.corpSignature img{max-width:none;width:216px}
+.corporate p.corpMotto{text-align:center;color:var(--blue);font-size:clamp(20px,1.65vw,26px);font-weight:740;line-height:1.6;letter-spacing:-.035em}
+.corpCards,.officeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.corpCards>a,.officeGrid article{background:white;padding:clamp(22px,2vw,32px);border:1px solid #dfebf1;box-shadow:var(--shadow);border-radius:var(--r)}
+.corpCards i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:#e8f6fb;color:var(--blue);margin-bottom:18px}
+.corpCards .tag,.officeGrid .tag{font-size:12px;margin:0 0 4px}
+.corpCards h3,.officeGrid h3{font-size:21px}
+.corpCards h3{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.corpCards h3 .ic{font-size:18px;color:var(--blue)}
+.corpCards h3+p,.officeGrid h3+p{margin-top:10px}
+.corpCards>a:hover{border-color:var(--blue)}
+.corpCards>a:hover h3{color:var(--blue)}
+.corpNumbers{text-align:center;padding-block:64px}
+.corpNumbers dl{display:grid;grid-template-columns:repeat(4,1fr);margin:34px 0 0}
+.corpNumbers dl>div{display:flex;flex-direction:column-reverse;gap:6px}
+.corpNumbers dl>div+div{border-left:1px solid #d6e7ef}
+.corpNumbers dt{color:var(--soft);font-weight:620}
+.corpNumbers dd{margin:0;font-size:clamp(36px,3.8vw,60px);line-height:1.35;font-weight:800;letter-spacing:-.055em;color:var(--blue)}
+.corpNumbers small{font-size:.36em;margin-left:5px;letter-spacing:-.02em}
+.eras{max-width:960px;margin:auto}
+.eras details{border-top:1px solid #cddfe6}
+.eras details:last-child{border-bottom:1px solid #cddfe6}
+.eras summary{display:grid;grid-template-columns:190px 1fr auto;align-items:center;gap:20px;cursor:pointer;padding:26px 4px;font-size:22px}
+.eras summary span,.eras time{font-weight:750;color:var(--blue);font-variant-numeric:tabular-nums}
+.eras summary span{font-size:18px}
+.eras details[open] .ic{transform:rotate(180deg)}
+.eras ol{list-style:none;margin:0 0 28px;padding:8px 32px;background:white;border-radius:var(--r)}
+.eras li{display:grid;align-items:baseline;grid-template-columns:105px 1fr;gap:12px;padding:18px 0;line-height:1.65}
+.eras li+li{border-top:1px solid #e4edf2}
+.eras time{font-size:21px}
+.corpDirector{background:radial-gradient(ellipse at 75% 70%,#b3eaf8,transparent 55%),var(--tint)}
+.corpDirector .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:7%;align-items:center}
+.corpDirector .wrap>div{padding-block:58px}
+.corpDirector img{width:min(100%,400px);height:auto;display:block;align-self:end;justify-self:center;margin-top:32px}
+.corpDirector .actions{margin-top:28px}
+.serviceIndex,.mapLinks{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.serviceIndex{justify-content:center;margin-bottom:50px}
+.serviceIndex a,.mapLinks a{display:inline-flex;align-items:center;justify-content:center;border-radius:30px;background:white;border:1px solid #c9dbe4;min-height:44px;font-weight:650;line-height:1.45;padding:9px 16px;font-size:15px}
+.serviceIndex a:hover,.mapLinks a:hover{background:var(--blue);color:white;border-color:var(--blue)}
+.serviceRow{scroll-margin-top:20px}
+.serviceRow+.serviceRow{margin-top:64px;padding-top:64px;border-top:1px solid #d4e5ec}
+.serviceRow:nth-of-type(even)>img{order:1}
+.serviceRow:focus-visible{outline:2px solid var(--blue);outline-offset:6px}
+.serviceRow h3{font-size:clamp(24px,2vw,32px)}
+.serviceRow .tag span{margin-right:7px;color:var(--soft)}
+.serviceRow ul{padding:0;list-style:none;display:grid;gap:10px;margin:20px 0 24px}
+.serviceRow li{display:flex;align-items:baseline;gap:10px;line-height:1.5}
+.serviceRow li .ic{color:var(--blue);flex:none;font-size:16px}
+#media img{object-fit:contain;padding:12%;background:#fff}
+.mainOffice img{aspect-ratio:16/9}
+.mainOffice dl{display:grid;gap:14px;margin:24px 0}
+.mainOffice dl>div{display:grid;grid-template-columns:86px 1fr;align-items:baseline;gap:12px}
+.mainOffice dt{font-weight:720}
+.mainOffice dd{margin:0;line-height:1.7;color:var(--soft)}
+.mainOffice dd a{display:inline-flex;gap:7px;align-items:center;font-size:19px;color:var(--blue);font-weight:770}
+.mapLinks{gap:7px}
+.mapLinks a{gap:4px;font-size:14px;padding:8px 12px;white-space:nowrap}
+.mapLinks .ic{font-size:13px;flex:none}
+.officeSection .head{text-align:left}
+.officeSection .head .intro{margin-left:0}
+.officeGrid article{display:flex;flex-direction:column;align-items:flex-start;padding:24px}
+.officeGrid .mapLinks{width:100%;margin-top:auto}
+.officeGrid .mapLinks a{flex:1;padding-inline:5px}
+.officeGrid h3+p{margin-bottom:20px}
+.officeGrid button{margin-top:auto;min-height:44px}
+.international{grid-template-columns:1fr 1fr}
+.international article{position:relative;padding:32px}
+.international img{position:absolute;width:30%;right:6%;top:50%;transform:translateY(-50%)}
+.international .textlink{margin-top:20px;min-height:44px}
+@media(max-width:1140px){
+ .officeGrid{grid-template-columns:1fr 1fr}
+ .corpCards{gap:14px}
+ .corpNumbers dt{font-size:15px}
+}
+@media(max-width:920px){
+ .corpSplit,.corpDirector .wrap{gap:26px}
+ .corpCards>a{padding:19px}
+ .corpCards h3{font-size:19px}
+ .corpSplit p:not(.tag){font-size:16px}
+ .serviceRow img{height:100%;max-height:380px}
+ .international img{position:static;transform:none;width:130px;margin-bottom:16px}
+ .mainOffice dl>div{grid-template-columns:74px 1fr}
+}
+@media(max-width:767px){
+ .companyNav .wrap{justify-content:space-between;gap:6px}
+ .companyNav a{font-size:clamp(13px,3.6vw,15px)}
+ .scenic .wrap{min-height:340px;padding:32px 0 48px}
+ .softHero .wrap{min-height:280px;padding:32px 0 48px}
+ .corporate{padding-block:60px}
+ .corpSplit,.corpCards,.officeGrid,.corpDirector .wrap{grid-template-columns:1fr}
+ .corpCards>a,.officeGrid article{padding:22px}
+ .corpCards i{width:42px;height:42px;margin-bottom:14px}
+ .corpSplit h2,.corpDirector h2,.corporate h2{font-size:clamp(24px,6.3vw,30px)}
+ .corpSignature{margin:38px auto 22px}
+ .corporate .corpMotto{font-size:18px}
+ .corpNumbers dl{grid-template-columns:repeat(2,1fr);row-gap:26px}
+ .corpNumbers dl>div:nth-child(odd){border:0}
+ .corpNumbers dd{font-size:clamp(31px,8.7vw,42px)}
+ .corpNumbers dt{font-size:14px}
+ .eras summary{grid-template-columns:1fr auto;gap:4px;padding-block:20px;font-size:18px}
+ .eras summary span{font-size:14px}
+ .eras summary strong{grid-row:2}
+ .eras summary .ic{grid-row:1/3;grid-column:2}
+ .eras ol{padding:4px 16px}
+ .eras li{grid-template-columns:50px 1fr;font-size:15px}
+ .eras time{font-size:17px}
+ .corpDirector .wrap{gap:0}
+ .corpDirector .wrap>div{padding:52px 0 0;text-align:center}
+ .corpDirector .actions{justify-content:center;gap:18px}
+ .corpDirector img{width:min(84%,290px);margin-top:24px}
+ .corpDirector p:not(.tag){font-size:16px}
+ .serviceIndex{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:36px}
+ .serviceIndex a{font-size:14px;padding:7px}
+ .serviceRow:nth-of-type(even)>img{order:0}
+ .serviceRow img{aspect-ratio:1.65;height:auto}
+ .serviceRow+.serviceRow{margin-top:40px;padding-top:40px}
+ .serviceRow li{font-size:15px}
+ .mainOffice .mapLinks{display:grid;grid-template-columns:repeat(3,1fr)}
+ .mapLinks a{padding-inline:5px;font-size:13px}
+ .officeGrid{gap:16px}
+ .international img{margin-bottom:12px}
+}
+@media(max-width:375px){
+ .officeGrid article{padding:18px 14px}
+ .mapLinks{gap:4px}
+ .officeGrid .mapLinks a{font-size:12px;padding-inline:2px;gap:2px}
+ .officeGrid .mapLinks .ic{font-size:11px}
+ .mainOffice dl>div{grid-template-columns:1fr;gap:4px}
+}</style>
+<script>
+function followOldSection(){
+  const section=location.hash.slice(1);
+  if(section==='business'||section==='networks'){
+    const target=new URL(section+'/',location.href);
+    if(location.protocol==='file:')target.pathname+='index.html';
+    target.search=location.search;
+    location.replace(target);
+  }
+}
+followOldSection();
+addEventListener('hashchange',followOldSection);
+</script>
+</head>
 <body id="top" data-entry="branch" data-page="company">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="ic-diag" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol><symbol id="ic-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol><symbol id="ic-up" viewBox="0 0 24 24"><path d="M5 14l7-7 7 7"/></symbol><symbol id="ic-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol><symbol id="ic-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol><symbol id="ic-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol><symbol id="ic-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol><symbol id="ic-phone" viewBox="0 0 24 24"><path d="M6 3H3C1 14 10 23 21 21v-5l-5-2-2 2c-3-2-4-3-6-6l2-2-2-5z"/></symbol><symbol id="ic-globe" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 4-6 16 0 20 6-4 6-16 0-20"/></symbol><symbol id="ic-mobile" viewBox="0 0 24 24"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2"/></symbol><symbol id="ic-concierge" viewBox="0 0 24 24"><path d="M2 16h20M4 16a8 8 0 0 1 16 0M4 20h16M12 8V4m-2 0h4"/></symbol><symbol id="ic-flag" viewBox="0 0 24 24"><path d="M8 19V3l10 4-10 4M6 16C0 17 1 21 10 21s10-4 2-5"/></symbol><symbol id="ic-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol><symbol id="ic-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="ic-audio" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></symbol><symbol id="ic-search" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6"/></symbol><symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M7 3h10v6c0 8-10 8-10 0zM7 5H3c0 6 2 7 5 7m9-7h4c0 6-2 7-5 7m-4 3v6m-4 0h8"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h11"/></symbol><symbol id="ic-bubble" viewBox="0 0 24 24"><path d="M4 16q-3-2-3-6C1-1 23-1 23 10c0 6-6 9-13 8l-6 4 2-5z"/></symbol><symbol id="ic-insta" viewBox="0 0 24 24"><path d="M8 2h8q6 0 6 6v8q0 6-6 6H8q-6 0-6-6V8q0-6 6-6M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17.5 6.5h.1"/></symbol><symbol id="ic-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="ic-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 6C8 3 6 3 2 4v15c4-1 6-1 10 2 4-3 6-3 10-2V4c-4-1-6-1-10 2v15"/></symbol><symbol id="ic-wallet" viewBox="0 0 24 24"><path d="M19 8V4a1 1 0 0 0-1.3-1L5.2 5.3C3.6 5.6 3 6.4 3 8v10a2.5 2.5 0 0 0 2.5 2.5h14A1.5 1.5 0 0 0 21 19v-2.5M3.2 7.5H19A2 2 0 0 1 21 9.5v2"/><path d="M21.5 11.5h-4a2.5 2.5 0 0 0 0 5h4zM18 14h.2"/></symbol>
 <symbol id="ic-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="5.5" rx="6.5" ry="2.8"/><path d="M2.5 5.5V15c0 1.6 2.6 3 6.5 3M2.5 10c0 1.7 2.7 3 6.5 3M15.5 5.5v3"/><circle cx="16.5" cy="15.8" r="5.5"/><path d="m13.7 14 1.4 3.6 1.4-3.6 1.4 3.6 1.4-3.6" stroke-width="1.3"/></symbol>
@@ -409,7 +692,7 @@
 
 <a class="skip" href="#main">본문 바로가기</a>
 <div class="notice" id="notice"><div class="wrap"><button data-detail="lotus-valley"><b>NOTICE</b><span>로터스 밸리 5년 멤버십 · 그린피와 숙박, 조식 혜택</span><svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button><button class="sq" id="closeNotice" aria-label="상단 알림 닫기"><svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg></button></div></div>
-<div class="utility"><div class="wrap"><a href="../#faq">고객센터</a><a href="#install" data-open="install" aria-haspopup="dialog">앱 다운로드</a><details class="language"><summary><svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg> 한국어 <svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary><div><a href="https://www.pacificlinks.co.kr/en/" target="_blank" rel="noopener" lang="en">English<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/ja/" target="_blank" rel="noopener" lang="ja">日本語<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/zh/" target="_blank" rel="noopener" lang="zh">简体中文<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinks.co.kr/th/" target="_blank" rel="noopener" lang="th">ไทย<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></details></div></div>
+<div class="utility"><div class="wrap"><a href="../#faq">고객센터</a><a href="#install" data-open="install" aria-haspopup="dialog">앱 다운로드</a><span class="currentLanguage"><svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg> 한국어</span></div></div>
 <header id="header"><div class="wrap nav">
 <a class="logo" href="../" aria-label="퍼시픽링스 수도권지사 홈"><img src="../proposal/media/logo.svg" alt="PACIFICLINKS KOREA"><span>수도권지사</span></a>
 <nav aria-label="주요 메뉴" class="desktop">
@@ -451,7 +734,7 @@
   <div><a href="../company/" data-group-key="company">회사소개</a>
     <div class="dropdown"><div class="wrap">
       <strong>회사소개</strong>
-      <div class="menuLinks"><a href="../#manager">수도권지사장 소개</a><a href="../company/">퍼시픽링스 코리아</a><a href="../#film">브랜드 필름</a><a href="../company/#business">사업 영역</a><a href="../company/#networks">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
+      <div class="menuLinks"><a href="../#manager">수도권지사장 소개</a><a href="../company/">퍼시픽링스 코리아</a><a href="../#film">브랜드 필름</a><a href="../company/business/">사업 영역</a><a href="../company/networks/">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
       <a class="menuSpot" href="../company/"><img src="../proposal/media/company-office-800.webp" loading="lazy" alt=""><span><small>ABOUT US</small>퍼시픽링스 코리아</span></a>
     </div></div>
   </div>
@@ -493,7 +776,7 @@
   <div class="menuGroup">
     <details name="submenus">
       <summary>회사소개<svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary>
-      <div class="mini-nav"><a href="../#manager">수도권지사장 소개</a><a href="../company/">퍼시픽링스 코리아</a><a href="../#film">브랜드 필름</a><a href="../company/#business">사업 영역</a><a href="../company/#networks">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
+      <div class="mini-nav"><a href="../#manager">수도권지사장 소개</a><a href="../company/">퍼시픽링스 코리아</a><a href="../#film">브랜드 필름</a><a href="../company/business/">사업 영역</a><a href="../company/networks/">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
     </details>
   </div>
 </nav>
@@ -503,55 +786,85 @@
   <a class="btn outline" href="https://pf.kakao.com/_xbHxkQs/chat" target="_blank" rel="noopener">카카오톡 상담 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a>
 </div>
 <div class="menuUtility"><a href="../#faq">고객센터</a><a href="#install" data-open="install" aria-haspopup="dialog">앱 다운로드</a><button data-open="alerts">알림 보기</button></div>
-<div class="menuUtility" aria-label="언어 선택"><b>한국어</b><a href="https://www.pacificlinks.co.kr/en/" target="_blank" rel="noopener" lang="en">English</a><a href="https://www.pacificlinks.co.kr/ja/" target="_blank" rel="noopener" lang="ja">日本語</a><a href="https://www.pacificlinks.co.kr/zh/" target="_blank" rel="noopener" lang="zh">简体中文</a><a href="https://www.pacificlinks.co.kr/th/" target="_blank" rel="noopener" lang="th">ไทย</a></div></div></dialog>
+<div class="menuUtility"><span class="currentLanguage"><svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg> 한국어</span></div></div></dialog>
 <main id="main">
 <section class="branchHero scenic">
 <img class="panorama" fetchpriority="high" src="../proposal/media/company-hero-1920.webp" alt="">  <div class="wrap">
     <nav class="crumb" aria-label="현재 위치"><a href="../">홈</a><svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg><a href="../#company">회사소개</a><svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg><strong>퍼시픽링스 코리아</strong></nav>
     <div class="branchTitle">
-      <p class="tag">PACIFICLINKS KOREA</p>
+      <p class="tag">ABOUT US</p>
       <h1>퍼시픽링스 코리아</h1>
-      <p class="lead">하나의 멤버십으로 국내외 골프장과 여행, 일상의 골프 서비스를 연결합니다.</p>
-      <div class="actions"><a class="btn white" href="#networks">국내외 네트워크<svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></a>
-<button type="button" class="btn ghost" data-contact="">상담 신청<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button></div>
+      <p class="lead">2009년 북미에서 시작해 한국과 세계의 골프장을 하나의 멤버십으로 잇습니다.</p>
     </div>
   </div>
 </section>
-<nav class="branchNav" aria-label="페이지 내 이동"><div class="wrap">
-<a href="#history">회사 소개</a><a href="#business">사업 영역</a><a href="#networks">네트워크</a>  <a href="#contact">지사 상담</a>
+<nav class="branchNav companyNav" aria-label="회사소개 메뉴"><div class="wrap">
+    <a href="../company/" aria-current="page">퍼시픽링스 코리아</a>
+    <a href="../company/business/">사업 영역</a>
+    <a href="../company/networks/">국내외 네트워크</a>
 </div></nav>
 
-<section id="history" class="section editorial"><div class="wrap">
-  <div class="brandStory">
-    <img src="../proposal/media/company-office-800.webp" alt="퍼시픽링스 코리아 사옥" loading="lazy" decoding="async">
-    <div><p class="tag">OUR STORY</p><h2>골프를 통해 이어지는 세계</h2>
-    <p>2009년 시작한 퍼시픽링스는 2017년 한국 법인을 설립했습니다. 국내외 제휴 골프장에서의 라운드부터 골프 여행과 레슨까지 회원의 일정을 함께 준비합니다.</p>
-    <div class="actions"><a class="btn primary sm" href="../membership/join/">입회 안내 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a>
-    <a class="textlink" href="../golf/korea/">국내 골프장 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div></div>
+
+<section class="section corporate" id="philosophy"><div class="wrap">
+  <div class="corpSplit">
+    <img src="../proposal/media/company-office-800.webp" alt="퍼시픽링스 코리아 사옥" width="800" height="600">
+    <div>
+      <p class="tag">PHILOSOPHY</p><h2>하나의 멤버십으로 세계를 라운드하다</h2>
+      <p>주말에는 집 가까운 골프장에서, 휴가에는 평소 꿈꾸던 해외 코스에서. 퍼시픽링스는 한 장의 회원카드로 다양한 골프장을 이용할 수 있도록 북미에서 골프장 제휴를 시작했습니다.</p>
+      <p>2017년 한국 법인을 설립한 뒤 국내 제휴 코스와 지역별 회원 서비스를 넓혀 왔습니다. 해외 라운드에 필요한 항공과 숙박, 현지 이동도 전담 컨시어지와 함께 준비할 수 있습니다.</p>
+    </div>
   </div>
-  <ol class="years"><li><b>2009</b><span>퍼시픽링스 창립</span></li><li><b>2013</b><span>PGA 투어 TPC 코스와 제휴</span></li><li><b>2017</b><span>한국 법인 설립</span></li><li><b>2022</b><span>KLPGA 정규 대회 개최</span></li><li><b>2024</b><span>TEAM PLK 창단</span></li><li><b>2025</b><span>미국 AJGA와 파트너십 체결</span></li></ol>
+  <div class="corpSignature"><span><img src="../proposal/media/logo.svg" alt=""></span></div>
+  <p class="corpMotto">어디에서 누구와 라운드하든,<br>회원에게 맞는 골프 여행을 함께 설계합니다.</p>
 </div></section>
-<section id="business" class="section softBand editorial"><div class="wrap">
-  <div class="head"><p class="tag">OUR BRANDS</p><h2>사업 영역</h2><p class="intro">한국·일본·태국의 멤버십과 여행, 스튜디오, 골프 미디어를 만나보세요.</p></div>
-  <div class="brands"><div><img src="../proposal/media/brand-plk-360.webp" alt="" loading="lazy" decoding="async"><strong>퍼시픽링스 코리아</strong><small>한국 멤버십</small></div><div><img src="../proposal/media/brand-plj-360.webp" alt="" loading="lazy" decoding="async"><strong>퍼시픽링스 재팬</strong><small>일본 멤버십</small></div><div><img src="../proposal/media/brand-plt-360.webp" alt="" loading="lazy" decoding="async"><strong>퍼시픽링스 타일랜드</strong><small>태국 멤버십</small></div><div><img src="../proposal/media/brand-tourlinks-360.webp" alt="" loading="lazy" decoding="async"><strong>투어링스</strong><small>골프 여행</small></div><div><img src="../proposal/media/brand-mall-360.webp" alt="" loading="lazy" decoding="async"><strong>PLK Mall</strong><small>회원 전용 쇼핑</small></div><div><img src="../proposal/media/brand-lounge-360.webp" alt="" loading="lazy" decoding="async"><strong>PLK Lounge</strong><small>골프 스튜디오</small></div><div><img src="../proposal/media/brand-wgl-360.webp" alt="" loading="lazy" decoding="async"><strong>WGL</strong><small>영골퍼 커뮤니티</small></div><div><img src="../proposal/media/brand-gmk-360.webp" alt="" loading="lazy" decoding="async"><strong>골프매거진코리아</strong><small>골프 미디어</small></div></div>
-  <div class="actions center"><a class="textlink" href="../life/lounge/">PLK 라운지 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><a class="textlink" href="../travel/major/">메이저 대회 투어 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a><a class="textlink" href="#install" data-open="install" aria-haspopup="dialog">앱 설치 <svg class="ic" aria-hidden="true"><use href="#ic-mobile"></use></svg></a></div>
+<section class="section softBand corporate" id="vision"><div class="wrap">
+  <div class="head"><p class="tag">VISION</p><h2>골프, 그 이상의 라이프</h2><p class="intro">코스를 고르고 일정을 짜는 순간부터 여행을 마칠 때까지 함께합니다.</p></div>
+  <div class="corpCards">
+  <a href="../golf/korea/"><i><svg class="ic" aria-hidden="true"><use href="#ic-flag"></use></svg></i><p class="tag">GOLF</p><h3>골프 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></h3><p>지역과 이용 조건을 살펴보고 나에게 맞는 제휴 골프장을 찾아보세요.</p></a>
+  <a href="../travel/major/"><i><svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg></i><p class="tag">TRAVEL</p><h3>여행 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></h3><p>메이저 대회를 현장에서 관람하고 인근 코스에서 라운드하는 여행을 준비하세요.</p></a>
+  <a href="../concierge/"><i><svg class="ic" aria-hidden="true"><use href="#ic-concierge"></use></svg></i><p class="tag">CONCIERGE</p><h3>컨시어지 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></h3><p>가족 여행부터 비즈니스 일정까지 항공, 숙소, 차량과 식사를 한 번에 상담하세요.</p></a>
+</div>
+
 </div></section>
-<section id="networks" class="section editorial"><div class="wrap">
-  <div class="head"><p class="tag">NETWORK</p><h2>국내외 네트워크</h2></div>
-  <div class="officeLead">
-    <img src="../proposal/media/manager.png" alt="강현식 지사장" loading="lazy" decoding="async">
-    <div><p class="tag">SEOUL</p><h3>수도권지사 강현식 지사장</h3><p>서울특별시 강남구 역삼로 235 위너스빌딩</p>
-    <div class="actions"><a class="btn primary sm" href="tel:01047342000"><svg class="ic" aria-hidden="true"><use href="#ic-phone"></use></svg>010-4734-2000</a><a class="textlink" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%97%AD%EC%82%BC%EB%A1%9C%20235" target="_blank" rel="noopener">지도 보기 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></div>
+<section class="section corporate corpNumbers"><div class="wrap">
+  <h2>숫자로 보는 퍼시픽링스 코리아</h2>
+  <dl>    <div><dt>퍼시픽링스 창립</dt><dd>2009<small>년</small></dd></div>
+    <div><dt>국내 제휴 골프장</dt><dd>280<small>여 개</small></dd></div>
+    <div><dt>해외 제휴 골프장</dt><dd>1,000<small>여 개</small></dd></div>
+    <div><dt>해외 이용 국가</dt><dd>50<small>여 개국</small></dd></div>
+</dl>
+</div></section>
+<section class="section softBand corporate" id="history"><div class="wrap">
+  <div class="head"><p class="tag">HISTORY</p><h2>주요 연혁</h2><p class="intro">북미에서 시작한 골프장 제휴가 한국과 아시아로 이어진 과정을 소개합니다.</p></div>
+  <div class="eras">
+    <details open>
+      <summary><span>2022 — 2026</span><strong>골프 문화와 선수 육성</strong><svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary>
+      <ol><li><time datetime="2026">2026</time><p>배우 이병헌과 함께 멤버십 브랜드 캠페인 진행</p></li><li><time datetime="2025">2025</time><p>미국주니어골프협회(AJGA)와 공식 파트너십 체결, 골프매거진코리아 인수</p></li><li><time datetime="2024">2024</time><p>국내 회원 1만 명 돌파, TEAM PLK 창단과 태국 지사 설립</p></li><li><time datetime="2023">2023</time><p>PLK 라운지 강남점 개점, 주니어·아마추어 대회 개최</p></li><li><time datetime="2022">2022</time><p>KLPGA 정규투어 개최, 메이저 골프 대회 직관 투어 운영</p></li></ol>
+    </details>
+    <details >
+      <summary><span>2017 — 2021</span><strong>한국 법인과 전국 지사</strong><svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary>
+      <ol><li><time datetime="2021">2021</time><p>국내 회원 3,000명 돌파, 골프아카데미와 아마추어 챔피언십 출범</p></li><li><time datetime="2020">2020</time><p>전 세계 제휴 코스 1,000개 돌파</p></li><li><time datetime="2019">2019</time><p>광주 지사 개설, 한·중 아마추어 대회 개최</p></li><li><time datetime="2018">2018</time><p>부산 지사와 청담동 VIP 라운지 개설</p></li><li><time datetime="2017">2017</time><p>한국 법인 설립과 국내 멤버십 출시</p></li></ol>
+    </details>
+    <details >
+      <summary><span>2009 — 2016</span><strong>북미에서 시작한 제휴 네트워크</strong><svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary>
+      <ol><li><time datetime="2016">2016</time><p>대만 법인 설립, 캐나다 베어마운틴 챔피언십 개최</p></li><li><time datetime="2015">2015</time><p>세계 제휴 코스 400개 도달</p></li><li><time datetime="2013">2013</time><p>PGA 투어 TPC 코스 30개와 제휴</p></li><li><time datetime="2012">2012</time><p>중국 법인 설립과 하와이 챔피언십 개최</p></li><li><time datetime="2009">2009</time><p>북미에서 퍼시픽링스 창립</p></li></ol>
+    </details>
   </div>
-  <div class="networkList">
-  <div><b>충청 지사</b><span>대전광역시 유성구 엑스포로151번길 19, 2층</span><a class="textlink" href="https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%9C%A0%EC%84%B1%EA%B5%AC%20%EC%97%91%EC%8A%A4%ED%8F%AC%EB%A1%9C151%EB%B2%88%EA%B8%B8%2019" target="_blank" rel="noopener">지도 보기 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
-  <div><b>영남 지사</b><span>부산광역시 해운대구 센텀1로 9, E동 206호</span><a class="textlink" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%EC%84%BC%ED%85%801%EB%A1%9C%209" target="_blank" rel="noopener">지도 보기 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
-  <div><b>대구 지사</b><span>대구광역시 수성구 동대구로 36, 5층</span><a class="textlink" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%84%B1%EA%B5%AC%20%EB%8F%99%EB%8C%80%EA%B5%AC%EB%A1%9C%2036" target="_blank" rel="noopener">지도 보기 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
-  <div><b>호남 지사</b><span>광주광역시 광산구 흑석동 117-9</span><a class="textlink" href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EA%B4%91%EC%82%B0%EA%B5%AC%20%ED%9D%91%EC%84%9D%EB%8F%99%20117-9" target="_blank" rel="noopener">지도 보기 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
-  <div><b>전북 지사</b><span>전북특별자치도 전주시 완산구 홍산로 237, 3층</span><a class="textlink" href="https://map.naver.com/p/search/%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%A0%84%EC%A3%BC%EC%8B%9C%20%EC%99%84%EC%82%B0%EA%B5%AC%20%ED%99%8D%EC%82%B0%EB%A1%9C%20237" target="_blank" rel="noopener">지도 보기 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
-  <div><b>울산 지사</b><span>울산 지역 방문 일정은 사전에 확인해 주세요.</span></div>
-  <div><b>해외 거점</b><span>퍼시픽링스 일본 · 퍼시픽링스 태국</span><a class="textlink" href="../concierge/">여행 상담 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div>
-  </div>
+</div></section>
+<section class="corpDirector"><div class="wrap">
+  <div><p class="tag">SEOUL BRANCH</p><h2>수도권지사 강현식 지사장</h2>
+  <p>자주 찾는 지역과 라운드 횟수, 함께하는 분들을 알려주세요. 개인과 법인에 맞는 가입 구성과 이용 방법을 직접 안내해 드립니다.</p>
+  <div class="actions"><button type="button" class="btn primary" data-contact="">지사장 상담 신청<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button><a class="textlink" href="../#film">브랜드 필름 보기 <svg class="ic" aria-hidden="true"><use href="#ic-play"></use></svg></a></div></div>
+  <img src="../proposal/media/manager.png" loading="lazy" width="760" height="929" alt="멤버십 카드를 든 강현식 지사장">
+</div></section>
+<section class="section corporate"><div class="wrap">
+  <div class="head"><p class="tag">MORE</p><h2>퍼시픽링스 코리아 더 알아보기</h2></div>
+  <div class="corpCards">
+  <a href="../company/business/"><i><svg class="ic" aria-hidden="true"><use href="#ic-book"></use></svg></i><p class="tag">BUSINESS</p><h3>사업 영역 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></h3><p>골프와 여행, 일상에서 만나는 8개 브랜드</p></a>
+  <a href="../company/networks/"><i><svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg></i><p class="tag">NETWORKS</p><h3>국내외 네트워크 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></h3><p>수도권지사와 전국 지사, 해외 거점 안내</p></a>
+  <a href="../membership/"><i><svg class="ic" aria-hidden="true"><use href="#ic-flag"></use></svg></i><p class="tag">MEMBERSHIP</p><h3>멤버십 소개 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></h3><p>이용 기간과 라운드 횟수별 멤버십 혜택</p></a>
+</div>
+
 </div></section>
 
 <section id="contact" class="section contact"><div class="wrap">
@@ -598,7 +911,7 @@
       <div><a href="../#news">소식</a>
 <a href="../news/">지사 소식</a><a href="../news/#letters">뉴스레터</a><a href="../news/#notices">공지사항</a><a href="../#gallery">지사 갤러리</a><a href="../#channels">소셜 채널</a><a href="../#faq">자주 묻는 질문</a>      </div>
       <div><a href="../#company">회사소개</a>
-<a href="../#manager">수도권지사장 소개</a><a href="../company/">퍼시픽링스 코리아</a><a href="../#film">브랜드 필름</a><a href="../company/#business">사업 영역</a><a href="../company/#networks">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용</a>      </div>
+<a href="../#manager">수도권지사장 소개</a><a href="../company/">퍼시픽링스 코리아</a><a href="../#film">브랜드 필름</a><a href="../company/business/">사업 영역</a><a href="../company/networks/">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용</a>      </div>
 </nav>
   </details>
   <div class="business">
@@ -761,7 +1074,7 @@ at('copy').onclick=copyInquiry;
 at('copyChat').onclick=copyInquiry;
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');
-  $$('details.language[open],details.family[open]').forEach(el=>{if(!el.contains(e.target))el.open=false});
+  $$('details.family[open]').forEach(el=>{if(!el.contains(e.target))el.open=false});
   if(!b)return;
   const d=b.dataset;
   if(b.matches('[data-dismiss]'))b.closest('dialog').close();
@@ -771,7 +1084,7 @@ document.addEventListener('click',e=>{
   }
   else if(b.closest('#menu')&&b.tagName==='A')at('menu').close();
   else if('contact'in d){
-    if(document.body.dataset.entry==='branch'&&!d.contact)branchInquiry();
+    if(document.body.dataset.entry==='branch'&&!d.contact)branchInquiry(d.office);
     else inquiry(d.contact,storedPlans.get(d.contact)??0,d.event||'');
   }
   else if(d.detail){
@@ -790,7 +1103,7 @@ $$('.desktop>div').forEach(group=>{
 });
 document.addEventListener('keydown',e=>{
  if(e.key!=='Escape')return;
- $$('details.language[open],details.family[open]').forEach(el=>el.open=false);
+ $$('details.family[open]').forEach(el=>el.open=false);
  for(const group of $$('.desktop>div:is(:focus-within,:hover)'))group.classList.add('suppress');
  if(document.activeElement.closest('.desktop'))document.activeElement.blur();
 });
@@ -1157,7 +1470,7 @@ if(smooth && 'IntersectionObserver' in window){
       reveal.unobserve(target);
     }
   },{threshold:.02});
-  for(const node of $$('.process li,.services article,.caseGrid button,.destination,.regionGrid,.prepGrid,.questions,.storyGrid article,.newsEntry,.brandStory,.locationGrid article')){
+  for(const node of $$('.process li,.services article,.caseGrid button,.destination,.regionGrid,.prepGrid,.questions,.storyGrid article,.newsEntry,.brandStory,.locationGrid article,.corpSplit,.corpCards>a,.eras details,.officeGrid article')){
     if(node.getBoundingClientRect().top>innerHeight)reveal.observe(node);
   }
 }
@@ -1267,10 +1580,11 @@ function branchMessage(){
   }
   return '안녕하세요, 강현식 지사장님. '+title+' 상담을 요청드립니다.'+(details.length?'\n'+details.join('\n'):'');
 }
-function branchInquiry(){
+function branchInquiry(office){
   const p=selectedProduct();
   if(p)inquiry(p.id,option.selectedIndex);
   else inquiry('branch');
+  if(office)msg.value='안녕하세요, 강현식 지사장님. '+office+' 방문 장소와 일정을 확인하고 싶습니다.';
 }
 at('prepare')?.addEventListener('input',refreshSummary);
 if(branch==='concierge'){

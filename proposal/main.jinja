@@ -39,7 +39,7 @@
 <ol class="years">{% for yr,milestone in years %}<li><b>{{yr}}</b><span>{{milestone}}</span></li>{% endfor %}</ol>
 <h3 class="center">3개국 · 8개 브랜드</h3>
 <div class="brands">{% for id,name,txt in brands %}<div><img loading="lazy" alt="" src="{{asset('brand-'+id+'-360.webp')}}"><strong>{{name}}</strong><small>{{txt}}</small></div>{% endfor %}</div>
-<div class="actions center"><a class="textlink" {{dest('/company')}}>회사 소개 보기 {{icon('arrow')}}</a></div>
+<div class="actions center">{% for title,path in [('회사 소개','/company'),('사업 영역','/company/business'),('국내외 네트워크','/company/networks')] %}<a class="textlink" {{dest(path)}}>{{title}} {{icon('arrow')}}</a>{% endfor %}</div>
 </div></section>
 
 <section id="film" class="section"><div class="wrap">

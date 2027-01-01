@@ -1,6 +1,7 @@
 """Local detail pages. Route aliases match the existing navigation data."""
 import json
 import sections
+import company_data
 
 PAGES = {
     **sections.PAGES,
@@ -82,6 +83,7 @@ def render(home,data):
     for key,page in PAGES.items():
         root='../'*len(page['path'].split('/'))
         context=dict(data,**navigation(home,root))
+        context.update(company_data.CONTENT.get(key,{}))
         if key=='global':
             context['directory']=json.loads(home.read('courses.json'))
         context.update(page=page,key=key,root=root,portable=False,questions=FAQ.get(key,[]),icons=home.read('icons.svg').replace('</defs>',home.read('leaflet/symbols.svg')+'</defs>'),

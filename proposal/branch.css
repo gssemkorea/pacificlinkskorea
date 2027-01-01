@@ -220,7 +220,7 @@ body[data-entry=branch] main{overflow:visible}
 .editorial p:not(.tag){color:var(--soft);font-size:17px;line-height:1.8;margin-top:10px}
 .editorial .tag{margin-bottom:9px}
 .editorial .actions{margin-top:24px}
-.storyGrid,.locationGrid,.teamGrid,.brandStory,.officeLead{display:grid;gap:24px}
+.storyGrid,.locationGrid,.teamGrid,.brandStory{display:grid;gap:24px}
 .storyGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .storyGrid article,.locationGrid article{border-radius:var(--r);overflow:hidden;border:1px solid #d6e5ee;background:white;box-shadow:var(--shadow)}
 .storyGrid img{width:100%;aspect-ratio:1.64;object-fit:cover}
@@ -232,12 +232,6 @@ body[data-entry=branch] main{overflow:visible}
 .brandStory{grid-template-columns:1.08fr 1fr;align-items:center;gap:clamp(32px,5vw,80px)}
 .brandStory>img{width:100%;aspect-ratio:1.55;object-fit:cover;border-radius:var(--r);box-shadow:var(--shadow)}
 .brandStory h2{font-size:clamp(29px,2.5vw,40px)}
-#history .years{margin-bottom:0}
-.officeLead{background:var(--tint);border-radius:var(--r);grid-template-columns:170px 1fr;align-items:center;gap:40px;padding:32px 40px}
-.officeLead img{background:white;border-radius:50%;width:170px;height:170px;object-fit:cover;object-position:50% 10%}
-.networkList{margin-top:28px}
-.networkList>div{display:grid;grid-template-columns:160px 1fr auto;align-items:center;gap:18px;padding:19px 12px;border-bottom:1px solid var(--line)}
-.networkList span{color:var(--soft)}
 .teamGrid{grid-template-columns:1fr 2fr}
 .teamGrid figure{margin:0;display:flex;flex-direction:column;background:white;overflow:hidden;border-radius:var(--r);box-shadow:var(--shadow)}
 .teamGrid img{width:100%;height:clamp(285px,29vw,420px);object-fit:cover;object-position:50% 20%}
@@ -265,14 +259,10 @@ body[data-entry=branch] main{overflow:visible}
  .editorial{padding-block:46px}
  .editorial .head{margin-bottom:24px}
  .editorial p:not(.tag){font-size:16px;line-height:1.7}
- .storyGrid,.locationGrid,.teamGrid,.brandStory,.officeLead{grid-template-columns:1fr;gap:20px}
+ .storyGrid,.locationGrid,.teamGrid,.brandStory{grid-template-columns:1fr;gap:20px}
  .storyGrid img{aspect-ratio:1.9}
  .teamGrid figure:first-child img{height:auto;aspect-ratio:1.15;object-position:50% 5%}
  .teamGrid figure:last-child img{height:auto}
- .officeLead{padding:24px;gap:18px}
- .officeLead img{width:100px;height:100px}
- .networkList>div{grid-template-columns:1fr auto;gap:6px;padding:16px 0}
- .networkList span{grid-row:2;grid-column:1/-1}
  .newsEntry summary{display:grid;grid-template-columns:1fr auto;gap:8px 14px;padding:20px 0}
  .newsMeta{display:flex;align-items:center;gap:14px}
  .newsEntry summary h3{font-size:18px;grid-column:1}

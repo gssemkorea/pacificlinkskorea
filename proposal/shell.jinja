@@ -18,6 +18,25 @@
 </style>
 {% endif %}
 {% if key|default('') in ['intro','catalog','global','article'] %}<style>{% include 'directory.css' %}</style>{% endif %}
+<style>{% include 'choices.css' %}</style>
+{% if page is defined and page.group|default('')=='company' %}
+<style>{% include 'company.css' %}</style>
+{% if key=='company' %}
+<script>
+function followOldSection(){
+  const section=location.hash.slice(1);
+  if(section==='business'||section==='networks'){
+    const target=new URL(section+'/',location.href);
+    if(location.protocol==='file:')target.pathname+='index.html';
+    target.search=location.search;
+    location.replace(target);
+  }
+}
+followOldSection();
+addEventListener('hashchange',followOldSection);
+</script>
+{% endif %}
+{% endif %}
 </head>
 {% set card_photos={'life-30':'bg-tee.jpg','life-50':'bg-iron.jpg','premium-expire':'bg-dusk.jpg','premium-gold':'bg-warm.jpg','refund-5':'bg-hole.jpg','refund-30':'bg-driver.jpg','lotus-valley':'golf-global-1200.webp','wgl-699':'bg-macro.jpg'} %}
 {% macro icon(key) %}<svg class="ic" aria-hidden="true"><use href="#ic-{{key}}"></use></svg>{% endmacro %}
@@ -37,7 +56,7 @@
 {% endmacro %}
 {% macro consult(label='지사장 상담 신청',cls='btn primary',pid='') %}<button type="button" class="{{cls}}" data-contact="{{pid}}">{{label}}{{icon('arrow')}}</button>{% endmacro %}
 {% macro close() %}<button class="sq" data-dismiss aria-label="닫기">{{icon('close')}}</button>{% endmacro %}
-{% macro langs() %}<details class="language"><summary>{{icon('globe')}} 한국어 {{icon('down')}}</summary><div>{% for code,l in [('en','English'),('ja','日本語'),('zh','简体中文'),('th','ไทย')] %}<a {{dest('/'+code+'/')}} lang="{{code}}">{{l}}{{icon('diag')}}</a>{% endfor %}</div></details>{% endmacro %}
+{% macro korean() %}<span class="currentLanguage">{{icon('globe')}} 한국어</span>{% endmacro %}
 <body id="top">
 {{icons|safe}}
 {% if key|default('')=='product' %}
@@ -45,7 +64,7 @@
 {% else %}
 <a class="skip" href="#main">본문 바로가기</a>
 <div class="notice" id="notice"><div class="wrap"><button data-detail="lotus-valley"><b>NOTICE</b><span>로터스 밸리 5년 멤버십 · 그린피와 숙박, 조식 혜택</span>{{icon('arrow')}}</button><button class="sq" id="closeNotice" aria-label="상단 알림 닫기">{{icon('close')}}</button></div></div>
-<div class="utility"><div class="wrap"><a href="{{url('#faq')}}">고객센터</a><a {{dest('/app')}}>앱 다운로드</a>{{langs()}}</div></div>
+<div class="utility"><div class="wrap"><a href="{{url('#faq')}}">고객센터</a><a {{dest('/app')}}>앱 다운로드</a>{{korean()}}</div></div>
 <header id="header"><div class="wrap nav">
 <a class="logo" href="{{root|default('') or '#top'}}" aria-label="퍼시픽링스 수도권지사 홈"><img src="{{asset('logo.svg')}}" alt="PACIFICLINKS KOREA"><span>수도권지사</span></a>
 <nav aria-label="주요 메뉴" class="desktop">
@@ -87,7 +106,7 @@
   <a class="btn outline" {{dest('https://pf.kakao.com/_xbHxkQs/chat')}}>카카오톡 상담 {{icon('diag')}}</a>
 </div>
 <div class="menuUtility"><a href="{{url('#faq')}}">고객센터</a><a {{dest('/app')}}>앱 다운로드</a><button data-open="alerts">알림 보기</button></div>
-<div class="menuUtility" aria-label="언어 선택"><b>한국어</b>{% for code,l in [('en','English'),('ja','日本語'),('zh','简体中文'),('th','ไทย')] %}<a {{dest('/'+code+'/')}} lang="{{code}}">{{l}}</a>{% endfor %}</div></div></dialog>
+<div class="menuUtility">{{korean()}}</div></div></dialog>
 <main id="main">
 {% block content %}{% endblock %}
 <section id="contact" class="section contact"><div class="wrap">
