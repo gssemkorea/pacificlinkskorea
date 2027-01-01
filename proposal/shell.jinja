@@ -47,9 +47,7 @@ addEventListener('hashchange',followOldSection);
   {% for question,answer in entries %}
   <details name="faq" {% if preview and loop.index>4 %}class="extra" hidden{% endif %}>
     <summary>{{question}}{{icon('down')}}</summary>
-    <div><p>{{answer}}</p>
-    {% if preview %}<button type="button" class="listen textlink">{{icon('audio')}}<span>답변 듣기</span></button>{% endif %}
-    </div>
+    <div><p>{{answer}}</p></div>
   </details>
   {% endfor %}
 </div>
@@ -130,17 +128,8 @@ addEventListener('hashchange',followOldSection);
 </div></section>
 </main>
 <footer><div class="wrap">
-  <div class="footlogo">
-    <a href="{{root|default('') or '#top'}}"><img src="{{asset('logo-white.svg')}}" alt="퍼시픽링스 코리아"></a>
-    <div class="footcontact">
-      {% for glyph,label,number in [('flag','골프장 예약','1522-9980'),('globe','골프 여행','1522-1621')] %}
-      <a href="tel:{{number|replace('-','')}}">{{icon(glyph)}}<span>{{label}}</span><b>{{number}}</b></a>
-      {% endfor %}
-    </div>
-    <details class="family"><summary>패밀리 사이트 {{icon('up')}}</summary>
-      <div>{% for name,link in family %}<a {{dest(link)}}>{{name}} {{icon('diag')}}</a>{% endfor %}</div>
-    </details>
-  </div>
+  <div class="footDirectory">
+  <a class="footlogo" href="{{root|default('') or '#top'}}"><img src="{{asset('logo-white.svg')}}" alt="퍼시픽링스 코리아 홈"></a>
   <details class="siteMap" open>
     <summary>전체 메뉴 {{icon('down')}}</summary>
     <nav class="footnav" aria-label="하단 메뉴">{% for name,key,sub in menus %}
@@ -149,6 +138,7 @@ addEventListener('hashchange',followOldSection);
       </div>
     {% endfor %}</nav>
   </details>
+  </div>
   <div class="business">
     <div class="legal">
       <div><a {{dest('/privacy')}}><strong>개인정보처리방침</strong></a><a {{dest('/membership/rule')}}>이용관리규정</a></div>
@@ -182,7 +172,7 @@ addEventListener('hashchange',followOldSection);
 {% for pid,label,t in [('lotus-valley','로터스 밸리','태국에서 즐기는 골프와 5년간의 리조트 혜택'),('life-50','라이프 50','법인 프로모션과 개인·1+1 구성 알아보기'),('refund-30','5년 반환형 30','전국·영남권·호남권별 입회금 확인하기')] %}<button class="alertitem" data-detail="{{pid}}"><b>{{label}}</b><span>{{t}}</span>{{icon('next')}}</button>{% endfor %}</div></dialog>
 <dialog id="inquiry" aria-labelledby="it"><div class="dialog-head"><b id="it">지사장 상담 및 자료 요청</b>{{close()}}</div><div class="dialog-inner">
 <div class="adviser"><img src="{{asset('manager.png')}}" alt=""><div><small>퍼시픽링스 코리아 수도권지사</small><h3>강현식 지사장</h3><a class="textlink" href="tel:01047342000">010-4734-2000</a></div></div>
-<label>관심 상품<select id="interest"><option value="">상품 선택 상담</option>{% if page is defined and key!='product' %}<option value="branch">{{page.title}} 상담</option>{% endif %}{% for p in products %}<option value="{{p.id}}">{{p.name}}</option>{% endfor %}<option value="corp">법인 상담</option><option value="golf">수도권 골프장</option><option value="event">지사 행사</option></select></label>
+<label>관심 상품<select id="interest"><option value="">상품 선택 상담</option>{% if page is defined and key not in ['product','sports'] %}<option value="branch">{{'수도권지사 방문' if key=='networks' else page.title}} 상담</option>{% endif %}{% for p in products %}<option value="{{p.id}}">{{p.name}}</option>{% endfor %}<option value="corp">법인 상담</option><option value="golf">수도권 골프장</option><option value="event">지사 행사</option></select></label>
 <label id="pickLabel">가입 구성<select id="pick"></select></label>
 <label>상담 내용<textarea rows="3" id="message"></textarea></label>
 <button class="textlink" id="copy">{{icon('copy')}}내용 복사</button><span class="copyStatus" role="status"></span>

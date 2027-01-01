@@ -14,7 +14,7 @@
 #manager:before{background:radial-gradient(var(--fade) 1px,transparent 1px) 0 0/26px 26px}
 .person:before{background:radial-gradient(ellipse 50% 48% at 50% 54%,var(--fade),transparent 100%)}
 .notice b,.contact .tag,.firstCopy .tag{color:var(--ice)}
-.contact h2+p,footer,.footnav a,.footcontact{color:var(--tint)}
+.contact h2+p,footer,.footnav a{color:var(--tint)}
 .primary,.firstCopy .primary{background:var(--blue);box-shadow:0 9px 22px color-mix(in srgb,var(--blue) 20%, transparent)}
 .primary:hover,.firstCopy .primary:hover{background:var(--deep);box-shadow:0 10px 25px color-mix(in srgb,var(--deep) 22%,transparent)}
 .outline,.sideCompare{border-color:var(--dim)}

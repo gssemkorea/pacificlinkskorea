@@ -45,9 +45,8 @@ menus=[
 ('골프 여행','travel',[('메이저 대회 투어','#travel'),('해외 골프 여행','https://tourlinks.co.kr/overseas/index/4250'),('국내 골프 여행','https://tourlinks.co.kr/overseas/index/4261'),('컨시어지','/concierge'),('이용 사례','/concierge/cases')]),
 ('PLK 라이프','life',[('PLK Lounge','/life/lounge'),('PLK Mall','https://plkmall.co.kr/shop/list.php?ca_id=001'),('Junior PLK CUP','/life/junior-cup'),('대회·스폰서십','/media/sponsorship'),('앱 다운로드','/app')]),
 ('소식','news',[('지사 소식','/media/news'),('뉴스레터','/media/newsletter'),('공지사항','/support/notice'),('지사 갤러리','#gallery'),('소셜 채널','#channels'),('지사 블로그',social_urls['blog']),('자주 묻는 질문','#faq')]),
-('회사소개','company',[('수도권지사장 소개','#manager'),('퍼시픽링스 코리아','#company'),('브랜드 필름','#film'),('사업 영역','/company/business'),('국내외 네트워크','/company/networks'),('인재 채용','/recruiting')])]
+('회사소개','company',[('수도권지사장 소개','#manager'),('퍼시픽링스 코리아','#company'),('브랜드 필름','#film'),('사업 영역','/company/business'),('오시는 길','/company/networks')])]
 years=[('2009','퍼시픽링스 창립'),('2013','PGA 투어 TPC 코스와 제휴'),('2017','한국 법인 설립'),('2022','KLPGA 정규 대회 개최'),('2024','TEAM PLK 창단'),('2025','미국 AJGA와 파트너십 체결')]
-brands=[('plk','퍼시픽링스 코리아','한국 멤버십'),('plj','퍼시픽링스 재팬','일본 멤버십'),('plt','퍼시픽링스 타일랜드','태국 멤버십'),('tourlinks','투어링스','골프 여행'),('mall','PLK Mall','회원 전용 쇼핑'),('lounge','PLK Lounge','골프 스튜디오'),('wgl','WGL','영골퍼 커뮤니티'),('gmk','골프매거진코리아','골프 미디어')]
 highlights=[('klpga','KLPGA 정규 투어 개최'),('team-plk','강채연 프로 후원'),('ajga','AJGA 주니어 챔피언십')]
 benefits=[('flag','라운드 횟수에 맞춘 평생형','라이프 멤버십은 연 30회와 50회 중 선택할 수 있고, 해외 이용 횟수가 추가됩니다.'),('globe','한 장으로 국내외 코스 이용','가까운 주말 라운드부터 해외 골프 여행까지, 상품별 제휴 코스에서 이용하세요.'),('concierge','전담 컨시어지','라운드 일정에 맞춰 이동과 숙박, 레스토랑 예약까지 한 번에 상담할 수 있습니다.'),('mobile','회원 전용 앱','원하는 날짜에 직접 예약하고 남은 이용 횟수를 확인하세요.')]
 lineup=[('LIFE','라이프 평생형','개인부터 법인까지','연 30회 또는 50회'),('PREMIUM','프리미엄 소멸형','이용 기간에 맞춘 선택','4인 면제형 또는 골드'),('REFUNDABLE','5년 반환형','입회금 전액 또는 보증금 반환','연 30회, 50회, 60회')]
@@ -66,7 +65,6 @@ faq=[
 ('법인 접대에 맞는 상품은 어떻게 고르나요?','임직원이나 거래처 이용이 잦다면 법인 라이프 30·50, 프리미엄 소멸형, 5년 반환형 30의 월 이용 횟수와 위임 조건을 비교해 보세요.'),
 ('해외 라운드는 어떻게 준비하나요?','해외 골프장 검색에서 국가와 코스를 선택한 뒤 일정을 확인하세요. 항공과 호텔 예약까지 필요할 때는 컨시어지 서비스를 함께 이용할 수 있습니다.'),
 ('입회와 자료 요청은 어디서 하나요?','관심 상품을 선택한 뒤 상담 버튼을 누르세요. 강현식 지사장에게 전화하거나 카카오톡으로 안내서와 가입 조건을 요청할 수 있습니다.')]
-family=[('퍼시픽링스 코리아',hq),('투어링스','https://tourlinks.co.kr/'),('PLK Mall','https://plkmall.co.kr/shop/list.php?ca_id=001'),('PLK Lounge','https://www.plklounge.com/'),('골프매거진코리아','https://golfmagazinekorea.com/'),('퍼시픽링스 태국','https://www.pacificlinksthailand.com/')]
 env=Environment(loader=FileSystemLoader(str(ROOT)),undefined=StrictUndefined,autoescape=True,trim_blocks=True,lstrip_blocks=True)
 env.filters['price']=price
 env.globals['social_urls']=social_urls
@@ -82,7 +80,7 @@ for album in albums:
 env.globals.update(albums=albums, gallery_sample=not gallery['albums'],local=lambda path:path.startswith('#'))
 def build():
     template=env.get_template('main.jinja')
-    data={k:v for k,v in globals().items() if k in 'hq products categories counts menus years brands highlights benefits lineup courses tours life news faq family url src'.split()}
+    data={k:v for k,v in globals().items() if k in 'hq products categories counts menus years highlights benefits lineup courses tours life news faq url src'.split()}
     data.update(countries=json.loads(read('countries.json')),style=read('style.css'),js=read('site.js'),icons=read('icons.svg'))
     for portable in (False,True):
         output=OUTPUT/'PLK-Seoul-HQ.html' if portable else ROOT/'index.html'

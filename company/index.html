@@ -489,13 +489,9 @@
   }
 }
 .currentLanguage{display:inline-flex;align-items:center;gap:6px;font-weight:650;color:var(--blue)}
-#top .family a{min-height:44px;padding:9px 13px;gap:12px}
-#top .family a .ic{font-size:16px;color:var(--blue)}
-#top .family>summary .ic{font-size:16px}
-#top .family[open]>summary .ic{transform:rotate(180deg)}
 #top .menuGroup summary{padding-inline-end:8px}
 @media(prefers-reduced-motion:no-preference){
-  #top :is(.family,.menuGroup)>summary .ic:last-child,#top .inlineSelect>.ic{transition:transform .16s ease}
+  #top .menuGroup>summary .ic:last-child,#top .inlineSelect>.ic{transition:transform .16s ease}
 }
 @media(max-width:480px){
   #top .courseFields select{--arrow-gap:6px;--arrow-size:16px}
@@ -534,14 +530,14 @@
 .corpSignature span{width:74px;overflow:hidden}
 .corpSignature img{max-width:none;width:216px}
 .corporate p.corpMotto{text-align:center;color:var(--blue);font-size:clamp(20px,1.65vw,26px);font-weight:740;line-height:1.6;letter-spacing:-.035em}
-.corpCards,.officeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.corpCards>a,.officeGrid article{background:white;padding:clamp(22px,2vw,32px);border:1px solid #dfebf1;box-shadow:var(--shadow);border-radius:var(--r)}
+.corpCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.corpCards>a{background:white;padding:clamp(22px,2vw,32px);border:1px solid #dfebf1;box-shadow:var(--shadow);border-radius:var(--r)}
 .corpCards i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:#e8f6fb;color:var(--blue);margin-bottom:18px}
-.corpCards .tag,.officeGrid .tag{font-size:12px;margin:0 0 4px}
-.corpCards h3,.officeGrid h3{font-size:21px}
+.corpCards .tag{font-size:12px;margin:0 0 4px}
+.corpCards h3{font-size:21px}
 .corpCards h3{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .corpCards h3 .ic{font-size:18px;color:var(--blue)}
-.corpCards h3+p,.officeGrid h3+p{margin-top:10px}
+.corpCards h3+p{margin-top:10px}
 .corpCards>a:hover{border-color:var(--blue)}
 .corpCards>a:hover h3{color:var(--blue)}
 .corpNumbers{text-align:center;padding-block:64px}
@@ -575,7 +571,7 @@
 .serviceRow+.serviceRow{margin-top:64px;padding-top:64px;border-top:1px solid #d4e5ec}
 .serviceRow:nth-of-type(even)>img{order:1}
 .serviceRow:focus-visible{outline:2px solid var(--blue);outline-offset:6px}
-.serviceRow h3{font-size:clamp(24px,2vw,32px)}
+.serviceRow h2{font-size:clamp(24px,2vw,32px)}
 .serviceRow .tag span{margin-right:7px;color:var(--soft)}
 .serviceRow ul{padding:0;list-style:none;display:grid;gap:10px;margin:20px 0 24px}
 .serviceRow li{display:flex;align-items:baseline;gap:10px;line-height:1.5}
@@ -590,19 +586,7 @@
 .mapLinks{gap:7px}
 .mapLinks a{gap:4px;font-size:14px;padding:8px 12px;white-space:nowrap}
 .mapLinks .ic{font-size:13px;flex:none}
-.officeSection .head{text-align:left}
-.officeSection .head .intro{margin-left:0}
-.officeGrid article{display:flex;flex-direction:column;align-items:flex-start;padding:24px}
-.officeGrid .mapLinks{width:100%;margin-top:auto}
-.officeGrid .mapLinks a{flex:1;padding-inline:5px}
-.officeGrid h3+p{margin-bottom:20px}
-.officeGrid button{margin-top:auto;min-height:44px}
-.international{grid-template-columns:1fr 1fr}
-.international article{position:relative;padding:32px}
-.international img{position:absolute;width:30%;right:6%;top:50%;transform:translateY(-50%)}
-.international .textlink{margin-top:20px;min-height:44px}
 @media(max-width:1140px){
- .officeGrid{grid-template-columns:1fr 1fr}
  .corpCards{gap:14px}
  .corpNumbers dt{font-size:15px}
 }
@@ -612,7 +596,6 @@
  .corpCards h3{font-size:19px}
  .corpSplit p:not(.tag){font-size:16px}
  .serviceRow img{height:100%;max-height:380px}
- .international img{position:static;transform:none;width:130px;margin-bottom:16px}
  .mainOffice dl>div{grid-template-columns:74px 1fr}
 }
 @media(max-width:767px){
@@ -621,8 +604,8 @@
  .scenic .wrap{min-height:340px;padding:32px 0 48px}
  .softHero .wrap{min-height:280px;padding:32px 0 48px}
  .corporate{padding-block:60px}
- .corpSplit,.corpCards,.officeGrid,.corpDirector .wrap{grid-template-columns:1fr}
- .corpCards>a,.officeGrid article{padding:22px}
+ .corpSplit,.corpCards,.corpDirector .wrap{grid-template-columns:1fr}
+ .corpCards>a{padding:22px}
  .corpCards i{width:42px;height:42px;margin-bottom:14px}
  .corpSplit h2,.corpDirector h2,.corporate h2{font-size:clamp(24px,6.3vw,30px)}
  .corpSignature{margin:38px auto 22px}
@@ -651,14 +634,9 @@
  .serviceRow li{font-size:15px}
  .mainOffice .mapLinks{display:grid;grid-template-columns:repeat(3,1fr)}
  .mapLinks a{padding-inline:5px;font-size:13px}
- .officeGrid{gap:16px}
- .international img{margin-bottom:12px}
 }
 @media(max-width:375px){
- .officeGrid article{padding:18px 14px}
  .mapLinks{gap:4px}
- .officeGrid .mapLinks a{font-size:12px;padding-inline:2px;gap:2px}
- .officeGrid .mapLinks .ic{font-size:11px}
  .mainOffice dl>div{grid-template-columns:1fr;gap:4px}
 }</style>
 <script>
@@ -734,7 +712,7 @@ addEventListener('hashchange',followOldSection);
   <div><a href="../company/" data-group-key="company">회사소개</a>
     <div class="dropdown"><div class="wrap">
       <strong>회사소개</strong>
-      <div class="menuLinks"><a href="../#manager">수도권지사장 소개</a><a href="../company/">퍼시픽링스 코리아</a><a href="../#film">브랜드 필름</a><a href="../company/business/">사업 영역</a><a href="../company/networks/">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
+      <div class="menuLinks"><a href="../#manager">수도권지사장 소개</a><a href="../company/">퍼시픽링스 코리아</a><a href="../#film">브랜드 필름</a><a href="../company/business/">사업 영역</a><a href="../company/networks/">오시는 길</a></div>
       <a class="menuSpot" href="../company/"><img src="../proposal/media/company-office-800.webp" loading="lazy" alt=""><span><small>ABOUT US</small>퍼시픽링스 코리아</span></a>
     </div></div>
   </div>
@@ -776,7 +754,7 @@ addEventListener('hashchange',followOldSection);
   <div class="menuGroup">
     <details name="submenus">
       <summary>회사소개<svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary>
-      <div class="mini-nav"><a href="../#manager">수도권지사장 소개</a><a href="../company/">퍼시픽링스 코리아</a><a href="../#film">브랜드 필름</a><a href="../company/business/">사업 영역</a><a href="../company/networks/">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
+      <div class="mini-nav"><a href="../#manager">수도권지사장 소개</a><a href="../company/">퍼시픽링스 코리아</a><a href="../#film">브랜드 필름</a><a href="../company/business/">사업 영역</a><a href="../company/networks/">오시는 길</a></div>
     </details>
   </div>
 </nav>
@@ -801,7 +779,7 @@ addEventListener('hashchange',followOldSection);
 <nav class="branchNav companyNav" aria-label="회사소개 메뉴"><div class="wrap">
     <a href="../company/" aria-current="page">퍼시픽링스 코리아</a>
     <a href="../company/business/">사업 영역</a>
-    <a href="../company/networks/">국내외 네트워크</a>
+    <a href="../company/networks/">오시는 길</a>
 </div></nav>
 
 
@@ -839,11 +817,11 @@ addEventListener('hashchange',followOldSection);
   <div class="eras">
     <details open>
       <summary><span>2022 — 2026</span><strong>골프 문화와 선수 육성</strong><svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary>
-      <ol><li><time datetime="2026">2026</time><p>배우 이병헌과 함께 멤버십 브랜드 캠페인 진행</p></li><li><time datetime="2025">2025</time><p>미국주니어골프협회(AJGA)와 공식 파트너십 체결, 골프매거진코리아 인수</p></li><li><time datetime="2024">2024</time><p>국내 회원 1만 명 돌파, TEAM PLK 창단과 태국 지사 설립</p></li><li><time datetime="2023">2023</time><p>PLK 라운지 강남점 개점, 주니어·아마추어 대회 개최</p></li><li><time datetime="2022">2022</time><p>KLPGA 정규투어 개최, 메이저 골프 대회 직관 투어 운영</p></li></ol>
+      <ol><li><time datetime="2026">2026</time><p>배우 이병헌과 함께 멤버십 브랜드 캠페인 진행</p></li><li><time datetime="2025">2025</time><p>미국주니어골프협회(AJGA)와 공식 파트너십 체결, 골프매거진코리아 인수</p></li><li><time datetime="2024">2024</time><p>국내 회원 1만 명 돌파, TEAM PLK 창단</p></li><li><time datetime="2023">2023</time><p>PLK 라운지 강남점 개점, 주니어·아마추어 대회 개최</p></li><li><time datetime="2022">2022</time><p>KLPGA 정규투어 개최, 메이저 골프 대회 직관 투어 운영</p></li></ol>
     </details>
     <details >
-      <summary><span>2017 — 2021</span><strong>한국 법인과 전국 지사</strong><svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary>
-      <ol><li><time datetime="2021">2021</time><p>국내 회원 3,000명 돌파, 골프아카데미와 아마추어 챔피언십 출범</p></li><li><time datetime="2020">2020</time><p>전 세계 제휴 코스 1,000개 돌파</p></li><li><time datetime="2019">2019</time><p>광주 지사 개설, 한·중 아마추어 대회 개최</p></li><li><time datetime="2018">2018</time><p>부산 지사와 청담동 VIP 라운지 개설</p></li><li><time datetime="2017">2017</time><p>한국 법인 설립과 국내 멤버십 출시</p></li></ol>
+      <summary><span>2017 — 2021</span><strong>한국 법인 설립과 회원 서비스</strong><svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary>
+      <ol><li><time datetime="2021">2021</time><p>국내 회원 3,000명 돌파, 골프아카데미와 아마추어 챔피언십 출범</p></li><li><time datetime="2020">2020</time><p>전 세계 제휴 코스 1,000개 돌파</p></li><li><time datetime="2019">2019</time><p>한·중 아마추어 대회 개최</p></li><li><time datetime="2018">2018</time><p>청담동 VIP 라운지 개설</p></li><li><time datetime="2017">2017</time><p>한국 법인 설립과 국내 멤버십 출시</p></li></ol>
     </details>
     <details >
       <summary><span>2009 — 2016</span><strong>북미에서 시작한 제휴 네트워크</strong><svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary>
@@ -860,8 +838,8 @@ addEventListener('hashchange',followOldSection);
 <section class="section corporate"><div class="wrap">
   <div class="head"><p class="tag">MORE</p><h2>퍼시픽링스 코리아 더 알아보기</h2></div>
   <div class="corpCards">
-  <a href="../company/business/"><i><svg class="ic" aria-hidden="true"><use href="#ic-book"></use></svg></i><p class="tag">BUSINESS</p><h3>사업 영역 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></h3><p>골프와 여행, 일상에서 만나는 8개 브랜드</p></a>
-  <a href="../company/networks/"><i><svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg></i><p class="tag">NETWORKS</p><h3>국내외 네트워크 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></h3><p>수도권지사와 전국 지사, 해외 거점 안내</p></a>
+  <a href="../company/business/"><i><svg class="ic" aria-hidden="true"><use href="#ic-book"></use></svg></i><p class="tag">BUSINESS</p><h3>사업 영역 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></h3><p>골프와 여행, 일상에서 만나는 서비스</p></a>
+  <a href="../company/networks/"><i><svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg></i><p class="tag">LOCATION</p><h3>오시는 길 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></h3><p>수도권지사 주소와 지도 보기</p></a>
   <a href="../membership/"><i><svg class="ic" aria-hidden="true"><use href="#ic-flag"></use></svg></i><p class="tag">MEMBERSHIP</p><h3>멤버십 소개 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></h3><p>이용 기간과 라운드 횟수별 멤버십 혜택</p></a>
 </div>
 
@@ -888,16 +866,8 @@ addEventListener('hashchange',followOldSection);
 </div></section>
 </main>
 <footer><div class="wrap">
-  <div class="footlogo">
-    <a href="../"><img src="../proposal/media/logo-white.svg" alt="퍼시픽링스 코리아"></a>
-    <div class="footcontact">
-      <a href="tel:15229980"><svg class="ic" aria-hidden="true"><use href="#ic-flag"></use></svg><span>골프장 예약</span><b>1522-9980</b></a>
-      <a href="tel:15221621"><svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg><span>골프 여행</span><b>1522-1621</b></a>
-    </div>
-    <details class="family"><summary>패밀리 사이트 <svg class="ic" aria-hidden="true"><use href="#ic-up"></use></svg></summary>
-      <div><a href="https://www.pacificlinks.co.kr" target="_blank" rel="noopener">퍼시픽링스 코리아 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://tourlinks.co.kr/" target="_blank" rel="noopener">투어링스 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener">PLK Mall <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.plklounge.com/" target="_blank" rel="noopener">PLK Lounge <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://golfmagazinekorea.com/" target="_blank" rel="noopener">골프매거진코리아 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinksthailand.com/" target="_blank" rel="noopener">퍼시픽링스 태국 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
-    </details>
-  </div>
+  <div class="footDirectory">
+  <a class="footlogo" href="../"><img src="../proposal/media/logo-white.svg" alt="퍼시픽링스 코리아 홈"></a>
   <details class="siteMap" open>
     <summary>전체 메뉴 <svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary>
     <nav class="footnav" aria-label="하단 메뉴">      <div><a href="../#membership">멤버십</a>
@@ -911,9 +881,10 @@ addEventListener('hashchange',followOldSection);
       <div><a href="../#news">소식</a>
 <a href="../news/">지사 소식</a><a href="../news/#letters">뉴스레터</a><a href="../news/#notices">공지사항</a><a href="../#gallery">지사 갤러리</a><a href="../#channels">소셜 채널</a><a href="../#faq">자주 묻는 질문</a>      </div>
       <div><a href="../#company">회사소개</a>
-<a href="../#manager">수도권지사장 소개</a><a href="../company/">퍼시픽링스 코리아</a><a href="../#film">브랜드 필름</a><a href="../company/business/">사업 영역</a><a href="../company/networks/">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용</a>      </div>
+<a href="../#manager">수도권지사장 소개</a><a href="../company/">퍼시픽링스 코리아</a><a href="../#film">브랜드 필름</a><a href="../company/business/">사업 영역</a><a href="../company/networks/">오시는 길</a>      </div>
 </nav>
   </details>
+  </div>
   <div class="business">
     <div class="legal">
       <div><a href="https://www.pacificlinks.co.kr/privacy" target="_blank" rel="noopener"><strong>개인정보처리방침</strong></a><a href="https://www.pacificlinks.co.kr/membership/rule" target="_blank" rel="noopener">이용관리규정</a></div>
@@ -1074,7 +1045,6 @@ at('copy').onclick=copyInquiry;
 at('copyChat').onclick=copyInquiry;
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');
-  $$('details.family[open]').forEach(el=>{if(!el.contains(e.target))el.open=false});
   if(!b)return;
   const d=b.dataset;
   if(b.matches('[data-dismiss]'))b.closest('dialog').close();
@@ -1084,7 +1054,7 @@ document.addEventListener('click',e=>{
   }
   else if(b.closest('#menu')&&b.tagName==='A')at('menu').close();
   else if('contact'in d){
-    if(document.body.dataset.entry==='branch'&&!d.contact)branchInquiry(d.office);
+    if(document.body.dataset.entry==='branch'&&!d.contact)branchInquiry();
     else inquiry(d.contact,storedPlans.get(d.contact)??0,d.event||'');
   }
   else if(d.detail){
@@ -1103,7 +1073,6 @@ $$('.desktop>div').forEach(group=>{
 });
 document.addEventListener('keydown',e=>{
  if(e.key!=='Escape')return;
- $$('details.family[open]').forEach(el=>el.open=false);
  for(const group of $$('.desktop>div:is(:focus-within,:hover)'))group.classList.add('suppress');
  if(document.activeElement.closest('.desktop'))document.activeElement.blur();
 });
@@ -1119,22 +1088,13 @@ if(location.protocol==='file:'){
 
 if(location.hash==='#install')addEventListener('DOMContentLoaded',()=>openBox('install'),{once:true});
 
-// Collapse the long sitemap on small screens, keeping contacts and policies visible.
+// Collapse the long sitemap on small screens, keeping policies visible.
 const footerMenu=$('footer .siteMap');
 if(footerMenu){
   const compactFooter=matchMedia('(max-width:1023px)');
   const sizeFooter=()=>{footerMenu.open=!compactFooter.matches};
   sizeFooter();
   compactFooter.addEventListener('change',sizeFooter);
-  const family=$('footer .family');
-  family.addEventListener('toggle',()=>{
-    if(!family.open)return;
-    const box=family.getBoundingClientRect();
-    const header=at('header').offsetHeight+($('.branchNav')?.offsetHeight||0);
-    const above=box.top-header-12,below=innerHeight-box.bottom-12;
-    family.classList.toggle('dropDown',below>above);
-    $('div',family).style.maxHeight=Math.max(90,above,below)+'px';
-  });
 }const feeText=n=>(Number(n.replaceAll(',',''))*10000).toLocaleString('ko-KR')+'원';
 const clubSymbols={
   life:'event_available',wallet:'account_balance_wallet',coins:'payments',date:'hourglass_top',flag:'golf_course',
@@ -1470,7 +1430,7 @@ if(smooth && 'IntersectionObserver' in window){
       reveal.unobserve(target);
     }
   },{threshold:.02});
-  for(const node of $$('.process li,.services article,.caseGrid button,.destination,.regionGrid,.prepGrid,.questions,.storyGrid article,.newsEntry,.brandStory,.locationGrid article,.corpSplit,.corpCards>a,.eras details,.officeGrid article')){
+  for(const node of $$('.process li,.services article,.caseGrid button,.destination,.regionGrid,.prepGrid,.questions,.storyGrid article,.newsEntry,.brandStory,.locationGrid article,.corpSplit,.corpCards>a,.eras details')){
     if(node.getBoundingClientRect().top>innerHeight)reveal.observe(node);
   }
 }
@@ -1572,6 +1532,7 @@ function refreshSummary(){
   if(at('requestSummary'))at('requestSummary').textContent=answers().join('\n')||'아직 정하지 않은 항목은 비워 두셔도 됩니다.';
 }
 function branchMessage(){
+  if(branch==='networks')return '안녕하세요, 강현식 지사장님. 수도권지사 방문 상담 일정을 정하고 싶습니다.';
   const title=$('.branchTitle h1').textContent;
   const details=product?[$('[data-type][aria-pressed=true]').dataset.type+' 입회 준비']:answers();
   if(branch==='press'){
@@ -1580,11 +1541,10 @@ function branchMessage(){
   }
   return '안녕하세요, 강현식 지사장님. '+title+' 상담을 요청드립니다.'+(details.length?'\n'+details.join('\n'):'');
 }
-function branchInquiry(office){
+function branchInquiry(){
   const p=selectedProduct();
   if(p)inquiry(p.id,option.selectedIndex);
-  else inquiry('branch');
-  if(office)msg.value='안녕하세요, 강현식 지사장님. '+office+' 방문 장소와 일정을 확인하고 싶습니다.';
+  else inquiry(branch==='sports' ? '' : 'branch');
 }
 at('prepare')?.addEventListener('input',refreshSummary);
 if(branch==='concierge'){

@@ -69,25 +69,48 @@
   <div class="brandStory">
     {{picture('life-junior-group-1130.webp','AJGA 주니어 대회에 참가한 한국 선수단')}}
     <div><p class="tag">JUNIOR PLK CUP</p><h2>국내에서 시작하는 국제 무대</h2>
-    <p>퍼시픽링스 코리아는 2023년부터 주니어 골프 대회를 열고 있습니다. 2025년 미국주니어골프협회(AJGA)와 파트너십을 맺고 국내에서 국제 대회로 이어지는 기회를 마련했습니다.</p>
-    <p>참가 연령과 선발 방식, 출전권은 대회별 모집 요강에서 확인하세요.</p>
-    <div class="actions"><a class="btn primary sm" {{dest('https://plkcup.com/')}}>대회 일정 및 참가 접수 {{icon('diag')}}</a></div></div>
+    <p>퍼시픽링스 코리아는 2023년부터 Junior PLK CUP을 열어 주니어 선수들에게 미국 대회 출전 기회를 마련했습니다.</p>
+    <p>2025년 미국주니어골프협회(AJGA)와 공식 파트너십을 맺고 국제 시리즈인 IPS를 국내에 유치했습니다.</p>
+    <dl class="sportsFacts">
+      <div><dt>2025년</dt><dd>한국 주니어 선수들이 AJGA 대회 출전권 8장 획득</dd></div>
+      <div><dt>2026년</dt><dd>미국 뉴욕주에서 열린 AJGA 주니어 챔피언십에 한국 선수 5명 출전 지원</dd></div>
+    </dl></div>
   </div>
 </div></section>
 <section id="team" class="section editorial softBand"><div class="wrap">
   {{heading('TEAM PLK','선수 후원')}}
   <div class="teamGrid">
-    <figure>{{picture('team-player-04-560.webp','강채연 프로')}}<figcaption><small>2026 · SPONSORSHIP</small><h3>강채연 프로</h3></figcaption></figure>
-    <figure>{{picture('team-plk-2024-1200.webp','2024년 TEAM PLK 선수단')}}<figcaption><small>2024 · GOLF TEAM</small><h3>TEAM PLK 창단</h3></figcaption></figure>
+    <figure>{{picture('team-player-04-560.webp','강채연 프로')}}<figcaption>
+      <small>2026년부터 후원</small><h3>강채연 프로</h3>
+      <p>2022년 솔라고 점프투어 10차전에서 우승한 뒤 2024년 제주삼다수 마스터스에서 공동 2위에 올랐습니다.</p>
+    </figcaption></figure>
+    <figure>{{picture('team-plk-2024-1200.webp','2024년 TEAM PLK 선수단')}}<figcaption>
+      <small>2024년 창단</small><h3>프로골프구단 TEAM PLK</h3>
+      <p>퍼시픽링스 코리아는 베테랑과 신인 선수가 함께하는 프로골프구단을 창단했습니다. 선수들이 훈련과 경기에 집중할 수 있도록 투어 활동을 지원해 왔습니다.</p>
+    </figcaption></figure>
   </div>
 </div></section>
 <section id="championship" class="section editorial"><div class="wrap">
-  {{heading('CHAMPIONSHIPS','대회 기록')}}
-  <div class="storyGrid">
-    {% for year,title,photo in [('2022','PLK 퍼시픽링스코리아 챔피언십','sponsorship-47-640.webp'),('2022','KLPGA PLK 챔피언스 클래식','sponsorship-45-640.webp'),('2016–2017','퍼시픽링스 베어마운틴 챔피언십','sponsorship-43-640.webp')] %}
-    <article>{{picture(photo)}}<div><p class="tag">{{year}}</p><h3>{{title}}</h3></div></article>
+  {{heading('CHAMPIONSHIPS','개최·후원 대회','KLPGA 투어와 미국 PGA 투어 챔피언스에서 퍼시픽링스가 함께한 대회입니다.')}}
+  <div class="tournamentGrid">
+    {% for year,tour,title,photo,alt,facts in [
+      ('2022','KLPGA 투어','PLK 퍼시픽링스코리아 챔피언십','47','우승 트로피를 든 이정민 프로',
+       [('개최지','베트남 트윈도브스 골프클럽'),('규모','총상금 7억 원'),('우승','이정민 프로, 투어 통산 10승')]),
+      ('2022','KLPGA 챔피언스 투어','KLPGA PLK 챔피언스 클래식','45','챔피언스 클래식에서 티샷하는 선수',
+       [('대회','시니어 여자 프로 선수들의 1·2차전'),('규모','총상금 1억 4,000만 원'),('우승','1차전 김민기 프로 · 2차전 부형순 프로')]),
+      ('2016–2017','PGA 투어 챔피언스','퍼시픽링스 베어마운틴 챔피언십','44','베어마운틴 챔피언십에서 티샷하는 선수',
+       [('개최지','캐나다 브리티시컬럼비아주 베어마운틴 골프클럽'),('2016년','총상금 250만 달러'),('중계','84개국에 11개 언어로 생중계')]),
+      ('2012–2014','PGA 투어 챔피언스','퍼시픽링스 하와이 챔피언십','41','퍼시픽링스 하와이 챔피언십에서 아이언 샷을 하는 선수',
+       [('개최지','미국 하와이 카폴레 골프클럽'),('2012년','윌리 우드 우승'),('2013년','마크 위브 우승')])
+    ] %}
+    <article>
+      {{picture('sponsorship-'+photo+'-640.webp',alt)}}
+      <div><p class="tag">{{year}} · {{tour}}</p><h3>{{title}}</h3>
+      <dl class="sportsFacts">{% for label,value in facts %}
+        <div><dt>{{label}}</dt><dd>{{value}}</dd></div>
+      {% endfor %}</dl></div>
+    </article>
     {% endfor %}
   </div>
-  <div class="actions center"><a class="textlink" href="{{url('#gallery')}}">수도권지사 라운드 갤러리 {{icon('arrow')}}</a></div>
 </div></section>
 {% endif %}

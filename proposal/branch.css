@@ -236,6 +236,20 @@ body[data-entry=branch] main{overflow:visible}
 .teamGrid figure{margin:0;display:flex;flex-direction:column;background:white;overflow:hidden;border-radius:var(--r);box-shadow:var(--shadow)}
 .teamGrid img{width:100%;height:clamp(285px,29vw,420px);object-fit:cover;object-position:50% 20%}
 .teamGrid figcaption{padding:20px 25px}
+.tournamentGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.tournamentGrid article{overflow:hidden;border-radius:var(--r);background:white;border:1px solid var(--line);box-shadow:var(--shadow)}
+.tournamentGrid img{width:100%;aspect-ratio:2;object-fit:cover}
+.tournamentGrid article>div{padding:clamp(20px,2.5vw,32px)}
+.tournamentGrid .tag{letter-spacing:.04em}
+.sportsFacts{margin:20px 0 0;font-size:16px;line-height:1.6}
+.sportsFacts>div{display:grid;grid-template-columns:4.5em 1fr;gap:12px;border-top:1px solid var(--line);padding:12px 0}
+.sportsFacts>div:last-child{padding-bottom:0}
+.sportsFacts dt{font-weight:750;color:var(--blue)}
+.sportsFacts dd{margin:0;color:var(--navy)}
+@media(max-width:800px){
+ .tournamentGrid{grid-template-columns:1fr;gap:20px}
+ .sportsFacts>div{grid-template-columns:3.8em 1fr;gap:8px}
+}
 .teamGrid small,.newsMeta small{color:var(--blue);font-weight:740;letter-spacing:.02em;font-size:14px}
 .newsEntries{border-top:2px solid var(--navy)}
 .newsEntry{border-bottom:1px solid var(--line);scroll-margin-top:12px}

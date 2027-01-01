@@ -96,13 +96,9 @@
   }
 }
 .currentLanguage{display:inline-flex;align-items:center;gap:6px;font-weight:650;color:var(--blue)}
-#top .family a{min-height:44px;padding:9px 13px;gap:12px}
-#top .family a .ic{font-size:16px;color:var(--blue)}
-#top .family>summary .ic{font-size:16px}
-#top .family[open]>summary .ic{transform:rotate(180deg)}
 #top .menuGroup summary{padding-inline-end:8px}
 @media(prefers-reduced-motion:no-preference){
-  #top :is(.family,.menuGroup)>summary .ic:last-child,#top .inlineSelect>.ic{transition:transform .16s ease}
+  #top .menuGroup>summary .ic:last-child,#top .inlineSelect>.ic{transition:transform .16s ease}
 }
 @media(max-width:480px){
   #top .courseFields select{--arrow-gap:6px;--arrow-size:16px}

@@ -15,7 +15,7 @@
       <p class="tag">{{page.en}}</p>
       <h1>{{page.title}}</h1>
       <p class="lead">{{page.intro}}</p>
-      {% if not corporate %}
+      {% if not corporate and key!='sports' %}
       <div class="actions"><a class="btn {{'white' if page.photo is defined else 'primary'}}" href="#{{page.start|default(page.sections[0][0] if page.sections is defined else 'prepare')}}">{{page.action}}{{icon('down')}}</a>
       {% if key=='concierge' %}<a class="btn outline" href="#cases">이용 사례</a>
       {% else %}{{consult('상담 신청','btn '+('ghost' if page.photo is defined else 'outline'))}}{% endif %}</div>
@@ -25,7 +25,7 @@
 </section>
 {% if corporate %}
 <nav class="branchNav companyNav" aria-label="회사소개 메뉴"><div class="wrap">
-  {% for label,target in [('퍼시픽링스 코리아','/company'),('사업 영역','/company/business'),('국내외 네트워크','/company/networks')] %}
+  {% for label,target in [('퍼시픽링스 코리아','/company'),('사업 영역','/company/business'),('오시는 길','/company/networks')] %}
     <a {{dest(target)}}{% if target=='/'+page.path %} aria-current="page"{% endif %}>{{label}}</a>
   {% endfor %}
 </div></nav>
@@ -40,7 +40,7 @@
   <a href="#prepare">{{'상품 선택' if key=='join' else '상담 준비'}}</a>
   <a href="#answers">{{'FAQ' if key=='concierge' else '자주 묻는 질문'}}</a>
   {% endif %}
-  <a href="#contact">지사 상담</a>
+  {% if key!='sports' %}<a href="#contact">지사 상담</a>{% endif %}
 </div></nav>
 {% if page.sections is defined %}
 {% include 'sections.jinja' %}

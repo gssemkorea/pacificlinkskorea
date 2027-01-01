@@ -489,13 +489,9 @@
   }
 }
 .currentLanguage{display:inline-flex;align-items:center;gap:6px;font-weight:650;color:var(--blue)}
-#top .family a{min-height:44px;padding:9px 13px;gap:12px}
-#top .family a .ic{font-size:16px;color:var(--blue)}
-#top .family>summary .ic{font-size:16px}
-#top .family[open]>summary .ic{transform:rotate(180deg)}
 #top .menuGroup summary{padding-inline-end:8px}
 @media(prefers-reduced-motion:no-preference){
-  #top :is(.family,.menuGroup)>summary .ic:last-child,#top .inlineSelect>.ic{transition:transform .16s ease}
+  #top .menuGroup>summary .ic:last-child,#top .inlineSelect>.ic{transition:transform .16s ease}
 }
 @media(max-width:480px){
   #top .courseFields select{--arrow-gap:6px;--arrow-size:16px}
@@ -575,7 +571,7 @@
   <div><a href="../../company/" data-group-key="company">회사소개</a>
     <div class="dropdown"><div class="wrap">
       <strong>회사소개</strong>
-      <div class="menuLinks"><a href="../../#manager">수도권지사장 소개</a><a href="../../company/">퍼시픽링스 코리아</a><a href="../../#film">브랜드 필름</a><a href="../../company/business/">사업 영역</a><a href="../../company/networks/">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
+      <div class="menuLinks"><a href="../../#manager">수도권지사장 소개</a><a href="../../company/">퍼시픽링스 코리아</a><a href="../../#film">브랜드 필름</a><a href="../../company/business/">사업 영역</a><a href="../../company/networks/">오시는 길</a></div>
       <a class="menuSpot" href="../../company/"><img src="../../proposal/media/company-office-800.webp" loading="lazy" alt=""><span><small>ABOUT US</small>퍼시픽링스 코리아</span></a>
     </div></div>
   </div>
@@ -617,7 +613,7 @@
   <div class="menuGroup">
     <details name="submenus">
       <summary>회사소개<svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary>
-      <div class="mini-nav"><a href="../../#manager">수도권지사장 소개</a><a href="../../company/">퍼시픽링스 코리아</a><a href="../../#film">브랜드 필름</a><a href="../../company/business/">사업 영역</a><a href="../../company/networks/">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용<svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
+      <div class="mini-nav"><a href="../../#manager">수도권지사장 소개</a><a href="../../company/">퍼시픽링스 코리아</a><a href="../../#film">브랜드 필름</a><a href="../../company/business/">사업 영역</a><a href="../../company/networks/">오시는 길</a></div>
     </details>
   </div>
 </nav>
@@ -636,44 +632,78 @@
       <p class="tag">GOLF &amp; SPONSORSHIP</p>
       <h1>대회와 스폰서십</h1>
       <p class="lead">주니어 선수의 첫 국제 대회부터 프로 선수의 투어 도전까지, 퍼시픽링스가 함께합니다.</p>
-      <div class="actions"><a class="btn white" href="#junior">주니어 대회 보기<svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></a>
-<button type="button" class="btn ghost" data-contact="">상담 신청<svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></button></div>
     </div>
   </div>
 </section>
 <nav class="branchNav" aria-label="페이지 내 이동"><div class="wrap">
-<a href="#junior">주니어 대회</a><a href="#team">선수 후원</a><a href="#championship">대회 기록</a>  <a href="#contact">지사 상담</a>
-</div></nav>
+<a href="#junior">주니어 대회</a><a href="#team">선수 후원</a><a href="#championship">대회 기록</a></div></nav>
 
 <section id="junior" class="section editorial"><div class="wrap">
   <div class="brandStory">
     <img src="../../proposal/media/life-junior-group-1130.webp" alt="AJGA 주니어 대회에 참가한 한국 선수단" loading="lazy" decoding="async">
     <div><p class="tag">JUNIOR PLK CUP</p><h2>국내에서 시작하는 국제 무대</h2>
-    <p>퍼시픽링스 코리아는 2023년부터 주니어 골프 대회를 열고 있습니다. 2025년 미국주니어골프협회(AJGA)와 파트너십을 맺고 국내에서 국제 대회로 이어지는 기회를 마련했습니다.</p>
-    <p>참가 연령과 선발 방식, 출전권은 대회별 모집 요강에서 확인하세요.</p>
-    <div class="actions"><a class="btn primary sm" href="https://plkcup.com/" target="_blank" rel="noopener">대회 일정 및 참가 접수 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div></div>
+    <p>퍼시픽링스 코리아는 2023년부터 Junior PLK CUP을 열어 주니어 선수들에게 미국 대회 출전 기회를 마련했습니다.</p>
+    <p>2025년 미국주니어골프협회(AJGA)와 공식 파트너십을 맺고 국제 시리즈인 IPS를 국내에 유치했습니다.</p>
+    <dl class="sportsFacts">
+      <div><dt>2025년</dt><dd>한국 주니어 선수들이 AJGA 대회 출전권 8장 획득</dd></div>
+      <div><dt>2026년</dt><dd>미국 뉴욕주에서 열린 AJGA 주니어 챔피언십에 한국 선수 5명 출전 지원</dd></div>
+    </dl></div>
   </div>
 </div></section>
 <section id="team" class="section editorial softBand"><div class="wrap">
   <div class="head"><p class="tag">TEAM PLK</p><h2>선수 후원</h2></div>
   <div class="teamGrid">
-    <figure><img src="../../proposal/media/team-player-04-560.webp" alt="강채연 프로" loading="lazy" decoding="async"><figcaption><small>2026 · SPONSORSHIP</small><h3>강채연 프로</h3></figcaption></figure>
-    <figure><img src="../../proposal/media/team-plk-2024-1200.webp" alt="2024년 TEAM PLK 선수단" loading="lazy" decoding="async"><figcaption><small>2024 · GOLF TEAM</small><h3>TEAM PLK 창단</h3></figcaption></figure>
+    <figure><img src="../../proposal/media/team-player-04-560.webp" alt="강채연 프로" loading="lazy" decoding="async"><figcaption>
+      <small>2026년부터 후원</small><h3>강채연 프로</h3>
+      <p>2022년 솔라고 점프투어 10차전에서 우승한 뒤 2024년 제주삼다수 마스터스에서 공동 2위에 올랐습니다.</p>
+    </figcaption></figure>
+    <figure><img src="../../proposal/media/team-plk-2024-1200.webp" alt="2024년 TEAM PLK 선수단" loading="lazy" decoding="async"><figcaption>
+      <small>2024년 창단</small><h3>프로골프구단 TEAM PLK</h3>
+      <p>퍼시픽링스 코리아는 베테랑과 신인 선수가 함께하는 프로골프구단을 창단했습니다. 선수들이 훈련과 경기에 집중할 수 있도록 투어 활동을 지원해 왔습니다.</p>
+    </figcaption></figure>
   </div>
 </div></section>
 <section id="championship" class="section editorial"><div class="wrap">
-  <div class="head"><p class="tag">CHAMPIONSHIPS</p><h2>대회 기록</h2></div>
-  <div class="storyGrid">
-    <article><img src="../../proposal/media/sponsorship-47-640.webp" alt="" loading="lazy" decoding="async"><div><p class="tag">2022</p><h3>PLK 퍼시픽링스코리아 챔피언십</h3></div></article>
-    <article><img src="../../proposal/media/sponsorship-45-640.webp" alt="" loading="lazy" decoding="async"><div><p class="tag">2022</p><h3>KLPGA PLK 챔피언스 클래식</h3></div></article>
-    <article><img src="../../proposal/media/sponsorship-43-640.webp" alt="" loading="lazy" decoding="async"><div><p class="tag">2016–2017</p><h3>퍼시픽링스 베어마운틴 챔피언십</h3></div></article>
+  <div class="head"><p class="tag">CHAMPIONSHIPS</p><h2>개최·후원 대회</h2><p class="intro">KLPGA 투어와 미국 PGA 투어 챔피언스에서 퍼시픽링스가 함께한 대회입니다.</p></div>
+  <div class="tournamentGrid">
+    <article>
+      <img src="../../proposal/media/sponsorship-47-640.webp" alt="우승 트로피를 든 이정민 프로" loading="lazy" decoding="async">
+      <div><p class="tag">2022 · KLPGA 투어</p><h3>PLK 퍼시픽링스코리아 챔피언십</h3>
+      <dl class="sportsFacts">        <div><dt>개최지</dt><dd>베트남 트윈도브스 골프클럽</dd></div>
+        <div><dt>규모</dt><dd>총상금 7억 원</dd></div>
+        <div><dt>우승</dt><dd>이정민 프로, 투어 통산 10승</dd></div>
+</dl></div>
+    </article>
+    <article>
+      <img src="../../proposal/media/sponsorship-45-640.webp" alt="챔피언스 클래식에서 티샷하는 선수" loading="lazy" decoding="async">
+      <div><p class="tag">2022 · KLPGA 챔피언스 투어</p><h3>KLPGA PLK 챔피언스 클래식</h3>
+      <dl class="sportsFacts">        <div><dt>대회</dt><dd>시니어 여자 프로 선수들의 1·2차전</dd></div>
+        <div><dt>규모</dt><dd>총상금 1억 4,000만 원</dd></div>
+        <div><dt>우승</dt><dd>1차전 김민기 프로 · 2차전 부형순 프로</dd></div>
+</dl></div>
+    </article>
+    <article>
+      <img src="../../proposal/media/sponsorship-44-640.webp" alt="베어마운틴 챔피언십에서 티샷하는 선수" loading="lazy" decoding="async">
+      <div><p class="tag">2016–2017 · PGA 투어 챔피언스</p><h3>퍼시픽링스 베어마운틴 챔피언십</h3>
+      <dl class="sportsFacts">        <div><dt>개최지</dt><dd>캐나다 브리티시컬럼비아주 베어마운틴 골프클럽</dd></div>
+        <div><dt>2016년</dt><dd>총상금 250만 달러</dd></div>
+        <div><dt>중계</dt><dd>84개국에 11개 언어로 생중계</dd></div>
+</dl></div>
+    </article>
+    <article>
+      <img src="../../proposal/media/sponsorship-41-640.webp" alt="퍼시픽링스 하와이 챔피언십에서 아이언 샷을 하는 선수" loading="lazy" decoding="async">
+      <div><p class="tag">2012–2014 · PGA 투어 챔피언스</p><h3>퍼시픽링스 하와이 챔피언십</h3>
+      <dl class="sportsFacts">        <div><dt>개최지</dt><dd>미국 하와이 카폴레 골프클럽</dd></div>
+        <div><dt>2012년</dt><dd>윌리 우드 우승</dd></div>
+        <div><dt>2013년</dt><dd>마크 위브 우승</dd></div>
+</dl></div>
+    </article>
   </div>
-  <div class="actions center"><a class="textlink" href="../../#gallery">수도권지사 라운드 갤러리 <svg class="ic" aria-hidden="true"><use href="#ic-arrow"></use></svg></a></div>
 </div></section>
 <section id="contact" class="section contact"><div class="wrap">
   <div class="contactTitle">
     <p class="tag">PACIFICLINKS KOREA · 수도권지사</p>
-    <h2>대회와 골프 행사에 대해 상담해 보세요</h2>
+    <h2>골프 멤버십 가입과 이용을 안내합니다</h2>
   </div>
   <article class="businessCard" aria-labelledby="managerName">
     <div class="cardIdentity">
@@ -691,16 +721,8 @@
 </div></section>
 </main>
 <footer><div class="wrap">
-  <div class="footlogo">
-    <a href="../../"><img src="../../proposal/media/logo-white.svg" alt="퍼시픽링스 코리아"></a>
-    <div class="footcontact">
-      <a href="tel:15229980"><svg class="ic" aria-hidden="true"><use href="#ic-flag"></use></svg><span>골프장 예약</span><b>1522-9980</b></a>
-      <a href="tel:15221621"><svg class="ic" aria-hidden="true"><use href="#ic-globe"></use></svg><span>골프 여행</span><b>1522-1621</b></a>
-    </div>
-    <details class="family"><summary>패밀리 사이트 <svg class="ic" aria-hidden="true"><use href="#ic-up"></use></svg></summary>
-      <div><a href="https://www.pacificlinks.co.kr" target="_blank" rel="noopener">퍼시픽링스 코리아 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://tourlinks.co.kr/" target="_blank" rel="noopener">투어링스 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://plkmall.co.kr/shop/list.php?ca_id=001" target="_blank" rel="noopener">PLK Mall <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.plklounge.com/" target="_blank" rel="noopener">PLK Lounge <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://golfmagazinekorea.com/" target="_blank" rel="noopener">골프매거진코리아 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a><a href="https://www.pacificlinksthailand.com/" target="_blank" rel="noopener">퍼시픽링스 태국 <svg class="ic" aria-hidden="true"><use href="#ic-diag"></use></svg></a></div>
-    </details>
-  </div>
+  <div class="footDirectory">
+  <a class="footlogo" href="../../"><img src="../../proposal/media/logo-white.svg" alt="퍼시픽링스 코리아 홈"></a>
   <details class="siteMap" open>
     <summary>전체 메뉴 <svg class="ic" aria-hidden="true"><use href="#ic-down"></use></svg></summary>
     <nav class="footnav" aria-label="하단 메뉴">      <div><a href="../../#membership">멤버십</a>
@@ -714,9 +736,10 @@
       <div><a href="../../#news">소식</a>
 <a href="../../news/">지사 소식</a><a href="../../news/#letters">뉴스레터</a><a href="../../news/#notices">공지사항</a><a href="../../#gallery">지사 갤러리</a><a href="../../#channels">소셜 채널</a><a href="../../#faq">자주 묻는 질문</a>      </div>
       <div><a href="../../#company">회사소개</a>
-<a href="../../#manager">수도권지사장 소개</a><a href="../../company/">퍼시픽링스 코리아</a><a href="../../#film">브랜드 필름</a><a href="../../company/business/">사업 영역</a><a href="../../company/networks/">국내외 네트워크</a><a href="https://www.pacificlinks.co.kr/recruiting" target="_blank" rel="noopener">인재 채용</a>      </div>
+<a href="../../#manager">수도권지사장 소개</a><a href="../../company/">퍼시픽링스 코리아</a><a href="../../#film">브랜드 필름</a><a href="../../company/business/">사업 영역</a><a href="../../company/networks/">오시는 길</a>      </div>
 </nav>
   </details>
+  </div>
   <div class="business">
     <div class="legal">
       <div><a href="https://www.pacificlinks.co.kr/privacy" target="_blank" rel="noopener"><strong>개인정보처리방침</strong></a><a href="https://www.pacificlinks.co.kr/membership/rule" target="_blank" rel="noopener">이용관리규정</a></div>
@@ -811,7 +834,7 @@
 <button class="alertitem" data-detail="lotus-valley"><b>로터스 밸리</b><span>태국에서 즐기는 골프와 5년간의 리조트 혜택</span><svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><button class="alertitem" data-detail="life-50"><b>라이프 50</b><span>법인 프로모션과 개인·1+1 구성 알아보기</span><svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button><button class="alertitem" data-detail="refund-30"><b>5년 반환형 30</b><span>전국·영남권·호남권별 입회금 확인하기</span><svg class="ic" aria-hidden="true"><use href="#ic-next"></use></svg></button></div></dialog>
 <dialog id="inquiry" aria-labelledby="it"><div class="dialog-head"><b id="it">지사장 상담 및 자료 요청</b><button class="sq" data-dismiss aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg></button></div><div class="dialog-inner">
 <div class="adviser"><img src="../../proposal/media/manager.png" alt=""><div><small>퍼시픽링스 코리아 수도권지사</small><h3>강현식 지사장</h3><a class="textlink" href="tel:01047342000">010-4734-2000</a></div></div>
-<label>관심 상품<select id="interest"><option value="">상품 선택 상담</option><option value="branch">대회와 스폰서십 상담</option><option value="life-30">라이프 30</option><option value="life-50">라이프 50</option><option value="premium-expire">프리미엄 소멸형</option><option value="premium-gold">프리미엄 골드</option><option value="refund-5">5년 반환형</option><option value="refund-30">5년 반환형 30</option><option value="lotus-valley">로터스 밸리</option><option value="wgl-699">WGL 699</option><option value="corp">법인 상담</option><option value="golf">수도권 골프장</option><option value="event">지사 행사</option></select></label>
+<label>관심 상품<select id="interest"><option value="">상품 선택 상담</option><option value="life-30">라이프 30</option><option value="life-50">라이프 50</option><option value="premium-expire">프리미엄 소멸형</option><option value="premium-gold">프리미엄 골드</option><option value="refund-5">5년 반환형</option><option value="refund-30">5년 반환형 30</option><option value="lotus-valley">로터스 밸리</option><option value="wgl-699">WGL 699</option><option value="corp">법인 상담</option><option value="golf">수도권 골프장</option><option value="event">지사 행사</option></select></label>
 <label id="pickLabel">가입 구성<select id="pick"></select></label>
 <label>상담 내용<textarea rows="3" id="message"></textarea></label>
 <button class="textlink" id="copy"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg>내용 복사</button><span class="copyStatus" role="status"></span>
@@ -877,7 +900,6 @@ at('copy').onclick=copyInquiry;
 at('copyChat').onclick=copyInquiry;
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');
-  $$('details.family[open]').forEach(el=>{if(!el.contains(e.target))el.open=false});
   if(!b)return;
   const d=b.dataset;
   if(b.matches('[data-dismiss]'))b.closest('dialog').close();
@@ -887,7 +909,7 @@ document.addEventListener('click',e=>{
   }
   else if(b.closest('#menu')&&b.tagName==='A')at('menu').close();
   else if('contact'in d){
-    if(document.body.dataset.entry==='branch'&&!d.contact)branchInquiry(d.office);
+    if(document.body.dataset.entry==='branch'&&!d.contact)branchInquiry();
     else inquiry(d.contact,storedPlans.get(d.contact)??0,d.event||'');
   }
   else if(d.detail){
@@ -906,7 +928,6 @@ $$('.desktop>div').forEach(group=>{
 });
 document.addEventListener('keydown',e=>{
  if(e.key!=='Escape')return;
- $$('details.family[open]').forEach(el=>el.open=false);
  for(const group of $$('.desktop>div:is(:focus-within,:hover)'))group.classList.add('suppress');
  if(document.activeElement.closest('.desktop'))document.activeElement.blur();
 });
@@ -922,22 +943,13 @@ if(location.protocol==='file:'){
 
 if(location.hash==='#install')addEventListener('DOMContentLoaded',()=>openBox('install'),{once:true});
 
-// Collapse the long sitemap on small screens, keeping contacts and policies visible.
+// Collapse the long sitemap on small screens, keeping policies visible.
 const footerMenu=$('footer .siteMap');
 if(footerMenu){
   const compactFooter=matchMedia('(max-width:1023px)');
   const sizeFooter=()=>{footerMenu.open=!compactFooter.matches};
   sizeFooter();
   compactFooter.addEventListener('change',sizeFooter);
-  const family=$('footer .family');
-  family.addEventListener('toggle',()=>{
-    if(!family.open)return;
-    const box=family.getBoundingClientRect();
-    const header=at('header').offsetHeight+($('.branchNav')?.offsetHeight||0);
-    const above=box.top-header-12,below=innerHeight-box.bottom-12;
-    family.classList.toggle('dropDown',below>above);
-    $('div',family).style.maxHeight=Math.max(90,above,below)+'px';
-  });
 }const feeText=n=>(Number(n.replaceAll(',',''))*10000).toLocaleString('ko-KR')+'원';
 const clubSymbols={
   life:'event_available',wallet:'account_balance_wallet',coins:'payments',date:'hourglass_top',flag:'golf_course',
@@ -1273,7 +1285,7 @@ if(smooth && 'IntersectionObserver' in window){
       reveal.unobserve(target);
     }
   },{threshold:.02});
-  for(const node of $$('.process li,.services article,.caseGrid button,.destination,.regionGrid,.prepGrid,.questions,.storyGrid article,.newsEntry,.brandStory,.locationGrid article,.corpSplit,.corpCards>a,.eras details,.officeGrid article')){
+  for(const node of $$('.process li,.services article,.caseGrid button,.destination,.regionGrid,.prepGrid,.questions,.storyGrid article,.newsEntry,.brandStory,.locationGrid article,.corpSplit,.corpCards>a,.eras details')){
     if(node.getBoundingClientRect().top>innerHeight)reveal.observe(node);
   }
 }
@@ -1375,6 +1387,7 @@ function refreshSummary(){
   if(at('requestSummary'))at('requestSummary').textContent=answers().join('\n')||'아직 정하지 않은 항목은 비워 두셔도 됩니다.';
 }
 function branchMessage(){
+  if(branch==='networks')return '안녕하세요, 강현식 지사장님. 수도권지사 방문 상담 일정을 정하고 싶습니다.';
   const title=$('.branchTitle h1').textContent;
   const details=product?[$('[data-type][aria-pressed=true]').dataset.type+' 입회 준비']:answers();
   if(branch==='press'){
@@ -1383,11 +1396,10 @@ function branchMessage(){
   }
   return '안녕하세요, 강현식 지사장님. '+title+' 상담을 요청드립니다.'+(details.length?'\n'+details.join('\n'):'');
 }
-function branchInquiry(office){
+function branchInquiry(){
   const p=selectedProduct();
   if(p)inquiry(p.id,option.selectedIndex);
-  else inquiry('branch');
-  if(office)msg.value='안녕하세요, 강현식 지사장님. '+office+' 방문 장소와 일정을 확인하고 싶습니다.';
+  else inquiry(branch==='sports' ? '' : 'branch');
 }
 at('prepare')?.addEventListener('input',refreshSummary);
 if(branch==='concierge'){

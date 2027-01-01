@@ -37,9 +37,7 @@
 <section class="section tint" id="company"><div class="wrap">
 {{heading('COMPANY','북미에서 아시아로 넓어진 골프 네트워크')}}
 <ol class="years">{% for yr,milestone in years %}<li><b>{{yr}}</b><span>{{milestone}}</span></li>{% endfor %}</ol>
-<h3 class="center">3개국 · 8개 브랜드</h3>
-<div class="brands">{% for id,name,txt in brands %}<div><img loading="lazy" alt="" src="{{asset('brand-'+id+'-360.webp')}}"><strong>{{name}}</strong><small>{{txt}}</small></div>{% endfor %}</div>
-<div class="actions center">{% for title,path in [('회사 소개','/company'),('사업 영역','/company/business'),('국내외 네트워크','/company/networks')] %}<a class="textlink" {{dest(path)}}>{{title}} {{icon('arrow')}}</a>{% endfor %}</div>
+<div class="actions center">{% for title,path in [('회사 소개','/company'),('사업 영역','/company/business'),('오시는 길','/company/networks')] %}<a class="textlink" {{dest(path)}}>{{title}} {{icon('arrow')}}</a>{% endfor %}</div>
 </div></section>
 
 <section id="film" class="section"><div class="wrap">

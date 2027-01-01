@@ -57,7 +57,6 @@ at('copy').onclick=copyInquiry;
 at('copyChat').onclick=copyInquiry;
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');
-  $$('details.family[open]').forEach(el=>{if(!el.contains(e.target))el.open=false});
   if(!b)return;
   const d=b.dataset;
   if(b.matches('[data-dismiss]'))b.closest('dialog').close();
@@ -67,7 +66,7 @@ document.addEventListener('click',e=>{
   }
   else if(b.closest('#menu')&&b.tagName==='A')at('menu').close();
   else if('contact'in d){
-    if(document.body.dataset.entry==='branch'&&!d.contact)branchInquiry(d.office);
+    if(document.body.dataset.entry==='branch'&&!d.contact)branchInquiry();
     else inquiry(d.contact,storedPlans.get(d.contact)??0,d.event||'');
   }
   else if(d.detail){
@@ -86,7 +85,6 @@ $$('.desktop>div').forEach(group=>{
 });
 document.addEventListener('keydown',e=>{
  if(e.key!=='Escape')return;
- $$('details.family[open]').forEach(el=>el.open=false);
  for(const group of $$('.desktop>div:is(:focus-within,:hover)'))group.classList.add('suppress');
  if(document.activeElement.closest('.desktop'))document.activeElement.blur();
 });
@@ -102,20 +100,11 @@ if(location.protocol==='file:'){
 
 if(location.hash==='#install')addEventListener('DOMContentLoaded',()=>openBox('install'),{once:true});
 
-// Collapse the long sitemap on small screens, keeping contacts and policies visible.
+// Collapse the long sitemap on small screens, keeping policies visible.
 const footerMenu=$('footer .siteMap');
 if(footerMenu){
   const compactFooter=matchMedia('(max-width:1023px)');
   const sizeFooter=()=>{footerMenu.open=!compactFooter.matches};
   sizeFooter();
   compactFooter.addEventListener('change',sizeFooter);
-  const family=$('footer .family');
-  family.addEventListener('toggle',()=>{
-    if(!family.open)return;
-    const box=family.getBoundingClientRect();
-    const header=at('header').offsetHeight+($('.branchNav')?.offsetHeight||0);
-    const above=box.top-header-12,below=innerHeight-box.bottom-12;
-    family.classList.toggle('dropDown',below>above);
-    $('div',family).style.maxHeight=Math.max(90,above,below)+'px';
-  });
 }

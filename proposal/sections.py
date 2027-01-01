@@ -12,15 +12,15 @@ PAGES = {
         intro='2009년 북미에서 시작해 한국과 세계의 골프장을 하나의 멤버십으로 잇습니다.',
         photo='company-hero-1920.webp',contact='수도권지사 강현식 지사장이 직접 안내합니다'),
     'business': dict(path='company/business',group='company',parent='회사소개',title='사업 영역',en='BUSINESS',
-        intro='멤버십과 여행, 레슨과 쇼핑까지 골프와 함께하는 8개 브랜드를 만나보세요.',
+        intro='멤버십부터 여행, 레슨, 쇼핑까지 퍼시픽링스의 주요 서비스를 소개합니다.',
         contact='관심 있는 서비스와 멤버십을 안내합니다'),
-    'networks': dict(path='company/networks',group='company',parent='회사소개',title='국내외 네트워크',en='NETWORKS',
-        intro='서울 수도권지사와 전국 지사, 일본과 태국의 해외 거점을 소개합니다.',
-        contact='가까운 지사와 방문 일정을 안내합니다'),
+    'networks': dict(path='company/networks',group='company',parent='회사소개',title='오시는 길',en='SEOUL BRANCH',
+        intro='수도권지사를 방문하시기 전에 강현식 지사장과 상담 일정을 정해 주세요.',
+        contact='수도권지사 방문 상담을 도와드립니다'),
     'sports': dict(path='life/sports', group='life', parent='PLK 라이프', title='대회와 스폰서십', en='GOLF & SPONSORSHIP',
         intro='주니어 선수의 첫 국제 대회부터 프로 선수의 투어 도전까지, 퍼시픽링스가 함께합니다.',
         photo='life-junior-hero-1920.webp',sections=[('junior','주니어 대회'),('team','선수 후원'),('championship','대회 기록')],
-        action='주니어 대회 보기',contact='대회와 골프 행사에 대해 상담해 보세요')
+        contact='골프 멤버십 가입과 이용을 안내합니다')
 }
 # The homepage and the branch archive share one set of posts and stable deep links.
 NEWS = [

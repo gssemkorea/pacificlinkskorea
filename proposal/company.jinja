@@ -58,18 +58,13 @@
 </div></section>
 <section class="section corporate"><div class="wrap">
   {{heading('MORE','퍼시픽링스 코리아 더 알아보기')}}
-  {{more([('book','BUSINESS','사업 영역','골프와 여행, 일상에서 만나는 8개 브랜드','/company/business'),
-          ('globe','NETWORKS','국내외 네트워크','수도권지사와 전국 지사, 해외 거점 안내','/company/networks'),
+  {{more([('book','BUSINESS','사업 영역','골프와 여행, 일상에서 만나는 서비스','/company/business'),
+          ('globe','LOCATION','오시는 길','수도권지사 주소와 지도 보기','/company/networks'),
           ('flag','MEMBERSHIP','멤버십 소개','이용 기간과 라운드 횟수별 멤버십 혜택','/membership')])}}
 </div></section>
 
 {% elif key=='business' %}
-<section class="section corporate" id="business"><div class="wrap">
-  {{heading('BRAND PORTFOLIO','3개국 · 8개 브랜드','한국·일본·태국의 퍼시픽링스와 골프 여행, 라운지, 쇼핑, 커뮤니티, 미디어 브랜드입니다.')}}
-  <div class="brands">{% for id,name,txt in brands %}<div><img loading="lazy" src="{{asset('brand-'+id+'-360.webp')}}" alt=""><strong>{{name}}</strong><small>{{txt}}</small></div>{% endfor %}</div>
-</div></section>
-<section class="section softBand corporate" id="services"><div class="wrap">
-  {{heading('WHAT WE DO','골프와 함께하는 여덟 가지 사업','원하는 분야를 선택하면 해당 서비스로 바로 이동합니다.')}}
+<section class="section corporate" id="business"><div class="wrap" id="services">
   <nav class="serviceIndex" aria-label="사업 분야 바로가기">
     {% for item in businesses %}<a href="#{{item[0]}}">{{item[2]}}</a>{% endfor %}
   </nav>
@@ -77,7 +72,7 @@
   <article class="corpSplit serviceRow" id="{{code}}" tabindex="-1">
     <img src="{{asset(photo)}}" loading="lazy" alt="">
     <div>
-      <p class="tag"><span>0{{loop.index}}</span> {{en}}</p><h3>{{name}}</h3><p>{{desc}}</p>
+      <p class="tag"><span>0{{loop.index}}</span> {{en}}</p><h2>{{name}}</h2><p>{{desc}}</p>
       <ul>{% for feature in features %}<li>{{icon('check')}}{{feature}}</li>{% endfor %}</ul>
       <a class="btn primary sm" {{dest(target)}}>{{action}}{{icon('arrow' if local(target) else 'diag')}}</a>
     </div>
@@ -89,40 +84,12 @@
 <section id="networks" class="section corporate"><div class="wrap corpSplit mainOffice">
   <img src="{{asset(office_photo)}}" alt="퍼시픽링스 코리아 사옥 간판">
   <div>
-    <p class="tag">SEOUL</p><h2>수도권지사 오시는 길</h2>
-    <p>서울 · 수도권지사 강현식 지사장</p>
+    <h2>퍼시픽링스 수도권지사</h2>
     <dl>
       <div><dt>주소</dt><dd>{{seoul}}</dd></div>
       <div><dt>직통 전화</dt><dd><a href="tel:01047342000">{{icon('phone')}}010-4734-2000</a></dd></div>
     </dl>
     {{maps('수도권지사',seoul)}}
-  </div>
-</div></section>
-<section id="korea" class="section softBand corporate officeSection"><div class="wrap">
-  {{heading('KOREA','전국 지사','방문할 지사의 주소와 위치를 지도에서 확인하세요.')}}
-  <div class="officeGrid">
-    {% for en,place,address in offices %}
-    <article><p class="tag">{{en}}</p><h3>{{place}} 지사</h3>
-    {% if address %}
-      <p>{{address}}</p>{{maps(place+' 지사',address)}}
-    {% else %}
-      <p>울산 지역은 방문 전에 장소와 일정을 확인해 주세요.</p>
-      <button class="textlink" data-contact="" data-office="{{place}} 지사">방문 일정 상담 {{icon('arrow')}}</button>
-    {% endif %}
-    </article>
-    {% endfor %}
-  </div>
-</div></section>
-<section id="global" class="section corporate officeSection"><div class="wrap">
-  {{heading('GLOBAL','해외 거점','일본과 태국에서의 라운드와 여행을 준비하세요.')}}
-  <div class="officeGrid international">
-    {% for code,en,country,name in [('plj','JAPAN · PLJ','JP','일본'),('plt','THAILAND · PLT','TH','태국')] %}
-    <article>
-      <img src="{{asset('brand-'+code+'-360.webp')}}" loading="lazy" alt="">
-      <p class="tag">{{en}}</p><h3>퍼시픽링스 {{name}}</h3>
-      <a class="textlink" href="{{url('/golf/global')}}?country={{country}}#results">{{name}} 제휴 골프장 보기 {{icon('arrow')}}</a>
-    </article>
-    {% endfor %}
   </div>
 </div></section>
 {% endif %}

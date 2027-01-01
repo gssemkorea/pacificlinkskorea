@@ -202,28 +202,6 @@ expand.onclick=()=>{
   $$('.questions .extra').forEach(d=>{d.hidden=!open;if(!open)d.open=false});
   if(!open)at('faq').scrollIntoView();
 };
-let reading=null,voice=null;
-function stopRead(){
-  if(!reading)return;
-  $('span',reading).textContent='답변 듣기';reading=null;voice=null;speechSynthesis.cancel();
-}
-$$('.listen').forEach(button=>{
-  if(!('speechSynthesis'in window)){button.hidden=true;return}
-  button.onclick=()=>{
-    const stop=reading===button;stopRead();if(stop)return;
-    reading=button;
-    voice=new SpeechSynthesisUtterance(button.previousElementSibling.textContent);
-    voice.lang='ko-KR';voice.rate=.97;
-    const current=voice;
-    voice.onend=()=>{if(voice===current)stopRead()};
-    voice.onerror=()=>{if(voice===current){stopRead();$('span',button).textContent='기기 음성 설정 확인'}};
-    $('span',button).textContent='듣기 중지';
-    speechSynthesis.speak(voice);
-  };
-  const section=button.closest('details');
-  section.ontoggle=()=>{if(!section.open&&reading===button)stopRead()};
-});
-addEventListener('pagehide',stopRead);
 function hashProduct(){
  if(location.hash==='#products'){
    visitProducts('0');
@@ -250,7 +228,7 @@ function initSectionMotion(){
     '#membership .actions.center','#golf .actions.center','#travel .actions.center'
   ];
   const groups=[
-    '.manager','.stats','.years','.brands','.snaps','.benefits','.categories','.productList',
+    '.manager','.stats','.years','.snaps','.benefits','.categories','.productList',
     '.golf','.tiles','.lifefoot','.news','#galleryWall','.channelCards','.questions','#contact .wrap'
   ];
   const candidates=$$(singles.join(',')).map(el=>[el,0]);

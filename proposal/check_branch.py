@@ -21,7 +21,9 @@ def load(url):
         blogs=p.locator('a[href*="blog.naver.com"]')
         assert blogs.count()==(4 if url==base else 2)
         assert all(link.get_attribute('href')=='https://blog.naver.com/tourtalk1' for link in blogs.all())
-        assert p.locator('footer a[href^="tel:"]').evaluate_all('aa=>aa.map(a=>a.href)')==['tel:15229980','tel:15221621']
+        assert not p.locator('footer a[href^="tel:"], .family, a[href*="recruiting"]').count()
+        assert not p.locator('a[href*="plkcup.com"]').count()
+        assert p.locator('footer a[href$="#faq"]').count()==1
         assert p.locator('footer a[href$="#channels"]').count()==1
     assert not p.locator('a[href="https://www.pacificlinks.co.kr/app"]').count()
 
@@ -31,7 +33,7 @@ def layout(w):
         assert p.eval_on_selector('.branchNav .wrap','e=>e.scrollWidth<=e.clientWidth'),(w,p.url)
     if p.locator('footer .siteMap').count():
         p.wait_for_function("wide=>document.querySelector('footer .siteMap').open===wide",arg=w>=1024)
-    clipped = p.evaluate("""() => [...document.querySelectorAll('h1,h2,h3,.branchNav a,.btn,.placeCopy,footer a,.regionMap button,.services article,.prepAside,.prepBody,.fields label')].filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+2).map(e=>e.innerText.slice(0,25))""")
+    clipped = p.evaluate("""() => [...document.querySelectorAll('h1,h2,h3,.branchNav a,.btn,.placeCopy,footer a,.regionMap button,.services article,.prepAside,.prepBody,.fields label,.sportsFacts dd')].filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+2).map(e=>e.innerText.slice(0,25))""")
     assert not clipped,(p.url,w,clipped)
 
 def check_namecard():
@@ -86,13 +88,19 @@ def editorial(key):
         assert all(v in p.input_value('#message') for v in ['광주점','클럽 피팅','토요일 오전'])
         p.keyboard.press('Escape')
     elif key=='sports':
-        assert p.locator('#junior a[href="https://plkcup.com/"]').count()
+        assert not p.locator(':is(#junior,#team,#championship) a, .branchHero [data-contact], #interest option[value=branch]').count()
         assert p.locator('#team figure').count()==2
+        assert p.locator('#championship article').count()==4
+        for img in p.locator('#junior img,#team img,#championship img').all():
+            img.scroll_into_view_if_needed()
+            p.wait_for_function("i=>i.complete && i.naturalWidth>0",arg=img.element_handle())
     for a in p.locator('.branchNav a').all():
         a.click()
         p.wait_for_function("hash=>location.hash===hash",arg=a.get_attribute('href'))
     p.locator('#contact [data-contact]').click()
     assert p.locator('#inquiry').is_visible()
+    if key=='sports':
+        assert '상품 선택 상담' in p.input_value('#message') and '대회' not in p.input_value('#message')
     p.keyboard.press('Escape')
     assert not errors, errors
     print(width,key,'OK',flush=True)
@@ -111,26 +119,20 @@ def check_company(key):
             assert p.inner_text('h1')==PAGES[name]['title']
         load(base+paths[key])
     elif key=='business':
-        assert p.locator('#business .brands>div').count()==8
+        assert p.locator('#business .serviceIndex a').count()==8
         assert p.locator('.serviceRow').count()==8
         for link in p.locator('.serviceIndex a').all():
             link.click()
             assert p.evaluate('document.querySelector(":target").classList.contains("serviceRow")')
     else:
-        assert p.locator('#korea article').count()==6
-        assert p.locator('.mapLinks a').count()==18
-        assert p.locator('.mapLinks a[target=_blank][rel~=noopener]').count()==18
-        p.click('[data-office]')
-        assert '울산 지사' in p.input_value('#message')
-        p.keyboard.press('Escape')
-        for country in ['JP','TH']:
-            p.click('.international a[href*="country='+country+'"]')
-            p.wait_for_url('**/golf/global/?country='+country+'#results')
-            assert p.get_attribute('.countryGrid button[value="'+country+'"]','aria-pressed')=='true'
-            assert p.locator('.courseGrid article').count()
-            load(base+paths[key])
+        assert not p.locator('.officeGrid, [data-office], .international').count()
+        assert '역삼로 235' in p.inner_text('.mainOffice')
+        assert p.locator('.mapLinks a[target=_blank][rel~=noopener]').count()==3
+        assert p.locator('.mainOffice a[href="tel:01047342000"]').count()==1
     p.locator('#contact [data-contact]').click()
     assert p.is_visible('#inquiry[open]')
+    if key=='networks':
+        assert '수도권지사 방문' in p.input_value('#message')
     p.keyboard.press('Escape')
     next_key={'company':'business','business':'networks','networks':'company'}[key]
     p.locator('.companyNav a').nth(['company','business','networks'].index(next_key)).click()
@@ -364,10 +366,19 @@ def check_root():
         p.click('.siteMap summary')
         assert p.is_visible('.footnav')
         p.click('.siteMap summary')
-    p.click('.family summary')
-    assert p.locator('footer .family a:visible').count()==6
-    p.keyboard.press('Escape')
-    assert not p.is_visible('.family>div')
+    if mobile:
+        p.click('.siteMap summary')
+    p.click('footer a[href$="#faq"]')
+    p.wait_for_url(base+'#faq')
+    assert not p.locator('#faq a[href^="tel:"], #faq .listen, #memberSupport').count()
+    assert '답변 듣기' not in p.inner_text('#faq')
+    assert p.locator('#faqList details:visible').count()==4
+    p.locator('#faqList summary').first.click()
+    assert p.is_visible('#faqList details[open] p')
+    p.click('#expand')
+    assert p.is_visible('#faqList .extra')
+    p.click('#expand')
+    assert not p.is_visible('#faqList .extra')
     urls=p.eval_on_selector_all('a[href]','aa=>aa.map(a=>a.href)')
     for path in paths.values():
         assert any(u.split('#')[0].split('?')[0]==base+path for u in urls),path

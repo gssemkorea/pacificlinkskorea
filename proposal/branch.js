@@ -32,7 +32,7 @@ if(smooth && 'IntersectionObserver' in window){
       reveal.unobserve(target);
     }
   },{threshold:.02});
-  for(const node of $$('.process li,.services article,.caseGrid button,.destination,.regionGrid,.prepGrid,.questions,.storyGrid article,.newsEntry,.brandStory,.locationGrid article,.corpSplit,.corpCards>a,.eras details,.officeGrid article')){
+  for(const node of $$('.process li,.services article,.caseGrid button,.destination,.regionGrid,.prepGrid,.questions,.storyGrid article,.newsEntry,.brandStory,.locationGrid article,.corpSplit,.corpCards>a,.eras details')){
     if(node.getBoundingClientRect().top>innerHeight)reveal.observe(node);
   }
 }
@@ -134,6 +134,7 @@ function refreshSummary(){
   if(at('requestSummary'))at('requestSummary').textContent=answers().join('\n')||'아직 정하지 않은 항목은 비워 두셔도 됩니다.';
 }
 function branchMessage(){
+  if(branch==='networks')return '안녕하세요, 강현식 지사장님. 수도권지사 방문 상담 일정을 정하고 싶습니다.';
   const title=$('.branchTitle h1').textContent;
   const details=product?[$('[data-type][aria-pressed=true]').dataset.type+' 입회 준비']:answers();
   if(branch==='press'){
@@ -142,11 +143,10 @@ function branchMessage(){
   }
   return '안녕하세요, 강현식 지사장님. '+title+' 상담을 요청드립니다.'+(details.length?'\n'+details.join('\n'):'');
 }
-function branchInquiry(office){
+function branchInquiry(){
   const p=selectedProduct();
   if(p)inquiry(p.id,option.selectedIndex);
-  else inquiry('branch');
-  if(office)msg.value='안녕하세요, 강현식 지사장님. '+office+' 방문 장소와 일정을 확인하고 싶습니다.';
+  else inquiry(branch==='sports' ? '' : 'branch');
 }
 at('prepare')?.addEventListener('input',refreshSummary);
 if(branch==='concierge'){
