@@ -23,7 +23,6 @@
 /proposal/resources.py
 /proposal/leaflet/research.py
 /proposal/leaflet/branch.py
-/proposal/media/plk-card-600.webp
 
 # Local tools
 __pycache__/
