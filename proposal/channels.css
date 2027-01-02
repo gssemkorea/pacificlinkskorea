@@ -1,4 +1,12 @@
 #channels{background:linear-gradient(160deg,#f1fbff,var(--tint))}
+.channelHeading{position:relative}
+.channelHeading img{width:138px;height:auto;position:absolute;right:-48px;bottom:0}
+@media(max-width:960px){
+  .channelHeading img{width:112px;right:0;bottom:34px}
+}
+@media(max-width:767px){
+  .channelHeading img{display:block;width:94px;position:static;margin:0 auto 10px}
+}
 .channelCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .channelCard{display:flex;flex-direction:column;background:white;border-radius:var(--r);overflow:hidden;box-shadow:0 12px 36px #02384f12;isolation:isolate}
 .channelCover{position:relative;overflow:hidden;aspect-ratio:2/1;isolation:isolate;background:var(--navy)}

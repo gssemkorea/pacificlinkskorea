@@ -614,6 +614,14 @@
   #top select:not([aria-hidden]){appearance:auto;background-image:none;padding-inline:6px}
   #top select:not([aria-hidden])::picker(select){appearance:auto}
   #top .inlineGuide .inlineSelect>.ic{display:none}
+}
+.contactWelcome{display:flex;gap:15px;align-items:center;margin-bottom:10px}
+.contactWelcome img{width:86px;height:auto;flex:none}
+.contact .contactWelcome .tag{margin:0;letter-spacing:.1em;line-height:1.5}
+@media(max-width:767px){
+  .contactWelcome{justify-content:center;gap:10px}
+  .contactWelcome img{width:66px}
+  .contact .contactWelcome .tag{font-size:11px;letter-spacing:.07em}
 }</style>
 </head>
 <body id="top" data-entry="branch" data-page="article">
@@ -770,7 +778,7 @@
 </div></section>
 <section id="contact" class="section contact"><div class="wrap">
   <div class="contactTitle">
-    <p class="tag">PACIFICLINKS KOREA · 수도권지사</p>
+    <div class="contactWelcome"><img src="../../proposal/media/sales/welcome.webp" width="520" height="459" loading="lazy" alt=""><p class="tag">PACIFICLINKS KOREA · 수도권지사</p></div>
     <h2>강현식 지사장이 직접 안내합니다</h2>
   </div>
   <article class="businessCard" aria-labelledby="managerName">
@@ -1060,7 +1068,7 @@ if(footerMenu){
 
   if(at('postMeta')){
     const stories=$$('[data-story]');
-    const id=url.searchParams.get('id')||stories[0].dataset.story;
+    const id=stories.length===1?stories[0].dataset.story:(url.searchParams.get('id')||stories[0].dataset.story);
     const story=stories.find(s=>s.dataset.story===id);
     at('missingArticle').hidden=!!story;
     if(story){

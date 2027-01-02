@@ -32,7 +32,7 @@ addEventListener('DOMContentLoaded',()=>{
 
   if(at('postMeta')){
     const stories=$$('[data-story]');
-    const id=url.searchParams.get('id')||stories[0].dataset.story;
+    const id=stories.length===1?stories[0].dataset.story:(url.searchParams.get('id')||stories[0].dataset.story);
     const story=stories.find(s=>s.dataset.story===id);
     at('missingArticle').hidden=!!story;
     if(story){

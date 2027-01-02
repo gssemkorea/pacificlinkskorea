@@ -2,6 +2,7 @@
 import json
 import sections
 import company_data
+import sales_cards
 
 PAGES = {
     **sections.PAGES,
@@ -14,6 +15,8 @@ PAGES = {
                    photo='golf-global-1200.webp',intro='전 세계 1,000여 개 제휴 골프장을 국가와 이름으로 찾아보세요.',
                    contact='해외 라운드 일정을 함께 준비하세요'),
     'article': dict(path='news/detail',group='news',parent='소식',title='지사 소식',en='BRANCH NEWS',contact='강현식 지사장이 직접 안내합니다'),
+    'couple': dict(path='news/couple',group='news',parent='소식',title='부부 모임과 정기 라운드',en='BRANCH NEWS',
+                   story='10241',contact='강현식 지사장이 직접 안내합니다'),
     'product': dict(path='membership/product', title='멤버십 상품 안내'),
     'join': dict(path='membership/join', title='입회 안내', en='HOW TO JOIN', group='membership', parent='멤버십',
                  intro='멤버십 선택부터 회원카드 발급까지, 입회 과정을 한눈에 살펴보세요.',
@@ -80,9 +83,11 @@ def navigation(home, root='', standalone=False):
 
 def render(home,data):
     template=home.env.get_template('branch.jinja')
-    for key,page in PAGES.items():
+    cards=sales_cards.render(home,PAGES)
+    for route,page in PAGES.items():
+        key='article' if 'story' in page else route
         root='../'*len(page['path'].split('/'))
-        context=dict(data,**navigation(home,root))
+        context=dict(data,**navigation(home,root),share=cards.get(route))
         context.update(company_data.CONTENT.get(key,{}))
         if key=='global':
             context['directory']=json.loads(home.read('courses.json'))

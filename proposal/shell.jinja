@@ -6,17 +6,17 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a1f33">
 <title>퍼시픽링스 코리아 수도권지사 | {{ page.title if page is defined else home_title|default('골프 멤버십과 여행') }}</title>
-{% if share_url|default('') %}
+{% if share|default(none) %}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="퍼시픽링스 코리아 수도권지사">
-<meta property="og:url" content="{{ share_url }}">
-<meta property="og:title" content="퍼시픽링스 코리아 | 강현식 지사장">
-<meta property="og:description" content="8개 멤버십의 입회비와 이용 조건을 한눈에 비교해 보세요.">
-<meta property="og:image" content="{{ share_url }}proposal/media/og-seoul-kang-v2.jpg">
+<meta property="og:url" content="{{share.url}}">
+<meta property="og:title" content="{{share.title|e}}">
+<meta property="og:description" content="{{share.description|e}}">
+<meta property="og:image" content="{{share.image}}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="골프 멤버십 입회비는 얼마? 8개 상품 비교. 회원카드를 든 강현식 지사장과 수도권지사 곰돌이 두 마리">
+<meta property="og:image:alt" content="{{share.title|e}} · {{share.description|e}}">
 {% endif %}
 {% if page is defined %}
 <style>@font-face{font-family:Pretendard;src:url("{{asset('PretendardVariable.woff2')}}") format("woff2");font-weight:100 900;font-display:swap}</style>
@@ -125,7 +125,7 @@ addEventListener('hashchange',followOldSection);
 {% block content %}{% endblock %}
 <section id="contact" class="section contact"><div class="wrap">
   <div class="contactTitle">
-    <p class="tag">PACIFICLINKS KOREA · 수도권지사</p>
+    <div class="contactWelcome"><img src="{{asset('sales/welcome.webp')}}" width="520" height="459" loading="lazy" alt=""><p class="tag">PACIFICLINKS KOREA · 수도권지사</p></div>
     <h2>{% if page is defined %}{{page.contact}}{% else %}나에게 맞는 멤버십,<br>직접 안내해 드립니다{% endif %}</h2>
   </div>
   <article class="businessCard" aria-labelledby="managerName">

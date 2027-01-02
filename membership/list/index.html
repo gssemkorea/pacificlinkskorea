@@ -6,6 +6,16 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a1f33">
 <title>퍼시픽링스 코리아 수도권지사 | 상품 안내</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="퍼시픽링스 코리아 수도권지사">
+<meta property="og:url" content="https://pacificlinkskorea.gssem.kr/membership/list/">
+<meta property="og:title" content="내게 맞는 골프 멤버십은?">
+<meta property="og:description" content="8개 상품의 입회비와 이용 조건을 비교해 보세요.">
+<meta property="og:image" content="https://pacificlinkskorea.gssem.kr/proposal/media/sales/01-list-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="내게 맞는 골프 멤버십은? · 8개 상품의 입회비와 이용 조건을 비교해 보세요.">
 <style>@font-face{font-family:Pretendard;src:url("../../proposal/media/PretendardVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}</style>
 <style>/* Same palette, typography, icon family and controls as the main page */
 .inlineGuides,.frameThumb{display:none}
@@ -614,6 +624,14 @@
   #top select:not([aria-hidden]){appearance:auto;background-image:none;padding-inline:6px}
   #top select:not([aria-hidden])::picker(select){appearance:auto}
   #top .inlineGuide .inlineSelect>.ic{display:none}
+}
+.contactWelcome{display:flex;gap:15px;align-items:center;margin-bottom:10px}
+.contactWelcome img{width:86px;height:auto;flex:none}
+.contact .contactWelcome .tag{margin:0;letter-spacing:.1em;line-height:1.5}
+@media(max-width:767px){
+  .contactWelcome{justify-content:center;gap:10px}
+  .contactWelcome img{width:66px}
+  .contact .contactWelcome .tag{font-size:11px;letter-spacing:.07em}
 }</style>
 </head>
 <body id="top" data-entry="branch" data-page="catalog">
@@ -870,7 +888,7 @@
 
 <section id="contact" class="section contact"><div class="wrap">
   <div class="contactTitle">
-    <p class="tag">PACIFICLINKS KOREA · 수도권지사</p>
+    <div class="contactWelcome"><img src="../../proposal/media/sales/welcome.webp" width="520" height="459" loading="lazy" alt=""><p class="tag">PACIFICLINKS KOREA · 수도권지사</p></div>
     <h2>상품 선택을 도와드립니다</h2>
   </div>
   <article class="businessCard" aria-labelledby="managerName">
@@ -1179,7 +1197,7 @@ function setCompare(col){
 
   if(at('postMeta')){
     const stories=$$('[data-story]');
-    const id=url.searchParams.get('id')||stories[0].dataset.story;
+    const id=stories.length===1?stories[0].dataset.story:(url.searchParams.get('id')||stories[0].dataset.story);
     const story=stories.find(s=>s.dataset.story===id);
     at('missingArticle').hidden=!!story;
     if(story){

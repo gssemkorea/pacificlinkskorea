@@ -6,6 +6,7 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
 import build as home
 import branch_pages
+import sales_cards
 def get(file):
     return (HERE/file).read_text(encoding='utf8')
 def make():
@@ -36,7 +37,7 @@ else if(!routeId && document.body.dataset.entry==='guide')detail('refund-5');
         portable=variant=='portable'
         root='https://pacificlinkskorea.gssem.kr/' if portable else '../' if variant=='guide' else ''
         data.update(branch_pages.navigation(home,root,standalone=True))
-        data['share_url']='https://pacificlinkskorea.gssem.kr/' if variant=='site' else ''
+        data['share']=sales_cards.homepage() if variant=='site' else None
         prefix='proposal/media/' if variant=='site' else 'media/'
         asset=home.src if portable else lambda name:home.media_url(prefix,name)
         data.update(asset=asset,portable=portable,style=css.replace('@symbols-url',asset('club-symbols.ttf')))

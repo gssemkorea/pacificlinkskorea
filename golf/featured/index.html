@@ -510,6 +510,14 @@
   #top select:not([aria-hidden]){appearance:auto;background-image:none;padding-inline:6px}
   #top select:not([aria-hidden])::picker(select){appearance:auto}
   #top .inlineGuide .inlineSelect>.ic{display:none}
+}
+.contactWelcome{display:flex;gap:15px;align-items:center;margin-bottom:10px}
+.contactWelcome img{width:86px;height:auto;flex:none}
+.contact .contactWelcome .tag{margin:0;letter-spacing:.1em;line-height:1.5}
+@media(max-width:767px){
+  .contactWelcome{justify-content:center;gap:10px}
+  .contactWelcome img{width:66px}
+  .contact .contactWelcome .tag{font-size:11px;letter-spacing:.07em}
 }</style>
 </head>
 <body id="top" data-entry="branch" data-page="featured">
@@ -700,7 +708,7 @@
 </div></div></section>
 <section id="contact" class="section contact"><div class="wrap">
   <div class="contactTitle">
-    <p class="tag">PACIFICLINKS KOREA · 수도권지사</p>
+    <div class="contactWelcome"><img src="../../proposal/media/sales/welcome.webp" width="520" height="459" loading="lazy" alt=""><p class="tag">PACIFICLINKS KOREA · 수도권지사</p></div>
     <h2>가고 싶은 코스와 여행 시기를 알려주세요</h2>
   </div>
   <article class="businessCard" aria-labelledby="managerName">

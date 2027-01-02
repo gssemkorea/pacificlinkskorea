@@ -92,9 +92,9 @@
  '10241':('지사 갤러리','#gallery','함께할 인원과 선호하는 권역을 정해 지사장에게 알려주세요. 메인 지사 행사에서 관심 있는 모임을 선택해 상담을 시작할 수 있습니다.','gallery/ac-three.jpg')
 } %}
 <section class="section articleSection"><div class="wrap">
-{% for anchor,caption,path,entries in news %}{% for code,label,title,summary in entries %}
+{% for anchor,caption,path,entries in news %}{% for code,label,title,summary in entries if page.story is not defined or code==page.story %}
 {% set action,target,body,photo=related[code] %}
-<article data-story="{{code}}" data-topic="{{caption}}" data-title="{{title}}" hidden>
+<article data-story="{{code}}" data-topic="{{caption}}" data-title="{{title}}"{% if page.story is not defined %} hidden{% endif %}>
   <img src="{{asset(photo)}}" alt="" loading="lazy">
   <p class="tag">{{label}}</p><h2>{{title}}</h2>
   <p>{{summary}}</p><p>{{body}}</p>
