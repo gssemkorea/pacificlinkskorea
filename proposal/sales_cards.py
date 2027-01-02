@@ -32,15 +32,16 @@ def metadata(path, image, title, description, label, group):
 
 def homepage():
     return metadata('', 'home', '퍼시픽링스 코리아 | 강현식 지사장',
-                    '8개 멤버십의 입회비와 이용 조건을 한눈에 비교해 보세요.', '홈페이지', '멤버십')
+                    '8개 멤버십의 입회비와 이용 조건을 한눈에 비교해 보세요.', '홈페이지 메인', '멤버십')
 
 def render(home, pages):
     cards = {key: metadata(pages[key]['path']+'/', image, title, desc, label, group)
              for key,image,group,label,title,desc in CARDS}
-    assert len(cards) == len({v['url'] for v in cards.values()}) == 8
+    entries = [homepage(), *cards.values()]
+    assert len(entries) == len({v['url'] for v in entries}) == 9
     out = home.ROOT.parent / 'cards'
     out.mkdir(exist_ok=True)
     library = home.env.get_template('sales_library.jinja').render(
-        cards=cards.values(), groups=list(dict.fromkeys(c['group'] for c in cards.values())))
+        cards=entries, groups=list(dict.fromkeys(c['group'] for c in entries)))
     (out / 'index.html').write_text(library, encoding='utf8')
     return cards

@@ -32,7 +32,7 @@ h1{font-size:clamp(30px,3.2vw,43px);letter-spacing:-.049em;line-height:1.22;marg
 .filters button{background:white;border:1px solid #d2dfe8;padding:9px 20px;border-radius:30px;font-size:15px;font-weight:650;min-height:44px}
 .filters button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
 .count{font-size:15px;font-weight:600;color:var(--soft);white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 article{display:flex;flex-direction:column;border-radius:17px;background:#fff;box-shadow:0 3px 12px #122f4308,0 0 0 1px #132b4810;min-width:0}
 article[hidden]{display:none}
 .image{display:block;border-radius:17px 17px 0 0;overflow:hidden}
@@ -52,7 +52,7 @@ footer{margin:32px 0 40px;text-align:center;color:var(--soft);font-size:14px}
 #notice{position:fixed;z-index:2;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#082941;color:white;border-radius:13px;padding:14px 22px;text-align:center;font-weight:600;width:max-content;max-width:94%;box-shadow:0 5px 30px #071a3030;pointer-events:none}
 #notice:empty{display:none}
 @media(hover:hover){.copy:hover{background:#ffd43a}.visit:hover,.filters button[aria-pressed=false]:hover{background:#eaf5fa}.back:hover{color:var(--accent)}}
-@media(max-width:1210px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero img{right:3%}}
+@media(max-width:1210px){.hero img{right:3%}}
 @media(max-width:930px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:30px}.hero p{max-width:52%}.hero img{height:auto;width:36%;bottom:-9%}}
 @media(max-width:670px){.wrap{width:calc(100% - 32px)}header .wrap{height:60px}.brand img{width:140px}.brand span{padding-left:10px;margin-left:10px;font-size:13px}.back{font-size:13px}.hero{margin:16px 0 18px;padding:23px 20px 21px;border-radius:16px}.hero small{font-size:10px}.hero p{max-width:66%;font-size:15px}.hero img{width:38%;right:0;bottom:-1%}.bar{display:block;margin-bottom:14px}.filters{gap:6px}.filters button{flex:1;padding:7px 8px;font-size:14px;min-height:40px;white-space:nowrap}.grid{gap:16px}.count{display:none}h1{margin-bottom:9px;font-size:28px}.info{padding:14px 16px 8px}.actions{padding:5px 16px 16px}.copy,.visit{min-height:48px}.visit{min-width:92px}footer{margin-top:24px}}
 @media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}.wrap{max-width:486px}}
