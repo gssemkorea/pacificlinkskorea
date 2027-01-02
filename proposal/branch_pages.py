@@ -88,7 +88,7 @@ def render(home,data):
             context['directory']=json.loads(home.read('courses.json'))
         context.update(page=page,key=key,root=root,portable=False,questions=FAQ.get(key,[]),icons=home.read('icons.svg').replace('</defs>',home.read('leaflet/symbols.svg')+'</defs>'),
                        js=home.read('leaflet/content.js')+'\n'+(home.read('leaflet/product.js') if key=='product' else home.read('leaflet/guide.js')+'\n'+home.read('branch.js')),
-                       asset=lambda name:root+'proposal/media/'+name,
+                       asset=lambda name:home.media_url(root+'proposal/media/',name),
                        reader_css='\n'.join(home.read('leaflet/'+f+'.css') for f in ('product' if key=='product' else 'guide','paper','club')).replace('@symbols-url',root+'proposal/media/club-symbols.ttf'),
                        guide_pdf=root+'output/pdf/PLK-Membership.pdf')
         html=template.render(**context).replace('<body id="top">',f'<body id="top" data-entry="branch" data-page="{key}">')

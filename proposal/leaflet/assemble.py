@@ -38,7 +38,7 @@ else if(!routeId && document.body.dataset.entry==='guide')detail('refund-5');
         data.update(branch_pages.navigation(home,root,standalone=True))
         data['share_url']='https://pacificlinkskorea.gssem.kr/' if variant=='site' else ''
         prefix='proposal/media/' if variant=='site' else 'media/'
-        asset=home.src if portable else lambda name:prefix+name
+        asset=home.src if portable else lambda name:home.media_url(prefix,name)
         data.update(asset=asset,portable=portable,style=css.replace('@symbols-url',asset('club-symbols.ttf')))
         data['guide_pdf']=('https://pacificlinkskorea.gssem.kr/' if portable else '../' if variant=='guide' else '')+'output/pdf/PLK-Membership.pdf'
         # Only a deliberately prepared stylesheet can enter the public site.

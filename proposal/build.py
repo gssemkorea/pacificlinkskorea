@@ -79,6 +79,10 @@ for album in albums:
         if not alt or not path.is_relative_to(ROOT/'media') or not path.is_file():
             raise ValueError(f"갤러리 사진 경로 또는 설명을 확인하세요: {file}")
 env.globals.update(albums=albums, gallery_sample=not gallery['albums'],local=lambda path:path.startswith('#'))
+def media_url(prefix, name):
+    # Keep the original portrait URL valid for saved links and refresh cached pages.
+    return prefix + name + ('?v=2' if name == 'manager.png' else '')
+
 def build():
     template=env.get_template('main.jinja')
     data={k:v for k,v in globals().items() if k in 'hq products categories counts menus years highlights benefits lineup courses tours life news faq url src'.split()}
@@ -86,7 +90,7 @@ def build():
     for portable in (False,True):
         output=OUTPUT/'PLK-Seoul-HQ.html' if portable else ROOT/'index.html'
         # Only the portable edition embeds the high-definition source. The project keeps both renditions.
-        asset=src if portable else lambda name:'media/'+name
+        asset=src if portable else lambda name:media_url('media/',name)
         html=template.render(**data,asset=asset,portable=portable)
         output.write_text(html,encoding='utf8')
         print(output.name,len(html))
